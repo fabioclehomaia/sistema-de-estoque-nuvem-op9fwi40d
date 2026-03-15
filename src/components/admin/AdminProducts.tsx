@@ -37,11 +37,27 @@ export default function AdminProducts() {
   const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
+
+    if (!file.name.toLowerCase().endsWith('.csv')) {
+      toast({
+        title: 'Erro',
+        description: 'Por favor, selecione um arquivo .csv válido.',
+        variant: 'destructive',
+      })
+      if (fileInputRef.current) fileInputRef.current.value = ''
+      return
+    }
+
     const reader = new FileReader()
     reader.onload = (event) => {
       const text = event.target?.result as string
-      importProducts(text, user?.unitId || 'u1')
-      toast({ title: 'Sucesso', description: 'Produtos importados via CSV.' })
+      const result = importProducts(text, user?.unitId || 'u1')
+
+      if (result.success) {
+        toast({ title: 'Sucesso', description: result.message })
+      } else {
+        toast({ title: 'Erro na Importação', description: result.message, variant: 'destructive' })
+      }
     }
     reader.readAsText(file)
     if (fileInputRef.current) fileInputRef.current.value = ''

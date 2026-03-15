@@ -13,6 +13,11 @@ import {
 
 type CountsState = Record<string, Record<string, number>>
 
+interface ImportResult {
+  success: boolean
+  message: string
+}
+
 interface InventoryStore {
   products: Product[]
   areas: Area[]
@@ -26,7 +31,7 @@ interface InventoryStore {
   updateProduct: (id: string, updates: Partial<Product>) => void
   addProduct: (product: Omit<Product, 'id'>) => void
   deleteProduct: (id: string) => void
-  importProducts: (csvText: string, unitId: string) => void
+  importProducts: (csvText: string, unitId: string) => ImportResult
 }
 
 const InventoryContext = createContext<InventoryStore | undefined>(undefined)
@@ -113,34 +118,62 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
     setProducts((prev) => prev.filter((p) => p.id !== id))
   }
 
-  const importProducts = (csvContent: string, unitId: string) => {
+  const importProducts = (csvContent: string, unitId: string): ImportResult => {
     const lines = csvContent
       .split('\n')
       .map((l) => l.trim())
       .filter((l) => l)
-    if (lines.length < 2) return
 
-    const newProducts: Product[] = lines.slice(1).map((line, i) => {
-      const parts = line.split(',')
-      const name = parts[0] || `Produto ${i}`
-      const price = parseFloat(parts[1]) || 0
-      const minStock = parseInt(parts[2], 10) || 0
+    if (lines.length < 2) {
+      return { success: false, message: 'O arquivo está vazio ou não possui a linha de cabeçalho.' }
+    }
 
-      return {
-        id: `p_imp_${Date.now()}_${i}`,
-        unitId,
-        name,
-        categoryId: unitCategories[0]?.id || 'c1',
-        unit: 'un',
-        imageUrl: `https://img.usecurling.com/p/200/200?q=${encodeURIComponent(name)}`,
-        minStock,
-        avgStock: 0,
-        price,
-        compoeCMV: true,
-        initialStock: 0,
-      }
-    })
-    setProducts((prev) => [...prev, ...newProducts])
+    try {
+      const newProducts: Product[] = lines.slice(1).map((line, i) => {
+        const parts = line.split(',')
+        if (parts.length < 3) {
+          throw new Error(
+            `A linha ${i + 2} não contém todas as colunas (Nome, Preço, Estoque Mínimo).`,
+          )
+        }
+
+        const name = parts[0]?.trim()
+        if (!name) {
+          throw new Error(`A linha ${i + 2} está sem o nome do produto.`)
+        }
+
+        const priceRaw = parts[1]?.trim().replace(',', '.') || '0'
+        const price = parseFloat(priceRaw)
+        if (isNaN(price)) {
+          throw new Error(`A linha ${i + 2} possui um valor unitário inválido.`)
+        }
+
+        const minStockRaw = parts[2]?.trim() || '0'
+        const minStock = parseInt(minStockRaw, 10)
+        if (isNaN(minStock)) {
+          throw new Error(`A linha ${i + 2} possui um estoque mínimo inválido.`)
+        }
+
+        return {
+          id: `p_imp_${Date.now()}_${i}`,
+          unitId,
+          name,
+          categoryId: unitCategories[0]?.id || 'c1',
+          unit: 'un',
+          imageUrl: `https://img.usecurling.com/p/200/200?q=${encodeURIComponent(name.split(' ')[0] || 'box')}`,
+          minStock,
+          avgStock: 0,
+          price,
+          compoeCMV: true,
+          initialStock: 0,
+        }
+      })
+
+      setProducts((prev) => [...prev, ...newProducts])
+      return { success: true, message: `${newProducts.length} produtos importados com sucesso.` }
+    } catch (e: any) {
+      return { success: false, message: e.message || 'Erro ao processar o arquivo CSV.' }
+    }
   }
 
   const value = useMemo(
