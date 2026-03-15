@@ -6,7 +6,7 @@ const navItems = [
   { href: '/', label: 'Início', icon: LayoutDashboard },
   { href: '/areas', label: 'Contagem', icon: ListChecks },
   { href: '/resumo', label: 'Resumo', icon: FileText },
-  { href: '#', label: 'Ajustes', icon: Settings }, // Placeholder for standard layout
+  { href: '/admin', label: 'Gestão', icon: Settings },
 ]
 
 export function DesktopSidebar() {

@@ -1152,6 +1152,10 @@ body{
   width: 1.25rem;
 }
 
+.w-6{
+  width: 1.5rem;
+}
+
 .w-64{
   width: 16rem;
 }
@@ -1436,6 +1440,10 @@ body{
   align-items: stretch;
 }
 
+.justify-start{
+  justify-content: flex-start;
+}
+
 .justify-end{
   justify-content: flex-end;
 }
@@ -1666,6 +1674,10 @@ body{
   border-color: hsl(var(--primary));
 }
 
+.border-primary\/20{
+  border-color: hsl(var(--primary) / 0.2);
+}
+
 .border-sidebar-border{
   border-color: hsl(var(--sidebar-border));
 }
@@ -1763,6 +1775,10 @@ body{
   background-color: hsl(var(--primary) / 0.1);
 }
 
+.bg-primary\/5{
+  background-color: hsl(var(--primary) / 0.05);
+}
+
 .bg-secondary{
   background-color: hsl(var(--secondary));
 }
@@ -1773,6 +1789,10 @@ body{
 
 .bg-sidebar-border{
   background-color: hsl(var(--sidebar-border));
+}
+
+.bg-success{
+  background-color: hsl(var(--success));
 }
 
 .bg-transparent{
@@ -2149,6 +2169,10 @@ body{
 
 .text-success{
   color: hsl(var(--success));
+}
+
+.text-success-foreground{
+  color: hsl(var(--success-foreground));
 }
 
 .text-warning{
@@ -2575,6 +2599,10 @@ body{
 
 .hover\:bg-sidebar-accent:hover{
   background-color: hsl(var(--sidebar-accent));
+}
+
+.hover\:bg-success\/80:hover{
+  background-color: hsl(var(--success) / 0.8);
 }
 
 .hover\:text-accent-foreground:hover{
@@ -3572,6 +3600,10 @@ body{
     position: absolute;
   }
 
+  .md\:col-span-2{
+    grid-column: span 2 / span 2;
+  }
+
   .md\:mx-0{
     margin-left: 0px;
     margin-right: 0px;
@@ -3694,6 +3726,10 @@ body{
 }
 
 @media (min-width: 1024px){
+
+  .lg\:col-span-2{
+    grid-column: span 2 / span 2;
+  }
 
   .lg\:col-span-3{
     grid-column: span 3 / span 3;

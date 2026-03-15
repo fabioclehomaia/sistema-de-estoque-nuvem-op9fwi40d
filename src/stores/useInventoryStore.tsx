@@ -10,7 +10,7 @@ import {
   Product,
 } from '@/lib/mock-data'
 
-type CountsState = Record<string, Record<string, number>> // productId -> subAreaId -> quantity
+type CountsState = Record<string, Record<string, number>>
 
 interface InventoryStore {
   products: Product[]
@@ -22,11 +22,13 @@ interface InventoryStore {
   getTotalCount: (productId: string) => number
   getSubAreaCount: (productId: string, subAreaId: string) => number | undefined
   getAreaCount: (productId: string, areaId: string) => number | undefined
+  updateProduct: (id: string, updates: Partial<Product>) => void
 }
 
 const InventoryContext = createContext<InventoryStore | undefined>(undefined)
 
 export function InventoryProvider({ children }: { children: React.ReactNode }) {
+  const [products, setProducts] = useState<Product[]>(MOCK_PRODUCTS)
   const [counts, setCounts] = useState<CountsState>({
     p1: { sa13: 20, sa1: 40 },
     p2: { sa13: 25 },
@@ -75,9 +77,13 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
     return hasCount ? total : undefined
   }
 
+  const updateProduct = (id: string, updates: Partial<Product>) => {
+    setProducts((prev) => prev.map((p) => (p.id === id ? { ...p, ...updates } : p)))
+  }
+
   const value = useMemo(
     () => ({
-      products: MOCK_PRODUCTS,
+      products,
       areas: MOCK_AREAS,
       subAreas: MOCK_SUBAREAS,
       categories: MOCK_CATEGORIES,
@@ -86,8 +92,9 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
       getTotalCount,
       getSubAreaCount,
       getAreaCount,
+      updateProduct,
     }),
-    [counts],
+    [products, counts],
   )
 
   return <InventoryContext.Provider value={value}>{children}</InventoryContext.Provider>

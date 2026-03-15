@@ -23,6 +23,9 @@ export type Product = {
   imageUrl: string
   minStock: number
   avgStock: number
+  price: number
+  compoeCMV: boolean
+  initialStock: number
 }
 
 export const MOCK_CATEGORIES: Category[] = [
@@ -39,13 +42,11 @@ export const MOCK_AREAS: Area[] = [
 ]
 
 export const MOCK_SUBAREAS: SubArea[] = [
-  // Cozinha
   { id: 'sa1', areaId: 'a1', name: 'Chef' },
   { id: 'sa2', areaId: 'a1', name: 'Freezer bancada' },
   { id: 'sa3', areaId: 'a1', name: 'Geladeira 1' },
   { id: 'sa4', areaId: 'a1', name: 'Geladeira 2' },
   { id: 'sa5', areaId: 'a1', name: 'Freezer externo' },
-  // Salão
   { id: 'sa6', areaId: 'a2', name: 'Banheiro feminino' },
   { id: 'sa7', areaId: 'a2', name: 'Banheiro masculino' },
   { id: 'sa8', areaId: 'a2', name: 'Estoque' },
@@ -53,7 +54,6 @@ export const MOCK_SUBAREAS: SubArea[] = [
   { id: 'sa10', areaId: 'a2', name: 'Descartáveis' },
   { id: 'sa11', areaId: 'a2', name: 'Escritório' },
   { id: 'sa12', areaId: 'a2', name: 'Vinhos' },
-  // Bar
   { id: 'sa13', areaId: 'a3', name: 'Bar Principal' },
 ]
 
@@ -66,6 +66,9 @@ export const MOCK_PRODUCTS: Product[] = [
     imageUrl: 'https://img.usecurling.com/p/200/200?q=coke',
     minStock: 50,
     avgStock: 120,
+    price: 3.5,
+    compoeCMV: true,
+    initialStock: 80,
   },
   {
     id: 'p2',
@@ -75,6 +78,9 @@ export const MOCK_PRODUCTS: Product[] = [
     imageUrl: 'https://img.usecurling.com/p/200/200?q=beer',
     minStock: 30,
     avgStock: 80,
+    price: 8.9,
+    compoeCMV: true,
+    initialStock: 45,
   },
   {
     id: 'p3',
@@ -84,6 +90,9 @@ export const MOCK_PRODUCTS: Product[] = [
     imageUrl: 'https://img.usecurling.com/p/200/200?q=water%20bottle',
     minStock: 100,
     avgStock: 250,
+    price: 2.0,
+    compoeCMV: true,
+    initialStock: 150,
   },
   {
     id: 'p4',
@@ -93,6 +102,9 @@ export const MOCK_PRODUCTS: Product[] = [
     imageUrl: 'https://img.usecurling.com/p/200/200?q=raw%20meat',
     minStock: 10,
     avgStock: 25,
+    price: 45.0,
+    compoeCMV: true,
+    initialStock: 15,
   },
   {
     id: 'p5',
@@ -102,6 +114,9 @@ export const MOCK_PRODUCTS: Product[] = [
     imageUrl: 'https://img.usecurling.com/p/200/200?q=chicken%20meat',
     minStock: 20,
     avgStock: 40,
+    price: 18.0,
+    compoeCMV: true,
+    initialStock: 25,
   },
   {
     id: 'p6',
@@ -111,6 +126,9 @@ export const MOCK_PRODUCTS: Product[] = [
     imageUrl: 'https://img.usecurling.com/p/200/200?q=tomato',
     minStock: 15,
     avgStock: 30,
+    price: 6.5,
+    compoeCMV: true,
+    initialStock: 20,
   },
   {
     id: 'p7',
@@ -120,6 +138,9 @@ export const MOCK_PRODUCTS: Product[] = [
     imageUrl: 'https://img.usecurling.com/p/200/200?q=onion',
     minStock: 10,
     avgStock: 20,
+    price: 4.5,
+    compoeCMV: true,
+    initialStock: 12,
   },
   {
     id: 'p8',
@@ -129,6 +150,9 @@ export const MOCK_PRODUCTS: Product[] = [
     imageUrl: 'https://img.usecurling.com/p/200/200?q=soap%20bottle',
     minStock: 5,
     avgStock: 15,
+    price: 3.2,
+    compoeCMV: false,
+    initialStock: 10,
   },
   {
     id: 'p9',
@@ -138,6 +162,9 @@ export const MOCK_PRODUCTS: Product[] = [
     imageUrl: 'https://img.usecurling.com/p/200/200?q=sponge',
     minStock: 20,
     avgStock: 50,
+    price: 1.5,
+    compoeCMV: false,
+    initialStock: 30,
   },
 ]
 
