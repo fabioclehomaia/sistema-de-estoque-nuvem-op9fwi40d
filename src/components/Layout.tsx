@@ -1,13 +1,20 @@
-/* Layout Component - A component that wraps the main content of the app
-   - Use this file to add a header, footer, or other elements that should be present on every page
-   - This component is used in the App.tsx file to wrap the main content of the app */
-
 import { Outlet } from 'react-router-dom'
+import { Header } from './Header'
+import { DesktopSidebar, MobileNav } from './Navigation'
 
 export default function Layout() {
   return (
-    <main className="flex flex-col min-h-screen">
-      <Outlet />
-    </main>
+    <div className="flex min-h-screen w-full flex-col bg-muted/30">
+      <Header />
+      <div className="flex flex-1 overflow-hidden">
+        <DesktopSidebar />
+        <main className="flex-1 overflow-y-auto pb-16 md:pb-0 relative">
+          <div className="animate-fade-in mx-auto w-full max-w-6xl p-4 md:p-6 lg:p-8">
+            <Outlet />
+          </div>
+        </main>
+      </div>
+      <MobileNav />
+    </div>
   )
 }
