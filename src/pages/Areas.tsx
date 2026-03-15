@@ -12,25 +12,28 @@ const iconMap: Record<string, React.ElementType> = {
 }
 
 export default function Areas() {
-  const { areas, products, counts } = useInventoryStore()
+  const { areas, subAreas, products, counts } = useInventoryStore()
 
   return (
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-bold tracking-tight">Selecione a Área</h2>
-        <p className="text-muted-foreground">
-          Escolha a localização física para realizar a contagem.
-        </p>
+        <p className="text-muted-foreground">Escolha a área principal para realizar a contagem.</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {areas.map((area) => {
           const Icon = iconMap[area.iconName] || Package
 
-          // Calculate progress
-          const totalProducts = products.length
-          const countedInArea = products.filter((p) => counts[p.id]?.[area.id] !== undefined).length
-          const progress = totalProducts > 0 ? (countedInArea / totalProducts) * 100 : 0
+          const areaSubAreas = subAreas.filter((sa) => sa.areaId === area.id)
+          const totalPossibleCounts = areaSubAreas.length * products.length
+
+          let actualCounts = 0
+          areaSubAreas.forEach((sa) => {
+            actualCounts += products.filter((p) => counts[p.id]?.[sa.id] !== undefined).length
+          })
+
+          const progress = totalPossibleCounts > 0 ? (actualCounts / totalPossibleCounts) * 100 : 0
 
           return (
             <Link key={area.id} to={`/areas/${area.id}`} className="block group">
@@ -46,10 +49,8 @@ export default function Areas() {
                 </CardHeader>
                 <CardContent className="pt-4">
                   <div className="flex justify-between text-sm mb-2">
-                    <span className="text-muted-foreground">Progresso</span>
-                    <span className="font-medium">
-                      {countedInArea} / {totalProducts} itens
-                    </span>
+                    <span className="text-muted-foreground">{areaSubAreas.length} Sub-áreas</span>
+                    <span className="font-medium">{Math.round(progress)}% Concluído</span>
                   </div>
                   <Progress value={progress} className="h-2" />
                 </CardContent>

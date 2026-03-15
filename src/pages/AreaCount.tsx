@@ -20,13 +20,17 @@ export default function AreaCount() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { toast } = useToast()
-  const { areas, categories, products, getAreaCount, setCount } = useInventoryStore()
+  const { areas, subAreas, categories, products, getSubAreaCount, setCount } = useInventoryStore()
 
   const [activeTab, setActiveTab] = useState('all')
   const [search, setSearch] = useState('')
   const [isConfirmOpen, setIsConfirmOpen] = useState(false)
 
-  const area = useMemo(() => areas.find((a) => a.id === id), [areas, id])
+  const subArea = useMemo(() => subAreas.find((sa) => sa.id === id), [subAreas, id])
+  const area = useMemo(
+    () => (subArea ? areas.find((a) => a.id === subArea.areaId) : null),
+    [subArea, areas],
+  )
 
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
@@ -36,11 +40,13 @@ export default function AreaCount() {
     })
   }, [products, activeTab, search])
 
-  if (!area) {
-    return <div className="p-8 text-center">Área não encontrada.</div>
+  if (!subArea || !area) {
+    return <div className="p-8 text-center">Sub-área não encontrada.</div>
   }
 
-  const countedItems = products.filter((p) => getAreaCount(p.id, area.id) !== undefined).length
+  const countedItems = products.filter(
+    (p) => getSubAreaCount(p.id, subArea.id) !== undefined,
+  ).length
   const totalItems = products.length
   const isComplete = countedItems === totalItems
 
@@ -48,20 +54,27 @@ export default function AreaCount() {
     setIsConfirmOpen(false)
     toast({
       title: 'Contagem Salva',
-      description: `A contagem da área ${area.name} foi registrada.`,
+      description: `A contagem da sub-área ${subArea.name} foi registrada.`,
       action: <CheckCircle2 className="text-success h-5 w-5" />,
     })
-    navigate('/areas')
+    navigate(`/areas/${area.id}`)
   }
 
   return (
     <div className="space-y-4 pb-20 md:pb-6 relative">
       <div className="flex items-center gap-2 pb-2 border-b">
-        <Button variant="ghost" size="icon" onClick={() => navigate('/areas')} className="-ml-2">
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => navigate(`/areas/${area.id}`)}
+          className="-ml-2"
+        >
           <ArrowLeft className="h-5 w-5" />
         </Button>
         <div>
-          <h2 className="text-xl font-bold tracking-tight">{area.name}</h2>
+          <h2 className="text-xl font-bold tracking-tight">
+            {area.name} / {subArea.name}
+          </h2>
           <p className="text-sm text-muted-foreground">Contagem em andamento</p>
         </div>
       </div>
@@ -96,8 +109,8 @@ export default function AreaCount() {
           <ProductCard
             key={product.id}
             product={product}
-            initialValue={getAreaCount(product.id, area.id)}
-            onChange={(val) => setCount(product.id, area.id, val)}
+            initialValue={getSubAreaCount(product.id, subArea.id)}
+            onChange={(val) => setCount(product.id, subArea.id, val)}
           />
         ))}
         {filteredProducts.length === 0 && (
@@ -107,7 +120,6 @@ export default function AreaCount() {
         )}
       </div>
 
-      {/* Floating Action Button for Mobile & Desktop */}
       <div className="fixed bottom-20 left-0 right-0 p-4 md:static md:p-0 md:mt-8 z-30 pointer-events-none flex justify-center">
         <Button
           size="lg"
@@ -123,7 +135,7 @@ export default function AreaCount() {
           <DialogHeader>
             <DialogTitle>Confirmar Contagem</DialogTitle>
             <DialogDescription>
-              Resumo do levantamento da área <strong>{area.name}</strong>.
+              Resumo do levantamento da sub-área <strong>{subArea.name}</strong>.
             </DialogDescription>
           </DialogHeader>
 

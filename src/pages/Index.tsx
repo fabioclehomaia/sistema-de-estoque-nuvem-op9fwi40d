@@ -1,14 +1,31 @@
 import { Link } from 'react-router-dom'
-import { Package, AlertCircle, MapPin, Clock, ArrowRight } from 'lucide-react'
+import {
+  Package,
+  AlertCircle,
+  MapPin,
+  Clock,
+  ArrowRight,
+  ChefHat,
+  Wine,
+  Warehouse,
+  ChevronRight,
+} from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from 'recharts'
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts'
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
 import useInventoryStore from '@/stores/useInventoryStore'
 import { MOCK_RECENT_ACTIVITY } from '@/lib/mock-data'
 
+const iconMap: Record<string, React.ElementType> = {
+  Package,
+  ChefHat,
+  Wine,
+  Warehouse,
+}
+
 export default function Index() {
-  const { products, getTotalCount } = useInventoryStore()
+  const { products, getTotalCount, counts, areas, subAreas } = useInventoryStore()
 
   const itemsCounted = products.filter((p) => getTotalCount(p.id) > 0).length
   const lowStockItems = products.filter((p) => {
@@ -16,13 +33,18 @@ export default function Index() {
     return total > 0 && total < p.minStock
   })
 
+  const activeSubAreasSet = new Set<string>()
+  Object.values(counts).forEach((productCounts) => {
+    Object.keys(productCounts).forEach((subAreaId) => activeSubAreasSet.add(subAreaId))
+  })
+
   const chartData = lowStockItems
     .map((p) => ({
-      name: p.name.split(' ')[0], // Short name
+      name: p.name.split(' ')[0],
       atual: getTotalCount(p.id),
       minimo: p.minStock,
     }))
-    .slice(0, 5) // Top 5
+    .slice(0, 5)
 
   return (
     <div className="space-y-6">
@@ -33,9 +55,35 @@ export default function Index() {
         </div>
         <Button asChild size="lg" className="w-full sm:w-auto shadow-elevation">
           <Link to="/areas">
-            Iniciar Contagem <ArrowRight className="ml-2 h-4 w-4" />
+            Ver Todas Áreas <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </Button>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        {areas.map((area) => {
+          const Icon = iconMap[area.iconName] || Package
+          return (
+            <Link key={area.id} to={`/areas/${area.id}`} className="block group">
+              <Card className="transition-all duration-200 group-hover:border-primary/50 group-hover:shadow-md">
+                <CardHeader className="flex flex-row items-center justify-between p-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-base">{area.name}</CardTitle>
+                      <p className="text-xs text-muted-foreground mt-0.5">
+                        {subAreas.filter((sa) => sa.areaId === area.id).length} sub-áreas
+                      </p>
+                    </div>
+                  </div>
+                  <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                </CardHeader>
+              </Card>
+            </Link>
+          )
+        })}
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -65,11 +113,11 @@ export default function Index() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Áreas Ativas</CardTitle>
+            <CardTitle className="text-sm font-medium">Sub-áreas Ativas</CardTitle>
             <MapPin className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">2</div>
+            <div className="text-2xl font-bold">{activeSubAreasSet.size}</div>
             <p className="text-xs text-muted-foreground">Com contagem hoje</p>
           </CardContent>
         </Card>

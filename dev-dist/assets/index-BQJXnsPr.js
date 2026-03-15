@@ -49323,23 +49323,85 @@ var MOCK_CATEGORIES = [
 var MOCK_AREAS = [
 	{
 		id: "a1",
-		name: "Almoxarifado Central",
-		iconName: "Package"
-	},
-	{
-		id: "a2",
 		name: "Cozinha",
 		iconName: "ChefHat"
 	},
 	{
-		id: "a3",
-		name: "Bar Principal",
-		iconName: "Wine"
+		id: "a2",
+		name: "Salão",
+		iconName: "Warehouse"
 	},
 	{
-		id: "a4",
-		name: "Depósito Externo",
-		iconName: "Warehouse"
+		id: "a3",
+		name: "Bar",
+		iconName: "Wine"
+	}
+];
+var MOCK_SUBAREAS = [
+	{
+		id: "sa1",
+		areaId: "a1",
+		name: "Chef"
+	},
+	{
+		id: "sa2",
+		areaId: "a1",
+		name: "Freezer bancada"
+	},
+	{
+		id: "sa3",
+		areaId: "a1",
+		name: "Geladeira 1"
+	},
+	{
+		id: "sa4",
+		areaId: "a1",
+		name: "Geladeira 2"
+	},
+	{
+		id: "sa5",
+		areaId: "a1",
+		name: "Freezer externo"
+	},
+	{
+		id: "sa6",
+		areaId: "a2",
+		name: "Banheiro feminino"
+	},
+	{
+		id: "sa7",
+		areaId: "a2",
+		name: "Banheiro masculino"
+	},
+	{
+		id: "sa8",
+		areaId: "a2",
+		name: "Estoque"
+	},
+	{
+		id: "sa9",
+		areaId: "a2",
+		name: "Limpeza"
+	},
+	{
+		id: "sa10",
+		areaId: "a2",
+		name: "Descartáveis"
+	},
+	{
+		id: "sa11",
+		areaId: "a2",
+		name: "Escritório"
+	},
+	{
+		id: "sa12",
+		areaId: "a2",
+		name: "Vinhos"
+	},
+	{
+		id: "sa13",
+		areaId: "a3",
+		name: "Bar Principal"
 	}
 ];
 var MOCK_PRODUCTS = [
@@ -49429,19 +49491,19 @@ var MOCK_RECENT_ACTIVITY = [
 	{
 		id: "act1",
 		user: "Carlos Silva",
-		area: "Bar Principal",
+		area: "Cozinha",
 		time: "10 min atrás"
 	},
 	{
 		id: "act2",
 		user: "Ana Souza",
-		area: "Cozinha",
+		area: "Bar",
 		time: "1 hora atrás"
 	},
 	{
 		id: "act3",
 		user: "Marcos Lima",
-		area: "Almoxarifado Central",
+		area: "Salão",
 		time: "3 horas atrás"
 	}
 ];
@@ -49451,27 +49513,27 @@ var InventoryContext = (0, import_react.createContext)(void 0);
 function InventoryProvider({ children }) {
 	const [counts, setCounts] = (0, import_react.useState)({
 		p1: {
-			a1: 20,
-			a3: 40
+			sa13: 20,
+			sa1: 40
 		},
-		p2: { a3: 25 },
+		p2: { sa13: 25 },
 		p3: {
-			a1: 50,
-			a2: 10,
-			a3: 30
+			sa13: 50,
+			sa8: 10,
+			sa12: 30
 		},
-		p4: { a2: 8 },
+		p4: { sa5: 8 },
 		p8: {
-			a1: 2,
-			a2: 1
+			sa9: 2,
+			sa10: 1
 		}
 	});
-	const setCount = (productId, areaId, quantity) => {
+	const setCount = (productId, subAreaId, quantity) => {
 		setCounts((prev) => {
 			const productCounts = prev[productId] || {};
 			if (quantity === void 0) {
 				const newProductCounts = { ...productCounts };
-				delete newProductCounts[areaId];
+				delete newProductCounts[subAreaId];
 				return {
 					...prev,
 					[productId]: newProductCounts
@@ -49481,7 +49543,7 @@ function InventoryProvider({ children }) {
 				...prev,
 				[productId]: {
 					...productCounts,
-					[areaId]: quantity
+					[subAreaId]: quantity
 				}
 			};
 		});
@@ -49490,20 +49552,35 @@ function InventoryProvider({ children }) {
 		const productCounts = counts[productId] || {};
 		return Object.values(productCounts).reduce((sum, val) => sum + val, 0);
 	};
+	const getSubAreaCount = (productId, subAreaId) => {
+		return counts[productId]?.[subAreaId];
+	};
 	const getAreaCount = (productId, areaId) => {
-		return counts[productId]?.[areaId];
+		const areaSubAreas = MOCK_SUBAREAS.filter((sa) => sa.areaId === areaId);
+		let total = 0;
+		let hasCount = false;
+		for (const sa of areaSubAreas) {
+			const count = counts[productId]?.[sa.id];
+			if (count !== void 0) {
+				total += count;
+				hasCount = true;
+			}
+		}
+		return hasCount ? total : void 0;
 	};
 	const value = (0, import_react.useMemo)(() => ({
 		products: MOCK_PRODUCTS,
 		areas: MOCK_AREAS,
+		subAreas: MOCK_SUBAREAS,
 		categories: MOCK_CATEGORIES,
 		counts,
 		setCount,
 		getTotalCount,
+		getSubAreaCount,
 		getAreaCount
 	}), [counts]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InventoryContext.Provider, {
-		"data-uid": "src/stores/useInventoryStore.tsx:72:10",
+		"data-uid": "src/stores/useInventoryStore.tsx:93:10",
 		"data-prohibitions": "[editContent]",
 		value,
 		children
@@ -49516,12 +49593,22 @@ function useInventoryStore() {
 }
 //#endregion
 //#region src/pages/Index.tsx
+var iconMap$1 = {
+	Package,
+	ChefHat,
+	Wine,
+	Warehouse
+};
 function Index() {
-	const { products, getTotalCount } = useInventoryStore();
+	const { products, getTotalCount, counts, areas, subAreas } = useInventoryStore();
 	const itemsCounted = products.filter((p) => getTotalCount(p.id) > 0).length;
 	const lowStockItems = products.filter((p) => {
 		const total = getTotalCount(p.id);
 		return total > 0 && total < p.minStock;
+	});
+	const activeSubAreasSet = /* @__PURE__ */ new Set();
+	Object.values(counts).forEach((productCounts) => {
+		Object.keys(productCounts).forEach((subAreaId) => activeSubAreasSet.add(subAreaId));
 	});
 	const chartData = lowStockItems.map((p) => ({
 		name: p.name.split(" ")[0],
@@ -49529,80 +49616,137 @@ function Index() {
 		minimo: p.minStock
 	})).slice(0, 5);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		"data-uid": "src/pages/Index.tsx:28:5",
+		"data-uid": "src/pages/Index.tsx:50:5",
 		"data-prohibitions": "[editContent]",
 		className: "space-y-6",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-uid": "src/pages/Index.tsx:29:7",
+				"data-uid": "src/pages/Index.tsx:51:7",
 				"data-prohibitions": "[]",
 				className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/pages/Index.tsx:30:9",
+					"data-uid": "src/pages/Index.tsx:52:9",
 					"data-prohibitions": "[]",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-						"data-uid": "src/pages/Index.tsx:31:11",
+						"data-uid": "src/pages/Index.tsx:53:11",
 						"data-prohibitions": "[]",
 						className: "text-2xl font-bold tracking-tight",
 						children: "Visão Geral"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						"data-uid": "src/pages/Index.tsx:32:11",
+						"data-uid": "src/pages/Index.tsx:54:11",
 						"data-prohibitions": "[]",
 						className: "text-muted-foreground",
 						children: "Resumo do estoque atualizado em tempo real."
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-					"data-uid": "src/pages/Index.tsx:34:9",
+					"data-uid": "src/pages/Index.tsx:56:9",
 					"data-prohibitions": "[]",
 					asChild: true,
 					size: "lg",
 					className: "w-full sm:w-auto shadow-elevation",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
-						"data-uid": "src/pages/Index.tsx:35:11",
+						"data-uid": "src/pages/Index.tsx:57:11",
 						"data-prohibitions": "[]",
 						to: "/areas",
-						children: ["Iniciar Contagem ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
-							"data-uid": "src/pages/Index.tsx:36:30",
+						children: ["Ver Todas Áreas ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {
+							"data-uid": "src/pages/Index.tsx:58:29",
 							"data-prohibitions": "[editContent]",
 							className: "ml-2 h-4 w-4"
 						})]
 					})
 				})]
 			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				"data-uid": "src/pages/Index.tsx:63:7",
+				"data-prohibitions": "[editContent]",
+				className: "grid gap-4 sm:grid-cols-3",
+				children: areas.map((area) => {
+					const Icon = iconMap$1[area.iconName] || Package;
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						"data-uid": "src/pages/Index.tsx:67:13",
+						"data-prohibitions": "[editContent]",
+						to: `/areas/${area.id}`,
+						className: "block group",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Card, {
+							"data-uid": "src/pages/Index.tsx:68:15",
+							"data-prohibitions": "[editContent]",
+							className: "transition-all duration-200 group-hover:border-primary/50 group-hover:shadow-md",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
+								"data-uid": "src/pages/Index.tsx:69:17",
+								"data-prohibitions": "[editContent]",
+								className: "flex flex-row items-center justify-between p-4",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									"data-uid": "src/pages/Index.tsx:70:19",
+									"data-prohibitions": "[editContent]",
+									className: "flex items-center gap-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										"data-uid": "src/pages/Index.tsx:71:21",
+										"data-prohibitions": "[]",
+										className: "flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+											"data-uid": "src/pages/Index.tsx:72:23",
+											"data-prohibitions": "[editContent]",
+											className: "h-5 w-5"
+										})
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										"data-uid": "src/pages/Index.tsx:74:21",
+										"data-prohibitions": "[editContent]",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+											"data-uid": "src/pages/Index.tsx:75:23",
+											"data-prohibitions": "[editContent]",
+											className: "text-base",
+											children: area.name
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											"data-uid": "src/pages/Index.tsx:76:23",
+											"data-prohibitions": "[editContent]",
+											className: "text-xs text-muted-foreground mt-0.5",
+											children: [subAreas.filter((sa) => sa.areaId === area.id).length, " sub-áreas"]
+										})]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, {
+									"data-uid": "src/pages/Index.tsx:81:19",
+									"data-prohibitions": "[editContent]",
+									className: "h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors"
+								})]
+							})
+						})
+					}, area.id);
+				})
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-uid": "src/pages/Index.tsx:41:7",
+				"data-uid": "src/pages/Index.tsx:89:7",
 				"data-prohibitions": "[editContent]",
 				className: "grid gap-4 sm:grid-cols-2 lg:grid-cols-4",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						"data-uid": "src/pages/Index.tsx:42:9",
+						"data-uid": "src/pages/Index.tsx:90:9",
 						"data-prohibitions": "[editContent]",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
-							"data-uid": "src/pages/Index.tsx:43:11",
+							"data-uid": "src/pages/Index.tsx:91:11",
 							"data-prohibitions": "[]",
 							className: "flex flex-row items-center justify-between pb-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-								"data-uid": "src/pages/Index.tsx:44:13",
+								"data-uid": "src/pages/Index.tsx:92:13",
 								"data-prohibitions": "[]",
 								className: "text-sm font-medium",
 								children: "Itens Contados"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Package, {
-								"data-uid": "src/pages/Index.tsx:45:13",
+								"data-uid": "src/pages/Index.tsx:93:13",
 								"data-prohibitions": "[editContent]",
 								className: "h-4 w-4 text-muted-foreground"
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
-							"data-uid": "src/pages/Index.tsx:47:11",
+							"data-uid": "src/pages/Index.tsx:95:11",
 							"data-prohibitions": "[editContent]",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/pages/Index.tsx:48:13",
+								"data-uid": "src/pages/Index.tsx:96:13",
 								"data-prohibitions": "[editContent]",
 								className: "text-2xl font-bold",
 								children: [
 									itemsCounted,
 									" ",
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										"data-uid": "src/pages/Index.tsx:50:15",
+										"data-uid": "src/pages/Index.tsx:98:15",
 										"data-prohibitions": "[editContent]",
 										className: "text-sm font-normal text-muted-foreground",
 										children: ["/ ", products.length]
@@ -49612,33 +49756,33 @@ function Index() {
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						"data-uid": "src/pages/Index.tsx:54:9",
+						"data-uid": "src/pages/Index.tsx:102:9",
 						"data-prohibitions": "[editContent]",
 						className: "border-warning/50 bg-warning/5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
-							"data-uid": "src/pages/Index.tsx:55:11",
+							"data-uid": "src/pages/Index.tsx:103:11",
 							"data-prohibitions": "[]",
 							className: "flex flex-row items-center justify-between pb-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-								"data-uid": "src/pages/Index.tsx:56:13",
+								"data-uid": "src/pages/Index.tsx:104:13",
 								"data-prohibitions": "[]",
 								className: "text-sm font-medium text-warning-foreground",
 								children: "Alerta de Estoque"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, {
-								"data-uid": "src/pages/Index.tsx:59:13",
+								"data-uid": "src/pages/Index.tsx:107:13",
 								"data-prohibitions": "[editContent]",
 								className: "h-4 w-4 text-warning"
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-							"data-uid": "src/pages/Index.tsx:61:11",
+							"data-uid": "src/pages/Index.tsx:109:11",
 							"data-prohibitions": "[editContent]",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								"data-uid": "src/pages/Index.tsx:62:13",
+								"data-uid": "src/pages/Index.tsx:110:13",
 								"data-prohibitions": "[editContent]",
 								className: "text-2xl font-bold text-warning-foreground",
 								children: lowStockItems.length
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								"data-uid": "src/pages/Index.tsx:63:13",
+								"data-uid": "src/pages/Index.tsx:111:13",
 								"data-prohibitions": "[]",
 								className: "text-xs text-muted-foreground",
 								children: "Abaixo do nível mínimo"
@@ -49646,32 +49790,32 @@ function Index() {
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						"data-uid": "src/pages/Index.tsx:66:9",
-						"data-prohibitions": "[]",
+						"data-uid": "src/pages/Index.tsx:114:9",
+						"data-prohibitions": "[editContent]",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
-							"data-uid": "src/pages/Index.tsx:67:11",
+							"data-uid": "src/pages/Index.tsx:115:11",
 							"data-prohibitions": "[]",
 							className: "flex flex-row items-center justify-between pb-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-								"data-uid": "src/pages/Index.tsx:68:13",
+								"data-uid": "src/pages/Index.tsx:116:13",
 								"data-prohibitions": "[]",
 								className: "text-sm font-medium",
-								children: "Áreas Ativas"
+								children: "Sub-áreas Ativas"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, {
-								"data-uid": "src/pages/Index.tsx:69:13",
+								"data-uid": "src/pages/Index.tsx:117:13",
 								"data-prohibitions": "[editContent]",
 								className: "h-4 w-4 text-muted-foreground"
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-							"data-uid": "src/pages/Index.tsx:71:11",
-							"data-prohibitions": "[]",
+							"data-uid": "src/pages/Index.tsx:119:11",
+							"data-prohibitions": "[editContent]",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								"data-uid": "src/pages/Index.tsx:72:13",
-								"data-prohibitions": "[]",
+								"data-uid": "src/pages/Index.tsx:120:13",
+								"data-prohibitions": "[editContent]",
 								className: "text-2xl font-bold",
-								children: "2"
+								children: activeSubAreasSet.size
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								"data-uid": "src/pages/Index.tsx:73:13",
+								"data-uid": "src/pages/Index.tsx:121:13",
 								"data-prohibitions": "[]",
 								className: "text-xs text-muted-foreground",
 								children: "Com contagem hoje"
@@ -49679,32 +49823,32 @@ function Index() {
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						"data-uid": "src/pages/Index.tsx:76:9",
+						"data-uid": "src/pages/Index.tsx:124:9",
 						"data-prohibitions": "[]",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
-							"data-uid": "src/pages/Index.tsx:77:11",
+							"data-uid": "src/pages/Index.tsx:125:11",
 							"data-prohibitions": "[]",
 							className: "flex flex-row items-center justify-between pb-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-								"data-uid": "src/pages/Index.tsx:78:13",
+								"data-uid": "src/pages/Index.tsx:126:13",
 								"data-prohibitions": "[]",
 								className: "text-sm font-medium",
 								children: "Última Att."
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, {
-								"data-uid": "src/pages/Index.tsx:79:13",
+								"data-uid": "src/pages/Index.tsx:127:13",
 								"data-prohibitions": "[editContent]",
 								className: "h-4 w-4 text-muted-foreground"
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-							"data-uid": "src/pages/Index.tsx:81:11",
+							"data-uid": "src/pages/Index.tsx:129:11",
 							"data-prohibitions": "[]",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								"data-uid": "src/pages/Index.tsx:82:13",
+								"data-uid": "src/pages/Index.tsx:130:13",
 								"data-prohibitions": "[]",
 								className: "text-2xl font-bold",
 								children: "10m"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								"data-uid": "src/pages/Index.tsx:83:13",
+								"data-uid": "src/pages/Index.tsx:131:13",
 								"data-prohibitions": "[]",
 								className: "text-xs text-muted-foreground",
 								children: "Atrás por Carlos S."
@@ -49714,26 +49858,26 @@ function Index() {
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-uid": "src/pages/Index.tsx:88:7",
+				"data-uid": "src/pages/Index.tsx:136:7",
 				"data-prohibitions": "[editContent]",
 				className: "grid gap-6 md:grid-cols-2 lg:grid-cols-7",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-					"data-uid": "src/pages/Index.tsx:89:9",
+					"data-uid": "src/pages/Index.tsx:137:9",
 					"data-prohibitions": "[editContent]",
 					className: "lg:col-span-4",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-						"data-uid": "src/pages/Index.tsx:90:11",
+						"data-uid": "src/pages/Index.tsx:138:11",
 						"data-prohibitions": "[]",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-							"data-uid": "src/pages/Index.tsx:91:13",
+							"data-uid": "src/pages/Index.tsx:139:13",
 							"data-prohibitions": "[]",
 							children: "Itens com Baixo Estoque"
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
-						"data-uid": "src/pages/Index.tsx:93:11",
+						"data-uid": "src/pages/Index.tsx:141:11",
 						"data-prohibitions": "[editContent]",
 						children: chartData.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartContainer, {
-							"data-uid": "src/pages/Index.tsx:95:15",
+							"data-uid": "src/pages/Index.tsx:143:15",
 							"data-prohibitions": "[]",
 							config: { atual: {
 								label: "Estoque Atual",
@@ -49741,7 +49885,7 @@ function Index() {
 							} },
 							className: "h-[300px] w-full",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(BarChart, {
-								"data-uid": "src/pages/Index.tsx:99:17",
+								"data-uid": "src/pages/Index.tsx:147:17",
 								"data-prohibitions": "[]",
 								data: chartData,
 								margin: {
@@ -49752,13 +49896,13 @@ function Index() {
 								},
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CartesianGrid, {
-										"data-uid": "src/pages/Index.tsx:100:19",
+										"data-uid": "src/pages/Index.tsx:148:19",
 										"data-prohibitions": "[editContent]",
 										strokeDasharray: "3 3",
 										vertical: false
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(XAxis, {
-										"data-uid": "src/pages/Index.tsx:101:19",
+										"data-uid": "src/pages/Index.tsx:149:19",
 										"data-prohibitions": "[editContent]",
 										dataKey: "name",
 										fontSize: 12,
@@ -49766,22 +49910,22 @@ function Index() {
 										axisLine: false
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(YAxis, {
-										"data-uid": "src/pages/Index.tsx:102:19",
+										"data-uid": "src/pages/Index.tsx:150:19",
 										"data-prohibitions": "[editContent]",
 										fontSize: 12,
 										tickLine: false,
 										axisLine: false
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartTooltip, {
-										"data-uid": "src/pages/Index.tsx:103:19",
+										"data-uid": "src/pages/Index.tsx:151:19",
 										"data-prohibitions": "[editContent]",
 										content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartTooltipContent, {
-											"data-uid": "src/pages/Index.tsx:103:42",
+											"data-uid": "src/pages/Index.tsx:151:42",
 											"data-prohibitions": "[editContent]"
 										})
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bar, {
-										"data-uid": "src/pages/Index.tsx:104:19",
+										"data-uid": "src/pages/Index.tsx:152:19",
 										"data-prohibitions": "[editContent]",
 										dataKey: "atual",
 										fill: "var(--color-atual)",
@@ -49795,70 +49939,70 @@ function Index() {
 								]
 							})
 						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							"data-uid": "src/pages/Index.tsx:108:15",
+							"data-uid": "src/pages/Index.tsx:156:15",
 							"data-prohibitions": "[]",
 							className: "flex h-[300px] items-center justify-center text-muted-foreground",
 							children: "Nenhum item com estoque baixo."
 						})
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-					"data-uid": "src/pages/Index.tsx:115:9",
+					"data-uid": "src/pages/Index.tsx:163:9",
 					"data-prohibitions": "[editContent]",
 					className: "lg:col-span-3 flex flex-col",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-						"data-uid": "src/pages/Index.tsx:116:11",
+						"data-uid": "src/pages/Index.tsx:164:11",
 						"data-prohibitions": "[]",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-							"data-uid": "src/pages/Index.tsx:117:13",
+							"data-uid": "src/pages/Index.tsx:165:13",
 							"data-prohibitions": "[]",
 							children: "Atividade Recente"
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
-						"data-uid": "src/pages/Index.tsx:119:11",
+						"data-uid": "src/pages/Index.tsx:167:11",
 						"data-prohibitions": "[editContent]",
 						className: "flex-1",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							"data-uid": "src/pages/Index.tsx:120:13",
+							"data-uid": "src/pages/Index.tsx:168:13",
 							"data-prohibitions": "[editContent]",
 							className: "space-y-6",
 							children: MOCK_RECENT_ACTIVITY.map((activity, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/pages/Index.tsx:122:17",
+								"data-uid": "src/pages/Index.tsx:170:17",
 								"data-prohibitions": "[editContent]",
 								className: "flex items-center gap-4",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										"data-uid": "src/pages/Index.tsx:123:19",
+										"data-uid": "src/pages/Index.tsx:171:19",
 										"data-prohibitions": "[editContent]",
 										className: "relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											"data-uid": "src/pages/Index.tsx:124:21",
+											"data-uid": "src/pages/Index.tsx:172:21",
 											"data-prohibitions": "[editContent]",
 											className: "text-sm font-semibold text-primary",
 											children: activity.user.charAt(0)
 										}), i !== MOCK_RECENT_ACTIVITY.length - 1 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											"data-uid": "src/pages/Index.tsx:128:23",
+											"data-uid": "src/pages/Index.tsx:176:23",
 											"data-prohibitions": "[editContent]",
 											className: "absolute left-1/2 top-10 h-6 w-px -translate-x-1/2 bg-border"
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										"data-uid": "src/pages/Index.tsx:131:19",
+										"data-uid": "src/pages/Index.tsx:179:19",
 										"data-prohibitions": "[editContent]",
 										className: "flex flex-col gap-1",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											"data-uid": "src/pages/Index.tsx:132:21",
+											"data-uid": "src/pages/Index.tsx:180:21",
 											"data-prohibitions": "[editContent]",
 											className: "text-sm font-medium leading-none",
 											children: activity.user
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-											"data-uid": "src/pages/Index.tsx:133:21",
+											"data-uid": "src/pages/Index.tsx:181:21",
 											"data-prohibitions": "[editContent]",
 											className: "text-sm text-muted-foreground",
 											children: ["Atualizou ", activity.area]
 										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										"data-uid": "src/pages/Index.tsx:135:19",
+										"data-uid": "src/pages/Index.tsx:183:19",
 										"data-prohibitions": "[editContent]",
 										className: "ml-auto text-xs text-muted-foreground",
 										children: activity.time
@@ -49970,7 +50114,7 @@ var iconMap = {
 	Warehouse
 };
 function Areas() {
-	const { areas, products, counts } = useInventoryStore();
+	const { areas, subAreas, products, counts } = useInventoryStore();
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		"data-uid": "src/pages/Areas.tsx:18:5",
 		"data-prohibitions": "[editContent]",
@@ -49987,80 +50131,79 @@ function Areas() {
 				"data-uid": "src/pages/Areas.tsx:21:9",
 				"data-prohibitions": "[]",
 				className: "text-muted-foreground",
-				children: "Escolha a localização física para realizar a contagem."
+				children: "Escolha a área principal para realizar a contagem."
 			})]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			"data-uid": "src/pages/Areas.tsx:26:7",
+			"data-uid": "src/pages/Areas.tsx:24:7",
 			"data-prohibitions": "[editContent]",
 			className: "grid gap-4 sm:grid-cols-2 lg:grid-cols-3",
 			children: areas.map((area) => {
 				const Icon = iconMap[area.iconName] || Package;
-				const totalProducts = products.length;
-				const countedInArea = products.filter((p) => counts[p.id]?.[area.id] !== void 0).length;
-				const progress = totalProducts > 0 ? countedInArea / totalProducts * 100 : 0;
+				const areaSubAreas = subAreas.filter((sa) => sa.areaId === area.id);
+				const totalPossibleCounts = areaSubAreas.length * products.length;
+				let actualCounts = 0;
+				areaSubAreas.forEach((sa) => {
+					actualCounts += products.filter((p) => counts[p.id]?.[sa.id] !== void 0).length;
+				});
+				const progress = totalPossibleCounts > 0 ? actualCounts / totalPossibleCounts * 100 : 0;
 				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-					"data-uid": "src/pages/Areas.tsx:36:13",
+					"data-uid": "src/pages/Areas.tsx:39:13",
 					"data-prohibitions": "[editContent]",
 					to: `/areas/${area.id}`,
 					className: "block group",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-						"data-uid": "src/pages/Areas.tsx:37:15",
+						"data-uid": "src/pages/Areas.tsx:40:15",
 						"data-prohibitions": "[editContent]",
 						className: "h-full transition-all duration-200 group-hover:border-primary/50 group-hover:shadow-md",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
-							"data-uid": "src/pages/Areas.tsx:38:17",
+							"data-uid": "src/pages/Areas.tsx:41:17",
 							"data-prohibitions": "[editContent]",
 							className: "flex flex-row items-center justify-between pb-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/pages/Areas.tsx:39:19",
+								"data-uid": "src/pages/Areas.tsx:42:19",
 								"data-prohibitions": "[editContent]",
 								className: "flex items-center gap-3",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									"data-uid": "src/pages/Areas.tsx:40:21",
+									"data-uid": "src/pages/Areas.tsx:43:21",
 									"data-prohibitions": "[]",
 									className: "flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
-										"data-uid": "src/pages/Areas.tsx:41:23",
+										"data-uid": "src/pages/Areas.tsx:44:23",
 										"data-prohibitions": "[editContent]",
 										className: "h-5 w-5"
 									})
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-									"data-uid": "src/pages/Areas.tsx:43:21",
+									"data-uid": "src/pages/Areas.tsx:46:21",
 									"data-prohibitions": "[editContent]",
 									className: "text-lg",
 									children: area.name
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, {
-								"data-uid": "src/pages/Areas.tsx:45:19",
+								"data-uid": "src/pages/Areas.tsx:48:19",
 								"data-prohibitions": "[editContent]",
 								className: "h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors"
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-							"data-uid": "src/pages/Areas.tsx:47:17",
+							"data-uid": "src/pages/Areas.tsx:50:17",
 							"data-prohibitions": "[editContent]",
 							className: "pt-4",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/pages/Areas.tsx:48:19",
+								"data-uid": "src/pages/Areas.tsx:51:19",
 								"data-prohibitions": "[editContent]",
 								className: "flex justify-between text-sm mb-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									"data-uid": "src/pages/Areas.tsx:49:21",
-									"data-prohibitions": "[]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									"data-uid": "src/pages/Areas.tsx:52:21",
+									"data-prohibitions": "[editContent]",
 									className: "text-muted-foreground",
-									children: "Progresso"
+									children: [areaSubAreas.length, " Sub-áreas"]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									"data-uid": "src/pages/Areas.tsx:50:21",
+									"data-uid": "src/pages/Areas.tsx:53:21",
 									"data-prohibitions": "[editContent]",
 									className: "font-medium",
-									children: [
-										countedInArea,
-										" / ",
-										totalProducts,
-										" itens"
-									]
+									children: [Math.round(progress), "% Concluído"]
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Progress, {
-								"data-uid": "src/pages/Areas.tsx:54:19",
+								"data-uid": "src/pages/Areas.tsx:55:19",
 								"data-prohibitions": "[editContent]",
 								value: progress,
 								className: "h-2"
@@ -50068,6 +50211,128 @@ function Areas() {
 						})]
 					})
 				}, area.id);
+			})
+		})]
+	});
+}
+//#endregion
+//#region src/pages/SubAreas.tsx
+function SubAreas() {
+	const { areaId } = useParams();
+	const navigate = useNavigate();
+	const { areas, subAreas, products, counts } = useInventoryStore();
+	const area = areas.find((a) => a.id === areaId);
+	const areaSubAreas = subAreas.filter((sa) => sa.areaId === areaId);
+	if (!area) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		"data-uid": "src/pages/SubAreas.tsx:17:12",
+		"data-prohibitions": "[]",
+		className: "p-8 text-center",
+		children: "Área não encontrada."
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		"data-uid": "src/pages/SubAreas.tsx:21:5",
+		"data-prohibitions": "[editContent]",
+		className: "space-y-6",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			"data-uid": "src/pages/SubAreas.tsx:22:7",
+			"data-prohibitions": "[editContent]",
+			className: "flex items-center gap-2 pb-2 border-b",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				"data-uid": "src/pages/SubAreas.tsx:23:9",
+				"data-prohibitions": "[]",
+				variant: "ghost",
+				size: "icon",
+				onClick: () => navigate("/areas"),
+				className: "-ml-2",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, {
+					"data-uid": "src/pages/SubAreas.tsx:24:11",
+					"data-prohibitions": "[editContent]",
+					className: "h-5 w-5"
+				})
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-uid": "src/pages/SubAreas.tsx:26:9",
+				"data-prohibitions": "[editContent]",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+					"data-uid": "src/pages/SubAreas.tsx:27:11",
+					"data-prohibitions": "[editContent]",
+					className: "text-xl font-bold tracking-tight",
+					children: area.name
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					"data-uid": "src/pages/SubAreas.tsx:28:11",
+					"data-prohibitions": "[]",
+					className: "text-sm text-muted-foreground",
+					children: "Selecione a sub-área para contagem."
+				})]
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			"data-uid": "src/pages/SubAreas.tsx:32:7",
+			"data-prohibitions": "[editContent]",
+			className: "grid gap-4 sm:grid-cols-2 lg:grid-cols-3",
+			children: areaSubAreas.map((subArea) => {
+				const totalProducts = products.length;
+				const countedInSubArea = products.filter((p) => counts[p.id]?.[subArea.id] !== void 0).length;
+				const progress = totalProducts > 0 ? countedInSubArea / totalProducts * 100 : 0;
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+					"data-uid": "src/pages/SubAreas.tsx:41:13",
+					"data-prohibitions": "[editContent]",
+					to: `/subareas/${subArea.id}`,
+					className: "block group",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+						"data-uid": "src/pages/SubAreas.tsx:42:15",
+						"data-prohibitions": "[editContent]",
+						className: "h-full transition-all duration-200 group-hover:border-primary/50 group-hover:shadow-md",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
+							"data-uid": "src/pages/SubAreas.tsx:43:17",
+							"data-prohibitions": "[editContent]",
+							className: "flex flex-row items-center justify-between pb-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								"data-uid": "src/pages/SubAreas.tsx:44:19",
+								"data-prohibitions": "[editContent]",
+								className: "flex items-center gap-3",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
+									"data-uid": "src/pages/SubAreas.tsx:45:21",
+									"data-prohibitions": "[editContent]",
+									className: "text-lg",
+									children: subArea.name
+								})
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, {
+								"data-uid": "src/pages/SubAreas.tsx:47:19",
+								"data-prohibitions": "[editContent]",
+								className: "h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors"
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
+							"data-uid": "src/pages/SubAreas.tsx:49:17",
+							"data-prohibitions": "[editContent]",
+							className: "pt-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								"data-uid": "src/pages/SubAreas.tsx:50:19",
+								"data-prohibitions": "[editContent]",
+								className: "flex justify-between text-sm mb-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									"data-uid": "src/pages/SubAreas.tsx:51:21",
+									"data-prohibitions": "[]",
+									className: "text-muted-foreground",
+									children: "Progresso"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									"data-uid": "src/pages/SubAreas.tsx:52:21",
+									"data-prohibitions": "[editContent]",
+									className: "font-medium",
+									children: [
+										countedInSubArea,
+										" / ",
+										totalProducts,
+										" itens"
+									]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Progress, {
+								"data-uid": "src/pages/SubAreas.tsx:56:19",
+								"data-prohibitions": "[editContent]",
+								value: progress,
+								className: "h-2"
+							})]
+						})]
+					})
+				}, subArea.id);
 			})
 		})]
 	});
@@ -52160,11 +52425,12 @@ function AreaCount() {
 	const { id } = useParams();
 	const navigate = useNavigate();
 	const { toast } = useToast();
-	const { areas, categories, products, getAreaCount, setCount } = useInventoryStore();
+	const { areas, subAreas, categories, products, getSubAreaCount, setCount } = useInventoryStore();
 	const [activeTab, setActiveTab] = (0, import_react.useState)("all");
 	const [search, setSearch] = (0, import_react.useState)("");
 	const [isConfirmOpen, setIsConfirmOpen] = (0, import_react.useState)(false);
-	const area = (0, import_react.useMemo)(() => areas.find((a) => a.id === id), [areas, id]);
+	const subArea = (0, import_react.useMemo)(() => subAreas.find((sa) => sa.id === id), [subAreas, id]);
+	const area = (0, import_react.useMemo)(() => subArea ? areas.find((a) => a.id === subArea.areaId) : null, [subArea, areas]);
 	const filteredProducts = (0, import_react.useMemo)(() => {
 		return products.filter((p) => {
 			const matchesTab = activeTab === "all" || p.categoryId === activeTab;
@@ -52176,59 +52442,63 @@ function AreaCount() {
 		activeTab,
 		search
 	]);
-	if (!area) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		"data-uid": "src/pages/AreaCount.tsx:40:12",
+	if (!subArea || !area) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		"data-uid": "src/pages/AreaCount.tsx:44:12",
 		"data-prohibitions": "[]",
 		className: "p-8 text-center",
-		children: "Área não encontrada."
+		children: "Sub-área não encontrada."
 	});
-	const countedItems = products.filter((p) => getAreaCount(p.id, area.id) !== void 0).length;
+	const countedItems = products.filter((p) => getSubAreaCount(p.id, subArea.id) !== void 0).length;
 	const totalItems = products.length;
 	const isComplete = countedItems === totalItems;
 	const handleFinish = () => {
 		setIsConfirmOpen(false);
 		toast({
 			title: "Contagem Salva",
-			description: `A contagem da área ${area.name} foi registrada.`,
+			description: `A contagem da sub-área ${subArea.name} foi registrada.`,
 			action: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, {
-				"data-uid": "src/pages/AreaCount.tsx:52:15",
+				"data-uid": "src/pages/AreaCount.tsx:58:15",
 				"data-prohibitions": "[editContent]",
 				className: "text-success h-5 w-5"
 			})
 		});
-		navigate("/areas");
+		navigate(`/areas/${area.id}`);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		"data-uid": "src/pages/AreaCount.tsx:58:5",
+		"data-uid": "src/pages/AreaCount.tsx:64:5",
 		"data-prohibitions": "[editContent]",
 		className: "space-y-4 pb-20 md:pb-6 relative",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-uid": "src/pages/AreaCount.tsx:59:7",
+				"data-uid": "src/pages/AreaCount.tsx:65:7",
 				"data-prohibitions": "[editContent]",
 				className: "flex items-center gap-2 pb-2 border-b",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-					"data-uid": "src/pages/AreaCount.tsx:60:9",
+					"data-uid": "src/pages/AreaCount.tsx:66:9",
 					"data-prohibitions": "[]",
 					variant: "ghost",
 					size: "icon",
-					onClick: () => navigate("/areas"),
+					onClick: () => navigate(`/areas/${area.id}`),
 					className: "-ml-2",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, {
-						"data-uid": "src/pages/AreaCount.tsx:61:11",
+						"data-uid": "src/pages/AreaCount.tsx:72:11",
 						"data-prohibitions": "[editContent]",
 						className: "h-5 w-5"
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/pages/AreaCount.tsx:63:9",
+					"data-uid": "src/pages/AreaCount.tsx:74:9",
 					"data-prohibitions": "[editContent]",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-						"data-uid": "src/pages/AreaCount.tsx:64:11",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+						"data-uid": "src/pages/AreaCount.tsx:75:11",
 						"data-prohibitions": "[editContent]",
 						className: "text-xl font-bold tracking-tight",
-						children: area.name
+						children: [
+							area.name,
+							" / ",
+							subArea.name
+						]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						"data-uid": "src/pages/AreaCount.tsx:65:11",
+						"data-uid": "src/pages/AreaCount.tsx:78:11",
 						"data-prohibitions": "[]",
 						className: "text-sm text-muted-foreground",
 						children: "Contagem em andamento"
@@ -52236,19 +52506,19 @@ function AreaCount() {
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-uid": "src/pages/AreaCount.tsx:69:7",
+				"data-uid": "src/pages/AreaCount.tsx:82:7",
 				"data-prohibitions": "[editContent]",
 				className: "sticky top-16 z-20 bg-background/95 backdrop-blur pt-2 pb-4 space-y-4 -mx-4 px-4 md:mx-0 md:px-0 border-b md:border-none",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/pages/AreaCount.tsx:70:9",
+					"data-uid": "src/pages/AreaCount.tsx:83:9",
 					"data-prohibitions": "[]",
 					className: "relative",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, {
-						"data-uid": "src/pages/AreaCount.tsx:71:11",
+						"data-uid": "src/pages/AreaCount.tsx:84:11",
 						"data-prohibitions": "[editContent]",
 						className: "absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-						"data-uid": "src/pages/AreaCount.tsx:72:11",
+						"data-uid": "src/pages/AreaCount.tsx:85:11",
 						"data-prohibitions": "[editContent]",
 						placeholder: "Buscar produto...",
 						className: "pl-9 bg-card",
@@ -52256,26 +52526,26 @@ function AreaCount() {
 						onChange: (e) => setSearch(e.target.value)
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tabs, {
-					"data-uid": "src/pages/AreaCount.tsx:80:9",
+					"data-uid": "src/pages/AreaCount.tsx:93:9",
 					"data-prohibitions": "[editContent]",
 					value: activeTab,
 					onValueChange: setActiveTab,
 					className: "w-full",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						"data-uid": "src/pages/AreaCount.tsx:81:11",
+						"data-uid": "src/pages/AreaCount.tsx:94:11",
 						"data-prohibitions": "[editContent]",
 						className: "overflow-x-auto pb-2 scrollbar-hide",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TabsList, {
-							"data-uid": "src/pages/AreaCount.tsx:82:13",
+							"data-uid": "src/pages/AreaCount.tsx:95:13",
 							"data-prohibitions": "[editContent]",
 							className: "w-max inline-flex",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsTrigger, {
-								"data-uid": "src/pages/AreaCount.tsx:83:15",
+								"data-uid": "src/pages/AreaCount.tsx:96:15",
 								"data-prohibitions": "[]",
 								value: "all",
 								children: "Todos"
 							}), categories.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsTrigger, {
-								"data-uid": "src/pages/AreaCount.tsx:85:17",
+								"data-uid": "src/pages/AreaCount.tsx:98:17",
 								"data-prohibitions": "[editContent]",
 								value: c.id,
 								children: c.name
@@ -52285,28 +52555,28 @@ function AreaCount() {
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-uid": "src/pages/AreaCount.tsx:94:7",
+				"data-uid": "src/pages/AreaCount.tsx:107:7",
 				"data-prohibitions": "[editContent]",
 				className: "grid gap-4 sm:grid-cols-2 lg:grid-cols-3",
 				children: [filteredProducts.map((product) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductCard, {
-					"data-uid": "src/pages/AreaCount.tsx:96:11",
+					"data-uid": "src/pages/AreaCount.tsx:109:11",
 					"data-prohibitions": "[editContent]",
 					product,
-					initialValue: getAreaCount(product.id, area.id),
-					onChange: (val) => setCount(product.id, area.id, val)
+					initialValue: getSubAreaCount(product.id, subArea.id),
+					onChange: (val) => setCount(product.id, subArea.id, val)
 				}, product.id)), filteredProducts.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					"data-uid": "src/pages/AreaCount.tsx:104:11",
+					"data-uid": "src/pages/AreaCount.tsx:117:11",
 					"data-prohibitions": "[]",
 					className: "col-span-full py-12 text-center text-muted-foreground",
 					children: "Nenhum produto encontrado."
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				"data-uid": "src/pages/AreaCount.tsx:111:7",
+				"data-uid": "src/pages/AreaCount.tsx:123:7",
 				"data-prohibitions": "[]",
 				className: "fixed bottom-20 left-0 right-0 p-4 md:static md:p-0 md:mt-8 z-30 pointer-events-none flex justify-center",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-					"data-uid": "src/pages/AreaCount.tsx:112:9",
+					"data-uid": "src/pages/AreaCount.tsx:124:9",
 					"data-prohibitions": "[]",
 					size: "lg",
 					className: "w-full max-w-sm shadow-elevation pointer-events-auto rounded-full md:rounded-md h-14 md:h-12 text-base font-semibold",
@@ -52315,81 +52585,81 @@ function AreaCount() {
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dialog, {
-				"data-uid": "src/pages/AreaCount.tsx:121:7",
+				"data-uid": "src/pages/AreaCount.tsx:133:7",
 				"data-prohibitions": "[editContent]",
 				open: isConfirmOpen,
 				onOpenChange: setIsConfirmOpen,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
-					"data-uid": "src/pages/AreaCount.tsx:122:9",
+					"data-uid": "src/pages/AreaCount.tsx:134:9",
 					"data-prohibitions": "[editContent]",
 					className: "sm:max-w-[425px]",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogHeader, {
-							"data-uid": "src/pages/AreaCount.tsx:123:11",
+							"data-uid": "src/pages/AreaCount.tsx:135:11",
 							"data-prohibitions": "[editContent]",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, {
-								"data-uid": "src/pages/AreaCount.tsx:124:13",
+								"data-uid": "src/pages/AreaCount.tsx:136:13",
 								"data-prohibitions": "[]",
 								children: "Confirmar Contagem"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogDescription, {
-								"data-uid": "src/pages/AreaCount.tsx:125:13",
+								"data-uid": "src/pages/AreaCount.tsx:137:13",
 								"data-prohibitions": "[editContent]",
 								children: [
-									"Resumo do levantamento da área ",
+									"Resumo do levantamento da sub-área ",
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
-										"data-uid": "src/pages/AreaCount.tsx:126:46",
+										"data-uid": "src/pages/AreaCount.tsx:138:50",
 										"data-prohibitions": "[editContent]",
-										children: area.name
+										children: subArea.name
 									}),
 									"."
 								]
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/pages/AreaCount.tsx:130:11",
+							"data-uid": "src/pages/AreaCount.tsx:142:11",
 							"data-prohibitions": "[editContent]",
 							className: "grid gap-4 py-4",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/pages/AreaCount.tsx:131:13",
+									"data-uid": "src/pages/AreaCount.tsx:143:13",
 									"data-prohibitions": "[editContent]",
 									className: "flex flex-col items-center justify-center p-6 bg-muted/50 rounded-lg border",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										"data-uid": "src/pages/AreaCount.tsx:132:15",
+										"data-uid": "src/pages/AreaCount.tsx:144:15",
 										"data-prohibitions": "[editContent]",
 										className: "text-4xl font-bold mb-1",
 										children: [
 											countedItems,
 											" ",
 											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-												"data-uid": "src/pages/AreaCount.tsx:134:17",
+												"data-uid": "src/pages/AreaCount.tsx:146:17",
 												"data-prohibitions": "[editContent]",
 												className: "text-xl text-muted-foreground font-normal",
 												children: ["/ ", totalItems]
 											})
 										]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										"data-uid": "src/pages/AreaCount.tsx:136:15",
+										"data-uid": "src/pages/AreaCount.tsx:148:15",
 										"data-prohibitions": "[]",
 										className: "text-sm text-muted-foreground",
 										children: "Produtos contados"
 									})]
 								}),
 								!isComplete && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/pages/AreaCount.tsx:140:15",
+									"data-uid": "src/pages/AreaCount.tsx:152:15",
 									"data-prohibitions": "[editContent]",
 									className: "flex items-start gap-3 p-3 text-sm text-warning-foreground bg-warning/10 border border-warning/30 rounded-md",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, {
-										"data-uid": "src/pages/AreaCount.tsx:141:17",
+										"data-uid": "src/pages/AreaCount.tsx:153:17",
 										"data-prohibitions": "[editContent]",
 										className: "h-5 w-5 text-warning shrink-0 mt-0.5"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-										"data-uid": "src/pages/AreaCount.tsx:142:17",
+										"data-uid": "src/pages/AreaCount.tsx:154:17",
 										"data-prohibitions": "[editContent]",
 										children: [
 											"Ainda restam ",
 											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", {
-												"data-uid": "src/pages/AreaCount.tsx:143:32",
+												"data-uid": "src/pages/AreaCount.tsx:155:32",
 												"data-prohibitions": "[editContent]",
 												children: [totalItems - countedItems, " produtos"]
 											}),
@@ -52398,15 +52668,15 @@ function AreaCount() {
 									})]
 								}),
 								isComplete && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/pages/AreaCount.tsx:150:15",
+									"data-uid": "src/pages/AreaCount.tsx:162:15",
 									"data-prohibitions": "[]",
 									className: "flex items-center justify-center gap-2 text-success p-2 animate-fade-in-up",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, {
-										"data-uid": "src/pages/AreaCount.tsx:151:17",
+										"data-uid": "src/pages/AreaCount.tsx:163:17",
 										"data-prohibitions": "[editContent]",
 										className: "h-5 w-5 animate-checkmark"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										"data-uid": "src/pages/AreaCount.tsx:152:17",
+										"data-uid": "src/pages/AreaCount.tsx:164:17",
 										"data-prohibitions": "[]",
 										className: "font-medium",
 										children: "Todos os itens foram contados!"
@@ -52415,18 +52685,18 @@ function AreaCount() {
 							]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogFooter, {
-							"data-uid": "src/pages/AreaCount.tsx:157:11",
+							"data-uid": "src/pages/AreaCount.tsx:169:11",
 							"data-prohibitions": "[]",
 							className: "flex-col sm:flex-row gap-2 sm:space-x-0",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-								"data-uid": "src/pages/AreaCount.tsx:158:13",
+								"data-uid": "src/pages/AreaCount.tsx:170:13",
 								"data-prohibitions": "[]",
 								variant: "outline",
 								onClick: () => setIsConfirmOpen(false),
 								className: "w-full sm:w-auto",
 								children: "Voltar e Revisar"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-								"data-uid": "src/pages/AreaCount.tsx:165:13",
+								"data-uid": "src/pages/AreaCount.tsx:177:13",
 								"data-prohibitions": "[]",
 								onClick: handleFinish,
 								className: "w-full sm:w-auto",
@@ -52782,81 +53052,90 @@ var NotFound = () => {
 //#endregion
 //#region src/App.tsx
 var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InventoryProvider, {
-	"data-uid": "src/App.tsx:14:3",
+	"data-uid": "src/App.tsx:15:3",
 	"data-prohibitions": "[]",
 	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
-		"data-uid": "src/App.tsx:15:5",
+		"data-uid": "src/App.tsx:16:5",
 		"data-prohibitions": "[]",
 		future: {
 			v7_startTransition: false,
 			v7_relativeSplatPath: false
 		},
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TooltipProvider, {
-			"data-uid": "src/App.tsx:16:7",
+			"data-uid": "src/App.tsx:17:7",
 			"data-prohibitions": "[]",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster$2, {
-					"data-uid": "src/App.tsx:17:9",
-					"data-prohibitions": "[editContent]"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster, {
 					"data-uid": "src/App.tsx:18:9",
 					"data-prohibitions": "[editContent]"
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Routes, {
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster, {
 					"data-uid": "src/App.tsx:19:9",
+					"data-prohibitions": "[editContent]"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Routes, {
+					"data-uid": "src/App.tsx:20:9",
 					"data-prohibitions": "[]",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Route, {
-						"data-uid": "src/App.tsx:20:11",
+						"data-uid": "src/App.tsx:21:11",
 						"data-prohibitions": "[]",
 						element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layout, {
-							"data-uid": "src/App.tsx:20:27",
+							"data-uid": "src/App.tsx:21:27",
 							"data-prohibitions": "[editContent]"
 						}),
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-								"data-uid": "src/App.tsx:21:13",
+								"data-uid": "src/App.tsx:22:13",
 								"data-prohibitions": "[editContent]",
 								path: "/",
 								element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Index, {
-									"data-uid": "src/App.tsx:21:38",
-									"data-prohibitions": "[editContent]"
-								})
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-								"data-uid": "src/App.tsx:22:13",
-								"data-prohibitions": "[editContent]",
-								path: "/areas",
-								element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Areas, {
-									"data-uid": "src/App.tsx:22:43",
+									"data-uid": "src/App.tsx:22:38",
 									"data-prohibitions": "[editContent]"
 								})
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 								"data-uid": "src/App.tsx:23:13",
 								"data-prohibitions": "[editContent]",
-								path: "/areas/:id",
-								element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AreaCount, {
-									"data-uid": "src/App.tsx:23:47",
+								path: "/areas",
+								element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Areas, {
+									"data-uid": "src/App.tsx:23:43",
 									"data-prohibitions": "[editContent]"
 								})
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
 								"data-uid": "src/App.tsx:24:13",
 								"data-prohibitions": "[editContent]",
+								path: "/areas/:areaId",
+								element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SubAreas, {
+									"data-uid": "src/App.tsx:24:51",
+									"data-prohibitions": "[editContent]"
+								})
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+								"data-uid": "src/App.tsx:25:13",
+								"data-prohibitions": "[editContent]",
+								path: "/subareas/:id",
+								element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AreaCount, {
+									"data-uid": "src/App.tsx:25:50",
+									"data-prohibitions": "[editContent]"
+								})
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
+								"data-uid": "src/App.tsx:26:13",
+								"data-prohibitions": "[editContent]",
 								path: "/resumo",
 								element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Summary, {
-									"data-uid": "src/App.tsx:24:44",
+									"data-uid": "src/App.tsx:26:44",
 									"data-prohibitions": "[editContent]"
 								})
 							})
 						]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-						"data-uid": "src/App.tsx:26:11",
+						"data-uid": "src/App.tsx:28:11",
 						"data-prohibitions": "[editContent]",
 						path: "*",
 						element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NotFound, {
-							"data-uid": "src/App.tsx:26:36",
+							"data-uid": "src/App.tsx:28:36",
 							"data-prohibitions": "[editContent]"
 						})
 					})]
@@ -52873,4 +53152,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InventoryProvider, {
 }));
 //#endregion
 
-//# sourceMappingURL=index-BIE_0XsZ.js.map
+//# sourceMappingURL=index-BQJXnsPr.js.map

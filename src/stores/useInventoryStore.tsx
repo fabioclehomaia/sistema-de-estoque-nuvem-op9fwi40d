@@ -1,22 +1,26 @@
 import React, { createContext, useContext, useState, useMemo } from 'react'
 import {
   Area,
+  SubArea,
   Category,
   MOCK_AREAS,
+  MOCK_SUBAREAS,
   MOCK_CATEGORIES,
   MOCK_PRODUCTS,
   Product,
 } from '@/lib/mock-data'
 
-type CountsState = Record<string, Record<string, number>> // productId -> areaId -> quantity
+type CountsState = Record<string, Record<string, number>> // productId -> subAreaId -> quantity
 
 interface InventoryStore {
   products: Product[]
   areas: Area[]
+  subAreas: SubArea[]
   categories: Category[]
   counts: CountsState
-  setCount: (productId: string, areaId: string, quantity: number | undefined) => void
+  setCount: (productId: string, subAreaId: string, quantity: number | undefined) => void
   getTotalCount: (productId: string) => number
+  getSubAreaCount: (productId: string, subAreaId: string) => number | undefined
   getAreaCount: (productId: string, areaId: string) => number | undefined
 }
 
@@ -24,25 +28,24 @@ const InventoryContext = createContext<InventoryStore | undefined>(undefined)
 
 export function InventoryProvider({ children }: { children: React.ReactNode }) {
   const [counts, setCounts] = useState<CountsState>({
-    // Initial mock data state to show the app working
-    p1: { a1: 20, a3: 40 },
-    p2: { a3: 25 },
-    p3: { a1: 50, a2: 10, a3: 30 },
-    p4: { a2: 8 }, // Low stock (min 10)
-    p8: { a1: 2, a2: 1 }, // Low stock (min 5, total 3)
+    p1: { sa13: 20, sa1: 40 },
+    p2: { sa13: 25 },
+    p3: { sa13: 50, sa8: 10, sa12: 30 },
+    p4: { sa5: 8 },
+    p8: { sa9: 2, sa10: 1 },
   })
 
-  const setCount = (productId: string, areaId: string, quantity: number | undefined) => {
+  const setCount = (productId: string, subAreaId: string, quantity: number | undefined) => {
     setCounts((prev) => {
       const productCounts = prev[productId] || {}
       if (quantity === undefined) {
         const newProductCounts = { ...productCounts }
-        delete newProductCounts[areaId]
+        delete newProductCounts[subAreaId]
         return { ...prev, [productId]: newProductCounts }
       }
       return {
         ...prev,
-        [productId]: { ...productCounts, [areaId]: quantity },
+        [productId]: { ...productCounts, [subAreaId]: quantity },
       }
     })
   }
@@ -52,18 +55,36 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
     return Object.values(productCounts).reduce((sum, val) => sum + val, 0)
   }
 
+  const getSubAreaCount = (productId: string, subAreaId: string) => {
+    return counts[productId]?.[subAreaId]
+  }
+
   const getAreaCount = (productId: string, areaId: string) => {
-    return counts[productId]?.[areaId]
+    const areaSubAreas = MOCK_SUBAREAS.filter((sa) => sa.areaId === areaId)
+    let total = 0
+    let hasCount = false
+
+    for (const sa of areaSubAreas) {
+      const count = counts[productId]?.[sa.id]
+      if (count !== undefined) {
+        total += count
+        hasCount = true
+      }
+    }
+
+    return hasCount ? total : undefined
   }
 
   const value = useMemo(
     () => ({
       products: MOCK_PRODUCTS,
       areas: MOCK_AREAS,
+      subAreas: MOCK_SUBAREAS,
       categories: MOCK_CATEGORIES,
       counts,
       setCount,
       getTotalCount,
+      getSubAreaCount,
       getAreaCount,
     }),
     [counts],

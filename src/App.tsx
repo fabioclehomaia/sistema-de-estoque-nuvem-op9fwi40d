@@ -5,6 +5,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import Layout from './components/Layout'
 import Index from './pages/Index'
 import Areas from './pages/Areas'
+import SubAreas from './pages/SubAreas'
 import AreaCount from './pages/AreaCount'
 import Summary from './pages/Summary'
 import NotFound from './pages/NotFound'
@@ -20,7 +21,8 @@ const App = () => (
           <Route element={<Layout />}>
             <Route path="/" element={<Index />} />
             <Route path="/areas" element={<Areas />} />
-            <Route path="/areas/:id" element={<AreaCount />} />
+            <Route path="/areas/:areaId" element={<SubAreas />} />
+            <Route path="/subareas/:id" element={<AreaCount />} />
             <Route path="/resumo" element={<Summary />} />
           </Route>
           <Route path="*" element={<NotFound />} />

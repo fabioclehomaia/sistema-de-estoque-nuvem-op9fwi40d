@@ -9,6 +9,12 @@ export type Area = {
   iconName: string
 }
 
+export type SubArea = {
+  id: string
+  areaId: string
+  name: string
+}
+
 export type Product = {
   id: string
   name: string
@@ -27,10 +33,28 @@ export const MOCK_CATEGORIES: Category[] = [
 ]
 
 export const MOCK_AREAS: Area[] = [
-  { id: 'a1', name: 'Almoxarifado Central', iconName: 'Package' },
-  { id: 'a2', name: 'Cozinha', iconName: 'ChefHat' },
-  { id: 'a3', name: 'Bar Principal', iconName: 'Wine' },
-  { id: 'a4', name: 'Depósito Externo', iconName: 'Warehouse' },
+  { id: 'a1', name: 'Cozinha', iconName: 'ChefHat' },
+  { id: 'a2', name: 'Salão', iconName: 'Warehouse' },
+  { id: 'a3', name: 'Bar', iconName: 'Wine' },
+]
+
+export const MOCK_SUBAREAS: SubArea[] = [
+  // Cozinha
+  { id: 'sa1', areaId: 'a1', name: 'Chef' },
+  { id: 'sa2', areaId: 'a1', name: 'Freezer bancada' },
+  { id: 'sa3', areaId: 'a1', name: 'Geladeira 1' },
+  { id: 'sa4', areaId: 'a1', name: 'Geladeira 2' },
+  { id: 'sa5', areaId: 'a1', name: 'Freezer externo' },
+  // Salão
+  { id: 'sa6', areaId: 'a2', name: 'Banheiro feminino' },
+  { id: 'sa7', areaId: 'a2', name: 'Banheiro masculino' },
+  { id: 'sa8', areaId: 'a2', name: 'Estoque' },
+  { id: 'sa9', areaId: 'a2', name: 'Limpeza' },
+  { id: 'sa10', areaId: 'a2', name: 'Descartáveis' },
+  { id: 'sa11', areaId: 'a2', name: 'Escritório' },
+  { id: 'sa12', areaId: 'a2', name: 'Vinhos' },
+  // Bar
+  { id: 'sa13', areaId: 'a3', name: 'Bar Principal' },
 ]
 
 export const MOCK_PRODUCTS: Product[] = [
@@ -118,7 +142,7 @@ export const MOCK_PRODUCTS: Product[] = [
 ]
 
 export const MOCK_RECENT_ACTIVITY = [
-  { id: 'act1', user: 'Carlos Silva', area: 'Bar Principal', time: '10 min atrás' },
-  { id: 'act2', user: 'Ana Souza', area: 'Cozinha', time: '1 hora atrás' },
-  { id: 'act3', user: 'Marcos Lima', area: 'Almoxarifado Central', time: '3 horas atrás' },
+  { id: 'act1', user: 'Carlos Silva', area: 'Cozinha', time: '10 min atrás' },
+  { id: 'act2', user: 'Ana Souza', area: 'Bar', time: '1 hora atrás' },
+  { id: 'act3', user: 'Marcos Lima', area: 'Salão', time: '3 horas atrás' },
 ]
