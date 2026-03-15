@@ -19,6 +19,10 @@ export default function Summary() {
   const { products, areas, getAreaCount, getTotalCount } = useInventoryStore()
   const [search, setSearch] = useState('')
 
+  const filteredProducts = useMemo(() => {
+    return products.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()))
+  }, [products, search])
+
   if (user?.role !== 'admin') {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
@@ -28,10 +32,6 @@ export default function Summary() {
       </div>
     )
   }
-
-  const filteredProducts = useMemo(() => {
-    return products.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()))
-  }, [products, search])
 
   return (
     <div className="space-y-6">

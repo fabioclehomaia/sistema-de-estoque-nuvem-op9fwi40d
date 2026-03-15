@@ -56207,33 +56207,33 @@ function Summary() {
 	const { user } = useAuthStore();
 	const { products, areas, getAreaCount, getTotalCount } = useInventoryStore();
 	const [search, setSearch] = (0, import_react.useState)("");
+	const filteredProducts = (0, import_react.useMemo)(() => {
+		return products.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()));
+	}, [products, search]);
 	if (user?.role !== "admin") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		"data-uid": "src/pages/Summary.tsx:24:7",
+		"data-uid": "src/pages/Summary.tsx:28:7",
 		"data-prohibitions": "[]",
 		className: "flex flex-col items-center justify-center py-20 text-center space-y-4",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldAlert, {
-				"data-uid": "src/pages/Summary.tsx:25:9",
+				"data-uid": "src/pages/Summary.tsx:29:9",
 				"data-prohibitions": "[editContent]",
 				className: "h-16 w-16 text-destructive"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-				"data-uid": "src/pages/Summary.tsx:26:9",
+				"data-uid": "src/pages/Summary.tsx:30:9",
 				"data-prohibitions": "[]",
 				className: "text-2xl font-bold",
 				children: "Acesso Restrito"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				"data-uid": "src/pages/Summary.tsx:27:9",
+				"data-uid": "src/pages/Summary.tsx:31:9",
 				"data-prohibitions": "[]",
 				className: "text-muted-foreground",
 				children: "Resumo consolidado visível apenas para líderes."
 			})
 		]
 	});
-	const filteredProducts = (0, import_react.useMemo)(() => {
-		return products.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()));
-	}, [products, search]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		"data-uid": "src/pages/Summary.tsx:37:5",
 		"data-prohibitions": "[editContent]",
@@ -58303,4 +58303,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, {
 }));
 //#endregion
 
-//# sourceMappingURL=index-BbSV4XF4.js.map
+//# sourceMappingURL=index-RLKDJnig.js.map
