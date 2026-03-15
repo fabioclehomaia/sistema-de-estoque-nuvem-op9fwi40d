@@ -3,6 +3,7 @@ import { Package, ChefHat, Wine, Warehouse, ChevronRight } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
 import useInventoryStore from '@/stores/useInventoryStore'
+import { useAuthStore } from '@/stores/useAuthStore'
 
 const iconMap: Record<string, React.ElementType> = {
   Package,
@@ -12,7 +13,11 @@ const iconMap: Record<string, React.ElementType> = {
 }
 
 export default function Areas() {
+  const { user } = useAuthStore()
   const { areas, subAreas, products, counts } = useInventoryStore()
+
+  const visibleAreas =
+    user?.role === 'admin' ? areas : areas.filter((a) => user?.assignedAreaIds.includes(a.id))
 
   return (
     <div className="space-y-6">
@@ -22,7 +27,7 @@ export default function Areas() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {areas.map((area) => {
+        {visibleAreas.map((area) => {
           const Icon = iconMap[area.iconName] || Package
 
           const areaSubAreas = subAreas.filter((sa) => sa.areaId === area.id)
@@ -58,6 +63,11 @@ export default function Areas() {
             </Link>
           )
         })}
+        {visibleAreas.length === 0 && (
+          <div className="col-span-full py-12 text-center text-muted-foreground border rounded-lg bg-card">
+            Você não possui áreas atribuídas para contagem.
+          </div>
+        )}
       </div>
     </div>
   )

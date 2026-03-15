@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useMemo } from 'react'
+import { useAuthStore } from './useAuthStore'
 import {
   Area,
   SubArea,
@@ -23,11 +24,17 @@ interface InventoryStore {
   getSubAreaCount: (productId: string, subAreaId: string) => number | undefined
   getAreaCount: (productId: string, areaId: string) => number | undefined
   updateProduct: (id: string, updates: Partial<Product>) => void
+  addProduct: (product: Omit<Product, 'id'>) => void
+  deleteProduct: (id: string) => void
+  importProducts: (csvText: string, unitId: string) => void
 }
 
 const InventoryContext = createContext<InventoryStore | undefined>(undefined)
 
 export function InventoryProvider({ children }: { children: React.ReactNode }) {
+  const { user } = useAuthStore()
+  const currentUnitId = user?.unitId || 'u1'
+
   const [products, setProducts] = useState<Product[]>(MOCK_PRODUCTS)
   const [counts, setCounts] = useState<CountsState>({
     p1: { sa13: 20, sa1: 40 },
@@ -36,6 +43,23 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
     p4: { sa5: 8 },
     p8: { sa9: 2, sa10: 1 },
   })
+
+  const unitProducts = useMemo(
+    () => products.filter((p) => p.unitId === currentUnitId),
+    [products, currentUnitId],
+  )
+  const unitAreas = useMemo(
+    () => MOCK_AREAS.filter((a) => a.unitId === currentUnitId),
+    [currentUnitId],
+  )
+  const unitSubAreas = useMemo(
+    () => MOCK_SUBAREAS.filter((sa) => sa.unitId === currentUnitId),
+    [currentUnitId],
+  )
+  const unitCategories = useMemo(
+    () => MOCK_CATEGORIES.filter((c) => c.unitId === currentUnitId),
+    [currentUnitId],
+  )
 
   const setCount = (productId: string, subAreaId: string, quantity: number | undefined) => {
     setCounts((prev) => {
@@ -62,7 +86,7 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
   }
 
   const getAreaCount = (productId: string, areaId: string) => {
-    const areaSubAreas = MOCK_SUBAREAS.filter((sa) => sa.areaId === areaId)
+    const areaSubAreas = unitSubAreas.filter((sa) => sa.areaId === areaId)
     let total = 0
     let hasCount = false
 
@@ -81,20 +105,61 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
     setProducts((prev) => prev.map((p) => (p.id === id ? { ...p, ...updates } : p)))
   }
 
+  const addProduct = (product: Omit<Product, 'id'>) => {
+    setProducts((prev) => [...prev, { ...product, id: `p${Date.now()}` }])
+  }
+
+  const deleteProduct = (id: string) => {
+    setProducts((prev) => prev.filter((p) => p.id !== id))
+  }
+
+  const importProducts = (csvContent: string, unitId: string) => {
+    const lines = csvContent
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l)
+    if (lines.length < 2) return
+
+    const newProducts: Product[] = lines.slice(1).map((line, i) => {
+      const parts = line.split(',')
+      const name = parts[0] || `Produto ${i}`
+      const price = parseFloat(parts[1]) || 0
+      const minStock = parseInt(parts[2], 10) || 0
+
+      return {
+        id: `p_imp_${Date.now()}_${i}`,
+        unitId,
+        name,
+        categoryId: unitCategories[0]?.id || 'c1',
+        unit: 'un',
+        imageUrl: `https://img.usecurling.com/p/200/200?q=${encodeURIComponent(name)}`,
+        minStock,
+        avgStock: 0,
+        price,
+        compoeCMV: true,
+        initialStock: 0,
+      }
+    })
+    setProducts((prev) => [...prev, ...newProducts])
+  }
+
   const value = useMemo(
     () => ({
-      products,
-      areas: MOCK_AREAS,
-      subAreas: MOCK_SUBAREAS,
-      categories: MOCK_CATEGORIES,
+      products: unitProducts,
+      areas: unitAreas,
+      subAreas: unitSubAreas,
+      categories: unitCategories,
       counts,
       setCount,
       getTotalCount,
       getSubAreaCount,
       getAreaCount,
       updateProduct,
+      addProduct,
+      deleteProduct,
+      importProducts,
     }),
-    [products, counts],
+    [unitProducts, unitAreas, unitSubAreas, unitCategories, counts],
   )
 
   return <InventoryContext.Provider value={value}>{children}</InventoryContext.Provider>

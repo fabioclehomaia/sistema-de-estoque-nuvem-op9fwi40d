@@ -1,10 +1,17 @@
 export type Category = {
   id: string
+  unitId: string
+  name: string
+}
+
+export type Unit = {
+  id: string
   name: string
 }
 
 export type Area = {
   id: string
+  unitId: string
   name: string
   iconName: string
 }
@@ -12,11 +19,13 @@ export type Area = {
 export type SubArea = {
   id: string
   areaId: string
+  unitId: string
   name: string
 }
 
 export type Product = {
   id: string
+  unitId: string
   name: string
   categoryId: string
   unit: string
@@ -28,38 +37,82 @@ export type Product = {
   initialStock: number
 }
 
+export type Role = 'admin' | 'staff'
+
+export type User = {
+  id: string
+  unitId: string
+  name: string
+  role: Role
+  assignedAreaIds: string[]
+  avatarUrl: string
+}
+
+export const MOCK_UNITS: Unit[] = [
+  { id: 'u1', name: 'Matriz - Centro' },
+  { id: 'u2', name: 'Filial - Sul' },
+]
+
+export const MOCK_USERS: User[] = [
+  {
+    id: 'usr1',
+    unitId: 'u1',
+    name: 'Carlos Admin',
+    role: 'admin',
+    assignedAreaIds: [],
+    avatarUrl: 'https://img.usecurling.com/ppl/thumbnail?gender=male&seed=1',
+  },
+  {
+    id: 'usr2',
+    unitId: 'u1',
+    name: 'Ana Cozinha',
+    role: 'staff',
+    assignedAreaIds: ['a1'],
+    avatarUrl: 'https://img.usecurling.com/ppl/thumbnail?gender=female&seed=2',
+  },
+  {
+    id: 'usr3',
+    unitId: 'u1',
+    name: 'João Bar',
+    role: 'staff',
+    assignedAreaIds: ['a3'],
+    avatarUrl: 'https://img.usecurling.com/ppl/thumbnail?gender=male&seed=3',
+  },
+]
+
 export const MOCK_CATEGORIES: Category[] = [
-  { id: 'c1', name: 'Bebidas' },
-  { id: 'c2', name: 'Proteínas' },
-  { id: 'c3', name: 'Hortifruti' },
-  { id: 'c4', name: 'Limpeza' },
+  { id: 'c1', unitId: 'u1', name: 'Bebidas' },
+  { id: 'c2', unitId: 'u1', name: 'Proteínas' },
+  { id: 'c3', unitId: 'u1', name: 'Hortifruti' },
+  { id: 'c4', unitId: 'u1', name: 'Limpeza' },
 ]
 
 export const MOCK_AREAS: Area[] = [
-  { id: 'a1', name: 'Cozinha', iconName: 'ChefHat' },
-  { id: 'a2', name: 'Salão', iconName: 'Warehouse' },
-  { id: 'a3', name: 'Bar', iconName: 'Wine' },
+  { id: 'a1', unitId: 'u1', name: 'Cozinha', iconName: 'ChefHat' },
+  { id: 'a2', unitId: 'u1', name: 'Salão', iconName: 'Warehouse' },
+  { id: 'a3', unitId: 'u1', name: 'Bar', iconName: 'Wine' },
 ]
 
 export const MOCK_SUBAREAS: SubArea[] = [
-  { id: 'sa1', areaId: 'a1', name: 'Chef' },
-  { id: 'sa2', areaId: 'a1', name: 'Freezer bancada' },
-  { id: 'sa3', areaId: 'a1', name: 'Geladeira 1' },
-  { id: 'sa4', areaId: 'a1', name: 'Geladeira 2' },
-  { id: 'sa5', areaId: 'a1', name: 'Freezer externo' },
-  { id: 'sa6', areaId: 'a2', name: 'Banheiro feminino' },
-  { id: 'sa7', areaId: 'a2', name: 'Banheiro masculino' },
-  { id: 'sa8', areaId: 'a2', name: 'Estoque' },
-  { id: 'sa9', areaId: 'a2', name: 'Limpeza' },
-  { id: 'sa10', areaId: 'a2', name: 'Descartáveis' },
-  { id: 'sa11', areaId: 'a2', name: 'Escritório' },
-  { id: 'sa12', areaId: 'a2', name: 'Vinhos' },
-  { id: 'sa13', areaId: 'a3', name: 'Bar Principal' },
+  { id: 'sa1', areaId: 'a1', unitId: 'u1', name: 'Chef' },
+  { id: 'sa2', areaId: 'a1', unitId: 'u1', name: 'Freezer bancada' },
+  { id: 'sa3', areaId: 'a1', unitId: 'u1', name: 'Geladeira 1' },
+  { id: 'sa4', areaId: 'a1', unitId: 'u1', name: 'Geladeira 2' },
+  { id: 'sa5', areaId: 'a1', unitId: 'u1', name: 'Freezer externo' },
+  { id: 'sa6', areaId: 'a2', unitId: 'u1', name: 'Banheiro feminino' },
+  { id: 'sa7', areaId: 'a2', unitId: 'u1', name: 'Banheiro masculino' },
+  { id: 'sa8', areaId: 'a2', unitId: 'u1', name: 'Estoque' },
+  { id: 'sa9', areaId: 'a2', unitId: 'u1', name: 'Limpeza' },
+  { id: 'sa10', areaId: 'a2', unitId: 'u1', name: 'Descartáveis' },
+  { id: 'sa11', areaId: 'a2', unitId: 'u1', name: 'Escritório' },
+  { id: 'sa12', areaId: 'a2', unitId: 'u1', name: 'Vinhos' },
+  { id: 'sa13', areaId: 'a3', unitId: 'u1', name: 'Bar Principal' },
 ]
 
 export const MOCK_PRODUCTS: Product[] = [
   {
     id: 'p1',
+    unitId: 'u1',
     name: 'Coca-Cola (Lata)',
     categoryId: 'c1',
     unit: 'un',
@@ -72,6 +125,7 @@ export const MOCK_PRODUCTS: Product[] = [
   },
   {
     id: 'p2',
+    unitId: 'u1',
     name: 'Cerveja IPA (Long Neck)',
     categoryId: 'c1',
     unit: 'un',
@@ -84,6 +138,7 @@ export const MOCK_PRODUCTS: Product[] = [
   },
   {
     id: 'p3',
+    unitId: 'u1',
     name: 'Água Mineral',
     categoryId: 'c1',
     unit: 'un',
@@ -96,6 +151,7 @@ export const MOCK_PRODUCTS: Product[] = [
   },
   {
     id: 'p4',
+    unitId: 'u1',
     name: 'Picanha',
     categoryId: 'c2',
     unit: 'kg',
@@ -108,6 +164,7 @@ export const MOCK_PRODUCTS: Product[] = [
   },
   {
     id: 'p5',
+    unitId: 'u1',
     name: 'Peito de Frango',
     categoryId: 'c2',
     unit: 'kg',
@@ -120,6 +177,7 @@ export const MOCK_PRODUCTS: Product[] = [
   },
   {
     id: 'p6',
+    unitId: 'u1',
     name: 'Tomate',
     categoryId: 'c3',
     unit: 'kg',
@@ -132,6 +190,7 @@ export const MOCK_PRODUCTS: Product[] = [
   },
   {
     id: 'p7',
+    unitId: 'u1',
     name: 'Cebola',
     categoryId: 'c3',
     unit: 'kg',
@@ -144,6 +203,7 @@ export const MOCK_PRODUCTS: Product[] = [
   },
   {
     id: 'p8',
+    unitId: 'u1',
     name: 'Detergente Líquido',
     categoryId: 'c4',
     unit: 'l',
@@ -156,6 +216,7 @@ export const MOCK_PRODUCTS: Product[] = [
   },
   {
     id: 'p9',
+    unitId: 'u1',
     name: 'Esponja',
     categoryId: 'c4',
     unit: 'un',

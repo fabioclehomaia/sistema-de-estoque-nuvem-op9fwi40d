@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Pencil } from 'lucide-react'
+import { useState, useRef } from 'react'
+import { Pencil, Plus, Trash2, Upload } from 'lucide-react'
 import {
   Table,
   TableBody,
@@ -21,26 +21,87 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog'
 import useInventoryStore from '@/stores/useInventoryStore'
+import { useAuthStore } from '@/stores/useAuthStore'
+import { useToast } from '@/hooks/use-toast'
 import { Product } from '@/lib/mock-data'
 
 export default function AdminProducts() {
-  const { products, updateProduct } = useInventoryStore()
+  const { user } = useAuthStore()
+  const { products, updateProduct, addProduct, deleteProduct, importProducts } = useInventoryStore()
+  const { toast } = useToast()
+
   const [editing, setEditing] = useState<Product | null>(null)
+  const [isAdding, setIsAdding] = useState(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = (event) => {
+      const text = event.target?.result as string
+      importProducts(text, user?.unitId || 'u1')
+      toast({ title: 'Sucesso', description: 'Produtos importados via CSV.' })
+    }
+    reader.readAsText(file)
+    if (fileInputRef.current) fileInputRef.current.value = ''
+  }
 
   const handleSave = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!editing) return
     const formData = new FormData(e.currentTarget)
+    const name = formData.get('name') as string
     const price = parseFloat(formData.get('price') as string)
     const minStock = parseInt(formData.get('minStock') as string, 10)
     const compoeCMV = formData.get('compoeCMV') === 'on'
 
-    updateProduct(editing.id, { price, minStock, compoeCMV })
-    setEditing(null)
+    if (editing) {
+      updateProduct(editing.id, { name, price, minStock, compoeCMV })
+      setEditing(null)
+    } else {
+      addProduct({
+        name,
+        price,
+        minStock,
+        compoeCMV,
+        unitId: user?.unitId || 'u1',
+        categoryId: 'c1',
+        unit: 'un',
+        imageUrl: `https://img.usecurling.com/p/200/200?q=${encodeURIComponent(name)}`,
+        avgStock: 0,
+        initialStock: 0,
+      })
+      setIsAdding(false)
+    }
   }
 
   return (
     <div className="space-y-4">
+      <div className="flex flex-col sm:flex-row gap-2 justify-between items-start sm:items-center">
+        <h3 className="text-lg font-medium">Gestão de Produtos</h3>
+        <div className="flex gap-2 w-full sm:w-auto">
+          <Button onClick={() => setIsAdding(true)} className="flex-1 sm:flex-none">
+            <Plus className="h-4 w-4 mr-2" /> Novo Produto
+          </Button>
+          <div className="relative flex-1 sm:flex-none">
+            <input
+              type="file"
+              accept=".csv"
+              ref={fileInputRef}
+              onChange={handleImport}
+              className="hidden"
+            />
+            <Button
+              variant="outline"
+              onClick={() => fileInputRef.current?.click()}
+              className="w-full"
+            >
+              <Upload className="h-4 w-4 mr-2" /> CSV
+            </Button>
+          </div>
+        </div>
+      </div>
+
       <div className="rounded-md border bg-card overflow-hidden">
         <Table>
           <TableHeader className="bg-muted/50">
@@ -79,9 +140,19 @@ export default function AdminProducts() {
                   )}
                 </TableCell>
                 <TableCell className="text-right">
-                  <Button variant="ghost" size="icon" onClick={() => setEditing(product)}>
-                    <Pencil className="h-4 w-4" />
-                  </Button>
+                  <div className="flex justify-end gap-1">
+                    <Button variant="ghost" size="icon" onClick={() => setEditing(product)}>
+                      <Pencil className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="text-destructive"
+                      onClick={() => deleteProduct(product.id)}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
                 </TableCell>
               </TableRow>
             ))}
@@ -89,13 +160,25 @@ export default function AdminProducts() {
         </Table>
       </div>
 
-      <Dialog open={!!editing} onOpenChange={(open) => !open && setEditing(null)}>
+      <Dialog
+        open={!!editing || isAdding}
+        onOpenChange={(open) => {
+          if (!open) {
+            setEditing(null)
+            setIsAdding(false)
+          }
+        }}
+      >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Editar Parâmetros do Produto</DialogTitle>
+            <DialogTitle>{editing ? 'Editar Produto' : 'Adicionar Novo Produto'}</DialogTitle>
           </DialogHeader>
-          {editing && (
-            <form onSubmit={handleSave} className="space-y-4 py-4">
+          <form onSubmit={handleSave} className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor="name">Nome do Produto</Label>
+              <Input type="text" id="name" name="name" defaultValue={editing?.name} required />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="price">Custo Unitário (R$)</Label>
                 <Input
@@ -103,32 +186,43 @@ export default function AdminProducts() {
                   step="0.01"
                   id="price"
                   name="price"
-                  defaultValue={editing.price}
+                  defaultValue={editing?.price}
                   required
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="minStock">Estoque Mínimo ({editing.unit})</Label>
+                <Label htmlFor="minStock">Estoque Mínimo ({editing?.unit || 'un'})</Label>
                 <Input
                   type="number"
                   id="minStock"
                   name="minStock"
-                  defaultValue={editing.minStock}
+                  defaultValue={editing?.minStock}
                   required
                 />
               </div>
-              <div className="flex items-center space-x-2 pt-2">
-                <Switch id="compoeCMV" name="compoeCMV" defaultChecked={editing.compoeCMV} />
-                <Label htmlFor="compoeCMV">Produto Compõe o Cálculo do CMV</Label>
-              </div>
-              <DialogFooter className="pt-4">
-                <Button type="button" variant="outline" onClick={() => setEditing(null)}>
-                  Cancelar
-                </Button>
-                <Button type="submit">Salvar Alterações</Button>
-              </DialogFooter>
-            </form>
-          )}
+            </div>
+            <div className="flex items-center space-x-2 pt-2">
+              <Switch
+                id="compoeCMV"
+                name="compoeCMV"
+                defaultChecked={editing ? editing.compoeCMV : true}
+              />
+              <Label htmlFor="compoeCMV">Produto Compõe o Cálculo do CMV</Label>
+            </div>
+            <DialogFooter className="pt-4">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => {
+                  setEditing(null)
+                  setIsAdding(false)
+                }}
+              >
+                Cancelar
+              </Button>
+              <Button type="submit">Salvar Produto</Button>
+            </DialogFooter>
+          </form>
         </DialogContent>
       </Dialog>
     </div>

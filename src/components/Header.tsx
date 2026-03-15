@@ -1,8 +1,17 @@
-import { Cloud, User } from 'lucide-react'
+import { Cloud } from 'lucide-react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Button } from '@/components/ui/button'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { useAuthStore } from '@/stores/useAuthStore'
 
 export function Header() {
+  const { user, users, login } = useAuthStore()
+
   return (
     <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b bg-background px-4 shadow-sm md:px-6">
       <div className="flex items-center gap-2">
@@ -16,12 +25,34 @@ export function Header() {
           <Cloud className="h-4 w-4 text-success" />
           <span>Sincronizado</span>
         </div>
-        <Button variant="ghost" size="icon" className="rounded-full">
-          <Avatar className="h-8 w-8">
-            <AvatarImage src="https://img.usecurling.com/ppl/thumbnail?gender=female&seed=12" />
-            <AvatarFallback>AD</AvatarFallback>
-          </Avatar>
-        </Button>
+
+        <Select value={user?.id} onValueChange={login}>
+          <SelectTrigger className="w-[160px] h-9 border-none bg-muted/50 focus:ring-0">
+            <SelectValue placeholder="Selecione o usuário">
+              <div className="flex items-center gap-2">
+                <Avatar className="h-6 w-6">
+                  <AvatarImage src={user?.avatarUrl} />
+                  <AvatarFallback>{user?.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <span className="truncate text-xs font-medium">{user?.name}</span>
+              </div>
+            </SelectValue>
+          </SelectTrigger>
+          <SelectContent align="end">
+            {users.map((u) => (
+              <SelectItem key={u.id} value={u.id}>
+                <div className="flex items-center gap-2">
+                  <Avatar className="h-6 w-6">
+                    <AvatarImage src={u.avatarUrl} />
+                  </Avatar>
+                  <span className="text-sm">
+                    {u.name} ({u.role === 'admin' ? 'Admin' : 'Staff'})
+                  </span>
+                </div>
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
     </header>
   )

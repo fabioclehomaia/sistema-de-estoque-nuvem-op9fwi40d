@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { LayoutDashboard, ListChecks, FileText, Settings } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useAuthStore } from '@/stores/useAuthStore'
 
 const navItems = [
   { href: '/', label: 'Início', icon: LayoutDashboard },
@@ -11,11 +12,19 @@ const navItems = [
 
 export function DesktopSidebar() {
   const location = useLocation()
+  const { user } = useAuthStore()
+
+  const filteredNavItems = navItems.filter((item) => {
+    if ((item.href === '/admin' || item.href === '/resumo') && user?.role !== 'admin') {
+      return false
+    }
+    return true
+  })
 
   return (
     <aside className="hidden w-64 flex-col border-r bg-background md:flex">
       <nav className="flex-1 space-y-1 p-4">
-        {navItems.map((item) => {
+        {filteredNavItems.map((item) => {
           const isActive =
             location.pathname === item.href ||
             (item.href !== '/' && location.pathname.startsWith(item.href))
@@ -42,10 +51,18 @@ export function DesktopSidebar() {
 
 export function MobileNav() {
   const location = useLocation()
+  const { user } = useAuthStore()
+
+  const filteredNavItems = navItems.filter((item) => {
+    if ((item.href === '/admin' || item.href === '/resumo') && user?.role !== 'admin') {
+      return false
+    }
+    return true
+  })
 
   return (
     <nav className="fixed bottom-0 left-0 z-40 flex h-16 w-full items-center justify-around border-t bg-background pb-safe md:hidden">
-      {navItems.map((item) => {
+      {filteredNavItems.map((item) => {
         const isActive =
           location.pathname === item.href ||
           (item.href !== '/' && location.pathname.startsWith(item.href))

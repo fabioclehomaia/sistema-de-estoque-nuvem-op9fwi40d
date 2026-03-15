@@ -1,13 +1,15 @@
 import { Link, useParams, useNavigate } from 'react-router-dom'
-import { ChevronRight, ArrowLeft } from 'lucide-react'
+import { ChevronRight, ArrowLeft, ShieldAlert } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import useInventoryStore from '@/stores/useInventoryStore'
+import { useAuthStore } from '@/stores/useAuthStore'
 
 export default function SubAreas() {
   const { areaId } = useParams()
   const navigate = useNavigate()
+  const { user } = useAuthStore()
   const { areas, subAreas, products, counts } = useInventoryStore()
 
   const area = areas.find((a) => a.id === areaId)
@@ -15,6 +17,17 @@ export default function SubAreas() {
 
   if (!area) {
     return <div className="p-8 text-center">Área não encontrada.</div>
+  }
+
+  if (user?.role === 'staff' && !user.assignedAreaIds.includes(area.id)) {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
+        <ShieldAlert className="h-16 w-16 text-destructive" />
+        <h2 className="text-2xl font-bold">Acesso Negado</h2>
+        <p className="text-muted-foreground">Você não tem permissão para acessar esta área.</p>
+        <Button onClick={() => navigate('/areas')}>Voltar</Button>
+      </div>
+    )
   }
 
   return (

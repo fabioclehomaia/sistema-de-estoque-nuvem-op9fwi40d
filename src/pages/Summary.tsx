@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Download, Filter } from 'lucide-react'
+import { Download, Filter, ShieldAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -12,10 +12,22 @@ import {
 } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import useInventoryStore from '@/stores/useInventoryStore'
+import { useAuthStore } from '@/stores/useAuthStore'
 
 export default function Summary() {
+  const { user } = useAuthStore()
   const { products, areas, getAreaCount, getTotalCount } = useInventoryStore()
   const [search, setSearch] = useState('')
+
+  if (user?.role !== 'admin') {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
+        <ShieldAlert className="h-16 w-16 text-destructive" />
+        <h2 className="text-2xl font-bold">Acesso Restrito</h2>
+        <p className="text-muted-foreground">Resumo consolidado visível apenas para líderes.</p>
+      </div>
+    )
+  }
 
   const filteredProducts = useMemo(() => {
     return products.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()))
@@ -58,7 +70,7 @@ export default function Summary() {
                   key={area.id}
                   className="text-center font-medium text-xs whitespace-nowrap"
                 >
-                  {area.name.split(' ')[0]} {/* Shorten name for table header */}
+                  {area.name.split(' ')[0]}
                 </TableHead>
               ))}
               <TableHead className="text-right font-bold text-primary">Soma Total</TableHead>
