@@ -1,11 +1,19 @@
-import { ShieldAlert } from 'lucide-react'
+import { lazy, Suspense } from 'react'
+import { ShieldAlert, Loader2 } from 'lucide-react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import AdminDashboard from '@/components/admin/AdminDashboard'
-import AdminProducts from '@/components/admin/AdminProducts'
-import AdminShopping from '@/components/admin/AdminShopping'
-import AdminCMV from '@/components/admin/AdminCMV'
-import AdminUsers from '@/components/admin/AdminUsers'
 import { useAuthStore } from '@/stores/useAuthStore'
+
+const AdminDashboard = lazy(() => import('@/components/admin/AdminDashboard'))
+const AdminProducts = lazy(() => import('@/components/admin/AdminProducts'))
+const AdminShopping = lazy(() => import('@/components/admin/AdminShopping'))
+const AdminCMV = lazy(() => import('@/components/admin/AdminCMV'))
+const AdminUsers = lazy(() => import('@/components/admin/AdminUsers'))
+
+const TabFallback = () => (
+  <div className="flex h-[400px] w-full items-center justify-center rounded-lg border bg-card/50">
+    <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+  </div>
+)
 
 export default function Admin() {
   const { user } = useAuthStore()
@@ -48,25 +56,27 @@ export default function Admin() {
           </TabsList>
         </div>
         <div className="mt-4">
-          <TabsContent value="dashboard">
-            <AdminDashboard />
-          </TabsContent>
-          <TabsContent value="products">
-            <AdminProducts />
-          </TabsContent>
-          <TabsContent value="shopping">
-            <AdminShopping />
-          </TabsContent>
-          {isGestor && (
-            <>
-              <TabsContent value="users">
-                <AdminUsers />
-              </TabsContent>
-              <TabsContent value="cmv">
-                <AdminCMV />
-              </TabsContent>
-            </>
-          )}
+          <Suspense fallback={<TabFallback />}>
+            <TabsContent value="dashboard">
+              <AdminDashboard />
+            </TabsContent>
+            <TabsContent value="products">
+              <AdminProducts />
+            </TabsContent>
+            <TabsContent value="shopping">
+              <AdminShopping />
+            </TabsContent>
+            {isGestor && (
+              <>
+                <TabsContent value="users">
+                  <AdminUsers />
+                </TabsContent>
+                <TabsContent value="cmv">
+                  <AdminCMV />
+                </TabsContent>
+              </>
+            )}
+          </Suspense>
         </div>
       </Tabs>
     </div>
