@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { LayoutDashboard, ListChecks, FileText, Settings } from 'lucide-react'
+import { LayoutDashboard, ListChecks, FileText, Settings, ShoppingCart } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useAuthStore } from '@/stores/useAuthStore'
 
@@ -7,6 +7,7 @@ const navItems = [
   { href: '/', label: 'Início', icon: LayoutDashboard },
   { href: '/areas', label: 'Contagem', icon: ListChecks },
   { href: '/resumo', label: 'Resumo', icon: FileText },
+  { href: '/compras', label: 'Compras', icon: ShoppingCart },
   { href: '/admin', label: 'Gestão', icon: Settings },
 ]
 
@@ -15,7 +16,10 @@ export function DesktopSidebar() {
   const { user } = useAuthStore()
 
   const filteredNavItems = navItems.filter((item) => {
-    if ((item.href === '/admin' || item.href === '/resumo') && user?.role !== 'admin') {
+    if (
+      (item.href === '/admin' || item.href === '/resumo' || item.href === '/compras') &&
+      user?.role !== 'admin'
+    ) {
       return false
     }
     return true
@@ -54,7 +58,10 @@ export function MobileNav() {
   const { user } = useAuthStore()
 
   const filteredNavItems = navItems.filter((item) => {
-    if ((item.href === '/admin' || item.href === '/resumo') && user?.role !== 'admin') {
+    if (
+      (item.href === '/admin' || item.href === '/resumo' || item.href === '/compras') &&
+      user?.role !== 'admin'
+    ) {
       return false
     }
     return true

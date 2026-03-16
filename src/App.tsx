@@ -9,6 +9,7 @@ import SubAreas from './pages/SubAreas'
 import AreaCount from './pages/AreaCount'
 import Summary from './pages/Summary'
 import Admin from './pages/Admin'
+import Purchases from './pages/Purchases'
 import NotFound from './pages/NotFound'
 import { InventoryProvider } from './stores/useInventoryStore'
 import { AuthProvider } from './stores/useAuthStore'
@@ -27,6 +28,7 @@ const App = () => (
               <Route path="/areas/:areaId" element={<SubAreas />} />
               <Route path="/subareas/:id" element={<AreaCount />} />
               <Route path="/resumo" element={<Summary />} />
+              <Route path="/compras" element={<Purchases />} />
               <Route path="/admin" element={<Admin />} />
             </Route>
             <Route path="*" element={<NotFound />} />

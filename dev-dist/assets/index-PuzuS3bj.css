@@ -886,6 +886,10 @@ body{
   margin-bottom: 1rem;
 }
 
+.mb-6{
+  margin-bottom: 1.5rem;
+}
+
 .ml-1{
   margin-left: 0.25rem;
 }
@@ -1120,6 +1124,10 @@ body{
   width: 2.75rem;
 }
 
+.w-12{
+  width: 3rem;
+}
+
 .w-16{
   width: 4rem;
 }
@@ -1200,6 +1208,10 @@ body{
   width: 1px;
 }
 
+.w-\[220px\]{
+  width: 220px;
+}
+
 .w-\[250px\]{
   width: 250px;
 }
@@ -1277,6 +1289,10 @@ body{
 .max-w-max{
   max-width: -moz-max-content;
   max-width: max-content;
+}
+
+.max-w-md{
+  max-width: 28rem;
 }
 
 .max-w-sm{
@@ -1617,6 +1633,10 @@ body{
   border-radius: calc(var(--radius) - 4px);
 }
 
+.rounded-xl{
+  border-radius: 0.75rem;
+}
+
 .rounded-l-md{
   border-top-left-radius: calc(var(--radius) - 2px);
   border-bottom-left-radius: calc(var(--radius) - 2px);
@@ -1697,6 +1717,10 @@ body{
   border-color: hsl(var(--input));
 }
 
+.border-muted-foreground\/25{
+  border-color: hsl(var(--muted-foreground) / 0.25);
+}
+
 .border-primary{
   border-color: hsl(var(--primary));
 }
@@ -1707,6 +1731,10 @@ body{
 
 .border-sidebar-border{
   border-color: hsl(var(--sidebar-border));
+}
+
+.border-success{
+  border-color: hsl(var(--success));
 }
 
 .border-transparent{
@@ -1822,6 +1850,10 @@ body{
   background-color: hsl(var(--success));
 }
 
+.bg-success\/5{
+  background-color: hsl(var(--success) / 0.05);
+}
+
 .bg-transparent{
   background-color: transparent;
 }
@@ -1853,6 +1885,10 @@ body{
 
 .p-1{
   padding: 0.25rem;
+}
+
+.p-12{
+  padding: 3rem;
 }
 
 .p-2{
@@ -1937,6 +1973,11 @@ body{
 .py-12{
   padding-top: 3rem;
   padding-bottom: 3rem;
+}
+
+.py-16{
+  padding-top: 4rem;
+  padding-bottom: 4rem;
 }
 
 .py-2{
@@ -2039,6 +2080,10 @@ body{
 
 .pt-4{
   padding-top: 1rem;
+}
+
+.pt-6{
+  padding-top: 1.5rem;
 }
 
 .pt-8{
@@ -2589,6 +2634,10 @@ body{
   border-bottom-right-radius: calc(var(--radius) - 2px);
 }
 
+.hover\:border-primary\/50:hover{
+  border-color: hsl(var(--primary) / 0.5);
+}
+
 .hover\:bg-accent:hover{
   background-color: hsl(var(--accent));
 }
@@ -2615,6 +2664,10 @@ body{
 
 .hover\:bg-muted\/50:hover{
   background-color: hsl(var(--muted) / 0.5);
+}
+
+.hover\:bg-primary\/5:hover{
+  background-color: hsl(var(--primary) / 0.05);
 }
 
 .hover\:bg-primary\/80:hover{
@@ -3561,6 +3614,10 @@ body{
 
   .sm\:flex{
     display: flex;
+  }
+
+  .sm\:w-72{
+    width: 18rem;
   }
 
   .sm\:w-auto{

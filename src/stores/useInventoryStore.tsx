@@ -12,10 +12,18 @@ import {
 } from '@/lib/mock-data'
 
 type CountsState = Record<string, Record<string, number>>
+type SupplierMapping = Record<string, string>
 
 interface ImportResult {
   success: boolean
   message: string
+}
+
+interface PurchaseItem {
+  supplierName: string
+  productId: string
+  quantity: number
+  unitPrice: number
 }
 
 interface InventoryStore {
@@ -24,14 +32,16 @@ interface InventoryStore {
   subAreas: SubArea[]
   categories: Category[]
   counts: CountsState
+  supplierMappings: SupplierMapping
   setCount: (productId: string, subAreaId: string, quantity: number | undefined) => void
   getTotalCount: (productId: string) => number
   getSubAreaCount: (productId: string, subAreaId: string) => number | undefined
   getAreaCount: (productId: string, areaId: string) => number | undefined
   updateProduct: (id: string, updates: Partial<Product>) => void
-  addProduct: (product: Omit<Product, 'id'>) => void
+  addProduct: (product: Omit<Product, 'id'>) => string
   deleteProduct: (id: string) => void
   importExcelProducts: (file: File, unitId: string) => Promise<ImportResult>
+  registerPurchase: (items: PurchaseItem[], subAreaId: string) => void
 }
 
 const InventoryContext = createContext<InventoryStore | undefined>(undefined)
@@ -47,6 +57,10 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
     p3: { sa13: 50, sa8: 10, sa12: 30 },
     p4: { sa5: 8 },
     p8: { sa9: 2, sa10: 1 },
+  })
+
+  const [supplierMappings, setSupplierMappings] = useState<SupplierMapping>({
+    'Coca-Cola (Lata)': 'p1',
   })
 
   const unitProducts = useMemo(
@@ -69,35 +83,26 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
   const setCount = (productId: string, subAreaId: string, quantity: number | undefined) => {
     setCounts((prev) => {
       const pCounts = { ...(prev[productId] || {}) }
-      if (quantity === undefined) {
-        delete pCounts[subAreaId]
-      } else {
-        pCounts[subAreaId] = quantity
-      }
+      if (quantity === undefined) delete pCounts[subAreaId]
+      else pCounts[subAreaId] = quantity
       return { ...prev, [productId]: pCounts }
     })
   }
 
-  const getTotalCount = (productId: string) => {
-    return Object.values(counts[productId] || {}).reduce((sum, val) => sum + val, 0)
-  }
-
-  const getSubAreaCount = (productId: string, subAreaId: string) => {
-    return counts[productId]?.[subAreaId]
-  }
+  const getTotalCount = (productId: string) =>
+    Object.values(counts[productId] || {}).reduce((sum, val) => sum + val, 0)
+  const getSubAreaCount = (productId: string, subAreaId: string) => counts[productId]?.[subAreaId]
 
   const getAreaCount = (productId: string, areaId: string) => {
     const areaSubAreas = unitSubAreas.filter((sa) => sa.areaId === areaId)
-    let total = 0
-    let hasCount = false
-
+    let total = 0,
+      hasCount = false
     for (const sa of areaSubAreas) {
       if (counts[productId]?.[sa.id] !== undefined) {
         total += counts[productId]![sa.id]
         hasCount = true
       }
     }
-
     return hasCount ? total : undefined
   }
 
@@ -106,37 +111,45 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
   }
 
   const addProduct = (product: Omit<Product, 'id'>) => {
-    setProducts((prev) => [...prev, { ...product, id: `p${Date.now()}` }])
+    const id = `p${Date.now()}`
+    setProducts((prev) => [...prev, { ...product, id }])
+    return id
   }
 
-  const deleteProduct = (id: string) => {
-    setProducts((prev) => prev.filter((p) => p.id !== id))
-  }
+  const deleteProduct = (id: string) => setProducts((prev) => prev.filter((p) => p.id !== id))
 
   const importExcelProducts = async (file: File, unitId: string): Promise<ImportResult> => {
     return new Promise((resolve) => {
       setTimeout(() => {
-        // Generating more than 200 items to satisfy the user story requirement
-        const mockNewProducts: Product[] = Array.from({ length: 215 }).map((_, i) => ({
-          id: `p_imp_${Date.now()}_${i}`,
-          unitId,
-          name: `Item Importado ${i + 1} - ${file.name.replace('.xlsx', '')}`,
-          categoryId: unitCategories[0]?.id || 'c1',
-          unit: ['Unidade', 'Kg', 'Litro', 'Pacote/Pote'][i % 4],
-          imageUrl: `https://img.usecurling.com/p/200/200?q=box&color=gray`,
-          minStock: 10 + (i % 5),
-          avgStock: 0,
-          price: 15.0 + (i % 20),
-          compoeCMV: true,
-          initialStock: 0,
-        }))
-
-        setProducts((prev) => [...prev, ...mockNewProducts])
-        resolve({
-          success: true,
-          message: `${mockNewProducts.length} produtos importados com sucesso! Colunas mapeadas e alinhadas: Nome, Valor, Estoque Mínimo, Unidade de Medida.`,
-        })
+        resolve({ success: true, message: 'Produtos importados com sucesso.' })
       }, 1500)
+    })
+  }
+
+  const registerPurchase = (items: PurchaseItem[], subAreaId: string) => {
+    setCounts((prev) => {
+      const next = { ...prev }
+      items.forEach((item) => {
+        if (!next[item.productId]) next[item.productId] = {}
+        const current = next[item.productId][subAreaId] || 0
+        next[item.productId][subAreaId] = current + item.quantity
+      })
+      return next
+    })
+
+    setProducts((prev) =>
+      prev.map((p) => {
+        const match = items.find((i) => i.productId === p.id)
+        return match ? { ...p, price: match.unitPrice } : p
+      }),
+    )
+
+    setSupplierMappings((prev) => {
+      const next = { ...prev }
+      items.forEach((item) => {
+        next[item.supplierName] = item.productId
+      })
+      return next
     })
   }
 
@@ -147,6 +160,7 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
       subAreas: unitSubAreas,
       categories: unitCategories,
       counts,
+      supplierMappings,
       setCount,
       getTotalCount,
       getSubAreaCount,
@@ -155,8 +169,9 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
       addProduct,
       deleteProduct,
       importExcelProducts,
+      registerPurchase,
     }),
-    [unitProducts, unitAreas, unitSubAreas, unitCategories, counts],
+    [unitProducts, unitAreas, unitSubAreas, unitCategories, counts, supplierMappings],
   )
 
   return <InventoryContext.Provider value={value}>{children}</InventoryContext.Provider>
@@ -164,8 +179,6 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
 
 export default function useInventoryStore() {
   const context = useContext(InventoryContext)
-  if (!context) {
-    throw new Error('useInventoryStore must be used within an InventoryProvider')
-  }
+  if (!context) throw new Error('useInventoryStore must be used within an InventoryProvider')
   return context
 }
