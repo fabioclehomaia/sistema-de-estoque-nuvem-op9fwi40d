@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { Loader2 } from 'lucide-react'
 import { Toaster } from '@/components/ui/toaster'
 import { Toaster as Sonner } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
@@ -14,19 +15,54 @@ import Purchases from './pages/Purchases'
 import NotFound from './pages/NotFound'
 import { InventoryProvider } from './stores/useInventoryStore'
 import { AuthProvider, useAuthStore } from './stores/useAuthStore'
+import ErrorBoundary from './components/ErrorBoundary'
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
-  const { user } = useAuthStore()
+  const { user, isInitialized } = useAuthStore()
+
+  if (!isInitialized) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-muted/30">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    )
+  }
+
   if (!user) {
     return <Navigate to="/login" replace />
   }
   return <>{children}</>
 }
 
+const PublicRoute = ({ children }: { children: React.ReactNode }) => {
+  const { user, isInitialized } = useAuthStore()
+
+  if (!isInitialized) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-muted/30">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    )
+  }
+
+  if (user) {
+    return <Navigate to="/" replace />
+  }
+
+  return <>{children}</>
+}
+
 const AppRoutes = () => {
   return (
     <Routes>
-      <Route path="/login" element={<Login />} />
+      <Route
+        path="/login"
+        element={
+          <PublicRoute>
+            <Login />
+          </PublicRoute>
+        }
+      />
       <Route
         element={
           <ProtectedRoute>
@@ -48,17 +84,19 @@ const AppRoutes = () => {
 }
 
 const App = () => (
-  <AuthProvider>
-    <InventoryProvider>
-      <BrowserRouter future={{ v7_startTransition: false, v7_relativeSplatPath: false }}>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <AppRoutes />
-        </TooltipProvider>
-      </BrowserRouter>
-    </InventoryProvider>
-  </AuthProvider>
+  <ErrorBoundary>
+    <AuthProvider>
+      <InventoryProvider>
+        <BrowserRouter future={{ v7_startTransition: false, v7_relativeSplatPath: false }}>
+          <TooltipProvider>
+            <Toaster />
+            <Sonner />
+            <AppRoutes />
+          </TooltipProvider>
+        </BrowserRouter>
+      </InventoryProvider>
+    </AuthProvider>
+  </ErrorBoundary>
 )
 
 export default App

@@ -4,6 +4,7 @@ import { User, MOCK_USERS, Role } from '@/lib/mock-data'
 interface AuthStore {
   user: User | null
   users: User[]
+  isInitialized: boolean
   login: (email: string, pass: string) => boolean
   logout: () => void
   addUser: (user: Omit<User, 'id'>) => void
@@ -15,6 +16,8 @@ interface AuthStore {
 const AuthContext = createContext<AuthStore | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [isInitialized, setIsInitialized] = useState(false)
+
   const [users, setUsers] = useState<User[]>(() => {
     try {
       const stored = localStorage.getItem('estoque_users')
@@ -44,6 +47,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       localStorage.removeItem('estoque_current_user')
     }
   }, [currentUser])
+
+  useEffect(() => {
+    setIsInitialized(true)
+  }, [])
 
   const login = (email: string, pass: string) => {
     const ownerEmail = import.meta.env.VITE_OWNER_EMAIL || 'admin@estoquecena.com'
@@ -110,6 +117,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     () => ({
       user: currentUser,
       users,
+      isInitialized,
       login,
       logout,
       addUser,
@@ -117,7 +125,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       deleteUser,
       resetPassword,
     }),
-    [currentUser, users],
+    [currentUser, users, isInitialized],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
