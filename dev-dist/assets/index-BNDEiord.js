@@ -27421,19 +27421,24 @@ function MobileNav() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
 		"data-uid": "src/components/Navigation.tsx:71:5",
 		"data-prohibitions": "[editContent]",
-		className: "fixed bottom-0 left-0 z-40 flex h-16 w-full items-center justify-around border-t bg-background pb-safe md:hidden",
+		className: "fixed bottom-0 left-0 z-40 flex h-[calc(4rem+env(safe-area-inset-bottom))] w-full items-center justify-around border-t bg-background pb-[env(safe-area-inset-bottom)] md:hidden shadow-[0_-1px_3px_rgba(0,0,0,0.05)]",
 		children: filteredNavItems.map((item) => {
 			const isActive = location.pathname === item.href || item.href !== "/" && location.pathname.startsWith(item.href);
 			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
 				"data-uid": "src/components/Navigation.tsx:77:11",
 				"data-prohibitions": "[editContent]",
 				to: item.href,
-				className: cn$1("flex flex-col items-center justify-center gap-1 p-2 text-xs font-medium transition-colors", isActive ? "text-primary" : "text-muted-foreground"),
+				className: cn$1("flex flex-col items-center justify-center gap-1 p-2 text-[10px] font-medium transition-colors w-full h-full", isActive ? "text-primary" : "text-muted-foreground"),
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(item.icon, {
 					"data-uid": "src/components/Navigation.tsx:85:13",
 					"data-prohibitions": "[editContent]",
-					className: "h-5 w-5"
-				}), item.label]
+					className: cn$1("h-5 w-5 mb-0.5", isActive && "fill-primary/20")
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					"data-uid": "src/components/Navigation.tsx:86:13",
+					"data-prohibitions": "[editContent]",
+					className: "truncate w-full text-center",
+					children: item.label
+				})]
 			}, item.href);
 		})
 	});
@@ -27460,7 +27465,7 @@ function Layout() {
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
 					"data-uid": "src/components/Layout.tsx:11:9",
 					"data-prohibitions": "[]",
-					className: "flex-1 overflow-y-auto pb-16 md:pb-0 relative",
+					className: "flex-1 overflow-y-auto pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0 relative",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						"data-uid": "src/components/Layout.tsx:12:11",
 						"data-prohibitions": "[]",
@@ -56014,7 +56019,7 @@ function AreaCount() {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				"data-uid": "src/pages/AreaCount.tsx:123:7",
 				"data-prohibitions": "[]",
-				className: "fixed bottom-20 left-0 right-0 p-4 md:static md:p-0 md:mt-8 z-30 pointer-events-none flex justify-center",
+				className: "fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-0 right-0 p-4 md:static md:p-0 md:mt-8 z-30 pointer-events-none flex justify-center",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 					"data-uid": "src/pages/AreaCount.tsx:124:9",
 					"data-prohibitions": "[]",
@@ -56292,29 +56297,29 @@ function Summary() {
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						"data-uid": "src/pages/Summary.tsx:41:11",
 						"data-prohibitions": "[]",
-						className: "text-muted-foreground",
+						className: "text-sm sm:text-base text-muted-foreground",
 						children: "Visão geral de todas as áreas totalizadas."
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/pages/Summary.tsx:43:9",
+					"data-uid": "src/pages/Summary.tsx:45:9",
 					"data-prohibitions": "[]",
 					className: "flex items-center gap-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-						"data-uid": "src/pages/Summary.tsx:44:11",
+						"data-uid": "src/pages/Summary.tsx:46:11",
 						"data-prohibitions": "[]",
 						variant: "outline",
 						className: "w-full sm:w-auto",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Funnel, {
-							"data-uid": "src/pages/Summary.tsx:45:13",
+							"data-uid": "src/pages/Summary.tsx:47:13",
 							"data-prohibitions": "[editContent]",
 							className: "mr-2 h-4 w-4"
 						}), " Filtros"]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-						"data-uid": "src/pages/Summary.tsx:47:11",
+						"data-uid": "src/pages/Summary.tsx:49:11",
 						"data-prohibitions": "[]",
 						className: "w-full sm:w-auto",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, {
-							"data-uid": "src/pages/Summary.tsx:48:13",
+							"data-uid": "src/pages/Summary.tsx:50:13",
 							"data-prohibitions": "[editContent]",
 							className: "mr-2 h-4 w-4"
 						}), " Exportar"]
@@ -56322,11 +56327,11 @@ function Summary() {
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				"data-uid": "src/pages/Summary.tsx:53:7",
+				"data-uid": "src/pages/Summary.tsx:55:7",
 				"data-prohibitions": "[]",
 				className: "flex items-center space-x-2",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-					"data-uid": "src/pages/Summary.tsx:54:9",
+					"data-uid": "src/pages/Summary.tsx:56:9",
 					"data-prohibitions": "[editContent]",
 					placeholder: "Buscar produto...",
 					value: search,
@@ -56335,120 +56340,120 @@ function Summary() {
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				"data-uid": "src/pages/Summary.tsx:62:7",
+				"data-uid": "src/pages/Summary.tsx:64:7",
 				"data-prohibitions": "[editContent]",
 				className: "rounded-md border bg-card overflow-hidden",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, {
-					"data-uid": "src/pages/Summary.tsx:63:9",
+					"data-uid": "src/pages/Summary.tsx:65:9",
 					"data-prohibitions": "[editContent]",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, {
-						"data-uid": "src/pages/Summary.tsx:64:11",
+						"data-uid": "src/pages/Summary.tsx:66:11",
 						"data-prohibitions": "[editContent]",
 						className: "bg-muted/50",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
-							"data-uid": "src/pages/Summary.tsx:65:13",
+							"data-uid": "src/pages/Summary.tsx:67:13",
 							"data-prohibitions": "[editContent]",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-									"data-uid": "src/pages/Summary.tsx:66:15",
+									"data-uid": "src/pages/Summary.tsx:68:15",
 									"data-prohibitions": "[]",
-									className: "w-[250px] font-semibold",
+									className: "w-[250px] font-semibold whitespace-nowrap",
 									children: "Produto"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-									"data-uid": "src/pages/Summary.tsx:67:15",
+									"data-uid": "src/pages/Summary.tsx:69:15",
 									"data-prohibitions": "[]",
-									className: "font-semibold",
+									className: "font-semibold whitespace-nowrap",
 									children: "Und."
 								}),
 								areas.map((area) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-									"data-uid": "src/pages/Summary.tsx:69:17",
+									"data-uid": "src/pages/Summary.tsx:71:17",
 									"data-prohibitions": "[editContent]",
 									className: "text-center font-medium text-xs whitespace-nowrap",
 									children: area.name.split(" ")[0]
 								}, area.id)),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-									"data-uid": "src/pages/Summary.tsx:76:15",
+									"data-uid": "src/pages/Summary.tsx:78:15",
 									"data-prohibitions": "[]",
-									className: "text-right font-bold text-primary",
+									className: "text-right font-bold text-primary whitespace-nowrap",
 									children: "Soma Total"
 								})
 							]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableBody, {
-						"data-uid": "src/pages/Summary.tsx:79:11",
+						"data-uid": "src/pages/Summary.tsx:83:11",
 						"data-prohibitions": "[editContent]",
 						children: [filteredProducts.map((product) => {
 							const total = getTotalCount(product.id);
 							const isLowStock = total > 0 && total < product.minStock;
 							const isZero = total === 0;
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
-								"data-uid": "src/pages/Summary.tsx:86:17",
+								"data-uid": "src/pages/Summary.tsx:90:17",
 								"data-prohibitions": "[editContent]",
 								className: "hover:bg-muted/30",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-										"data-uid": "src/pages/Summary.tsx:87:19",
+										"data-uid": "src/pages/Summary.tsx:91:19",
 										"data-prohibitions": "[editContent]",
-										className: "font-medium",
+										className: "font-medium whitespace-nowrap",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											"data-uid": "src/pages/Summary.tsx:88:21",
+											"data-uid": "src/pages/Summary.tsx:92:21",
 											"data-prohibitions": "[editContent]",
 											className: "flex items-center gap-2",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-												"data-uid": "src/pages/Summary.tsx:89:23",
+												"data-uid": "src/pages/Summary.tsx:93:23",
 												"data-prohibitions": "[editContent]",
 												src: product.imageUrl,
 												alt: "",
 												className: "h-8 w-8 rounded-sm object-cover"
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												"data-uid": "src/pages/Summary.tsx:94:23",
+												"data-uid": "src/pages/Summary.tsx:98:23",
 												"data-prohibitions": "[editContent]",
-												className: "truncate",
+												className: "truncate max-w-[150px] sm:max-w-[250px]",
 												children: product.name
 											})]
 										})
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-										"data-uid": "src/pages/Summary.tsx:97:19",
+										"data-uid": "src/pages/Summary.tsx:103:19",
 										"data-prohibitions": "[editContent]",
-										className: "text-muted-foreground",
+										className: "text-muted-foreground whitespace-nowrap",
 										children: product.unit
 									}),
 									areas.map((area) => {
 										const count = getAreaCount(product.id, area.id);
 										return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-											"data-uid": "src/pages/Summary.tsx:102:23",
+											"data-uid": "src/pages/Summary.tsx:110:23",
 											"data-prohibitions": "[editContent]",
-											className: "text-center text-muted-foreground",
+											className: "text-center text-muted-foreground whitespace-nowrap",
 											children: count !== void 0 ? count : "-"
 										}, area.id);
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-										"data-uid": "src/pages/Summary.tsx:108:19",
+										"data-uid": "src/pages/Summary.tsx:119:19",
 										"data-prohibitions": "[editContent]",
-										className: "text-right",
+										className: "text-right whitespace-nowrap",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											"data-uid": "src/pages/Summary.tsx:109:21",
+											"data-uid": "src/pages/Summary.tsx:120:21",
 											"data-prohibitions": "[editContent]",
 											className: "flex justify-end items-center gap-2",
 											children: [
 												isLowStock && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
-													"data-uid": "src/pages/Summary.tsx:111:25",
+													"data-uid": "src/pages/Summary.tsx:122:25",
 													"data-prohibitions": "[]",
 													variant: "outline",
 													className: "border-warning text-warning",
 													children: "Baixo"
 												}),
 												isZero && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
-													"data-uid": "src/pages/Summary.tsx:116:25",
+													"data-uid": "src/pages/Summary.tsx:127:25",
 													"data-prohibitions": "[]",
 													variant: "destructive",
 													className: "bg-destructive/10 text-destructive border-transparent hover:bg-destructive/20",
 													children: "Zerado"
 												}),
 												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-													"data-uid": "src/pages/Summary.tsx:123:23",
+													"data-uid": "src/pages/Summary.tsx:134:23",
 													"data-prohibitions": "[editContent]",
 													className: `font-bold text-base ${isLowStock ? "text-warning" : isZero ? "text-destructive" : "text-foreground"}`,
 													children: total
@@ -56459,10 +56464,10 @@ function Summary() {
 								]
 							}, product.id);
 						}), filteredProducts.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableRow, {
-							"data-uid": "src/pages/Summary.tsx:134:15",
+							"data-uid": "src/pages/Summary.tsx:145:15",
 							"data-prohibitions": "[]",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-								"data-uid": "src/pages/Summary.tsx:135:17",
+								"data-uid": "src/pages/Summary.tsx:146:17",
 								"data-prohibitions": "[]",
 								colSpan: areas.length + 3,
 								className: "h-24 text-center",
@@ -56919,32 +56924,37 @@ function AdminProducts() {
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 									"data-uid": "src/components/admin/AdminProducts.tsx:132:15",
 									"data-prohibitions": "[]",
+									className: "whitespace-nowrap",
 									children: "Produto"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 									"data-uid": "src/components/admin/AdminProducts.tsx:133:15",
 									"data-prohibitions": "[]",
+									className: "whitespace-nowrap",
 									children: "Unidade"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 									"data-uid": "src/components/admin/AdminProducts.tsx:134:15",
 									"data-prohibitions": "[]",
+									className: "whitespace-nowrap",
 									children: "Estoque Mínimo"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 									"data-uid": "src/components/admin/AdminProducts.tsx:135:15",
 									"data-prohibitions": "[]",
+									className: "whitespace-nowrap",
 									children: "Custo Unitário"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 									"data-uid": "src/components/admin/AdminProducts.tsx:136:15",
 									"data-prohibitions": "[]",
+									className: "whitespace-nowrap",
 									children: "Compõe CMV"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 									"data-uid": "src/components/admin/AdminProducts.tsx:137:15",
 									"data-prohibitions": "[]",
-									className: "text-right",
+									className: "text-right whitespace-nowrap",
 									children: "Ação"
 								})
 							]
@@ -56959,7 +56969,7 @@ function AdminProducts() {
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 									"data-uid": "src/components/admin/AdminProducts.tsx:143:17",
 									"data-prohibitions": "[editContent]",
-									className: "font-medium",
+									className: "font-medium whitespace-nowrap",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										"data-uid": "src/components/admin/AdminProducts.tsx:144:19",
 										"data-prohibitions": "[editContent]",
@@ -56973,6 +56983,7 @@ function AdminProducts() {
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											"data-uid": "src/components/admin/AdminProducts.tsx:150:21",
 											"data-prohibitions": "[editContent]",
+											className: "truncate max-w-[150px] sm:max-w-[200px]",
 											children: product.name
 										})]
 									})
@@ -56980,6 +56991,7 @@ function AdminProducts() {
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 									"data-uid": "src/components/admin/AdminProducts.tsx:153:17",
 									"data-prohibitions": "[editContent]",
+									className: "whitespace-nowrap",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 										"data-uid": "src/components/admin/AdminProducts.tsx:154:19",
 										"data-prohibitions": "[editContent]",
@@ -56990,16 +57002,19 @@ function AdminProducts() {
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 									"data-uid": "src/components/admin/AdminProducts.tsx:156:17",
 									"data-prohibitions": "[editContent]",
+									className: "whitespace-nowrap",
 									children: product.minStock
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
 									"data-uid": "src/components/admin/AdminProducts.tsx:157:17",
 									"data-prohibitions": "[editContent]",
+									className: "whitespace-nowrap",
 									children: ["R$ ", product.price.toFixed(2)]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 									"data-uid": "src/components/admin/AdminProducts.tsx:158:17",
 									"data-prohibitions": "[editContent]",
+									className: "whitespace-nowrap",
 									children: product.compoeCMV ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
 										"data-uid": "src/components/admin/AdminProducts.tsx:160:21",
 										"data-prohibitions": "[]",
@@ -57015,7 +57030,7 @@ function AdminProducts() {
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 									"data-uid": "src/components/admin/AdminProducts.tsx:165:17",
 									"data-prohibitions": "[]",
-									className: "text-right",
+									className: "text-right whitespace-nowrap",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										"data-uid": "src/components/admin/AdminProducts.tsx:166:19",
 										"data-prohibitions": "[]",
@@ -57064,6 +57079,7 @@ function AdminProducts() {
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
 					"data-uid": "src/components/admin/AdminProducts.tsx:195:9",
 					"data-prohibitions": "[editContent]",
+					className: "w-[95vw] sm:w-full",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, {
 						"data-uid": "src/components/admin/AdminProducts.tsx:196:11",
 						"data-prohibitions": "[editContent]",
@@ -57208,21 +57224,23 @@ function AdminProducts() {
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogFooter, {
 								"data-uid": "src/components/admin/AdminProducts.tsx:251:13",
 								"data-prohibitions": "[]",
-								className: "pt-4",
+								className: "pt-4 flex-col sm:flex-row gap-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 									"data-uid": "src/components/admin/AdminProducts.tsx:252:15",
 									"data-prohibitions": "[]",
 									type: "button",
 									variant: "outline",
+									className: "w-full sm:w-auto",
 									onClick: () => {
 										setEditing(null);
 										setIsAdding(false);
 									},
 									children: "Cancelar"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:262:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:263:15",
 									"data-prohibitions": "[]",
 									type: "submit",
+									className: "w-full sm:w-auto",
 									children: "Salvar Produto"
 								})]
 							})
@@ -58399,7 +58417,7 @@ function Purchases() {
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						"data-uid": "src/pages/Purchases.tsx:101:11",
 						"data-prohibitions": "[]",
-						className: "text-muted-foreground",
+						className: "text-sm sm:text-base text-muted-foreground",
 						children: "Importe notas fiscais para atualizar o estoque e CMV automaticamente."
 					})]
 				})]
@@ -58415,7 +58433,7 @@ function Purchases() {
 						"data-uid": "src/pages/Purchases.tsx:110:13",
 						"data-prohibitions": "[]",
 						onClick: handleUpload,
-						className: "border-2 border-dashed border-muted-foreground/25 hover:border-primary/50 hover:bg-primary/5 rounded-xl p-12 flex flex-col items-center justify-center text-center cursor-pointer transition-colors",
+						className: "border-2 border-dashed border-muted-foreground/25 hover:border-primary/50 hover:bg-primary/5 rounded-xl p-8 sm:p-12 flex flex-col items-center justify-center text-center cursor-pointer transition-colors",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudUpload, {
 								"data-uid": "src/pages/Purchases.tsx:114:15",
@@ -58426,16 +58444,16 @@ function Purchases() {
 								"data-uid": "src/pages/Purchases.tsx:115:15",
 								"data-prohibitions": "[]",
 								className: "text-lg font-semibold mb-1",
-								children: "Clique ou arraste sua Nota Fiscal"
+								children: "Toque ou arraste sua Nota Fiscal"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								"data-uid": "src/pages/Purchases.tsx:116:15",
 								"data-prohibitions": "[]",
 								className: "text-sm text-muted-foreground mb-6",
-								children: "Suporta arquivos PDF, JPG e PNG"
+								children: "Suporta arquivos PDF, JPG (Fotos) e PNG"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-								"data-uid": "src/pages/Purchases.tsx:117:15",
+								"data-uid": "src/pages/Purchases.tsx:119:15",
 								"data-prohibitions": "[]",
 								children: "Selecionar Arquivo"
 							})
@@ -58444,18 +58462,18 @@ function Purchases() {
 				})
 			}),
 			step === "process" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Card, {
-				"data-uid": "src/pages/Purchases.tsx:124:9",
+				"data-uid": "src/pages/Purchases.tsx:126:9",
 				"data-prohibitions": "[]",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-					"data-uid": "src/pages/Purchases.tsx:125:11",
+					"data-uid": "src/pages/Purchases.tsx:127:11",
 					"data-prohibitions": "[]",
-					className: "py-20 flex flex-col items-center justify-center space-y-4",
+					className: "py-20 flex flex-col items-center justify-center space-y-4 text-center",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, {
-						"data-uid": "src/pages/Purchases.tsx:126:13",
+						"data-uid": "src/pages/Purchases.tsx:128:13",
 						"data-prohibitions": "[editContent]",
 						className: "h-10 w-10 text-primary animate-spin"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						"data-uid": "src/pages/Purchases.tsx:127:13",
+						"data-uid": "src/pages/Purchases.tsx:129:13",
 						"data-prohibitions": "[]",
 						className: "font-medium text-lg",
 						children: "Lendo documento e extraindo itens..."
@@ -58463,215 +58481,312 @@ function Purchases() {
 				})
 			}),
 			step === "match" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-				"data-uid": "src/pages/Purchases.tsx:133:9",
+				"data-uid": "src/pages/Purchases.tsx:135:9",
 				"data-prohibitions": "[editContent]",
 				className: "animate-fade-in-up",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
-					"data-uid": "src/pages/Purchases.tsx:134:11",
+					"data-uid": "src/pages/Purchases.tsx:136:11",
 					"data-prohibitions": "[]",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-						"data-uid": "src/pages/Purchases.tsx:135:13",
+						"data-uid": "src/pages/Purchases.tsx:137:13",
 						"data-prohibitions": "[]",
 						children: "Conciliação de Itens (\"De-Para\")"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, {
-						"data-uid": "src/pages/Purchases.tsx:136:13",
+						"data-uid": "src/pages/Purchases.tsx:138:13",
 						"data-prohibitions": "[]",
 						children: "Revise os itens extraídos e vincule-os aos produtos do sistema Estoque Cena."
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-					"data-uid": "src/pages/Purchases.tsx:140:11",
+					"data-uid": "src/pages/Purchases.tsx:142:11",
 					"data-prohibitions": "[editContent]",
 					className: "space-y-6",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						"data-uid": "src/pages/Purchases.tsx:141:13",
-						"data-prohibitions": "[editContent]",
-						className: "rounded-md border bg-card overflow-hidden",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, {
-							"data-uid": "src/pages/Purchases.tsx:142:15",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							"data-uid": "src/pages/Purchases.tsx:144:13",
 							"data-prohibitions": "[editContent]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, {
-								"data-uid": "src/pages/Purchases.tsx:143:17",
-								"data-prohibitions": "[]",
-								className: "bg-muted/50",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
-									"data-uid": "src/pages/Purchases.tsx:144:19",
-									"data-prohibitions": "[]",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-											"data-uid": "src/pages/Purchases.tsx:145:21",
-											"data-prohibitions": "[]",
-											children: "Produto na Nota (Fornecedor)"
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-											"data-uid": "src/pages/Purchases.tsx:146:21",
-											"data-prohibitions": "[]",
-											className: "text-center",
-											children: "Qtd"
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-											"data-uid": "src/pages/Purchases.tsx:147:21",
-											"data-prohibitions": "[]",
-											className: "text-right",
-											children: "Preço Un."
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-											"data-uid": "src/pages/Purchases.tsx:148:21",
-											"data-prohibitions": "[]",
-											children: "Produto no Estoque Cena"
-										})
-									]
-								})
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, {
-								"data-uid": "src/pages/Purchases.tsx:151:17",
+							className: "hidden md:block rounded-md border bg-card overflow-hidden",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, {
+								"data-uid": "src/pages/Purchases.tsx:145:15",
 								"data-prohibitions": "[editContent]",
-								children: MOCK_INVOICE.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
-									"data-uid": "src/pages/Purchases.tsx:153:21",
-									"data-prohibitions": "[editContent]",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-											"data-uid": "src/pages/Purchases.tsx:154:23",
-											"data-prohibitions": "[editContent]",
-											className: "font-medium",
-											children: item.name
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-											"data-uid": "src/pages/Purchases.tsx:155:23",
-											"data-prohibitions": "[editContent]",
-											className: "text-center",
-											children: item.qty
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-											"data-uid": "src/pages/Purchases.tsx:156:23",
-											"data-prohibitions": "[editContent]",
-											className: "text-right",
-											children: ["R$ ", item.price.toFixed(2)]
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-											"data-uid": "src/pages/Purchases.tsx:157:23",
-											"data-prohibitions": "[editContent]",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-												"data-uid": "src/pages/Purchases.tsx:158:25",
-												"data-prohibitions": "[editContent]",
-												className: "flex gap-2 items-center",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
-													"data-uid": "src/pages/Purchases.tsx:159:27",
-													"data-prohibitions": "[editContent]",
-													value: mappings[item.id] || "",
-													onValueChange: (v) => setMappings((p) => ({
-														...p,
-														[item.id]: v
-													})),
-													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, {
-														"data-uid": "src/pages/Purchases.tsx:163:29",
-														"data-prohibitions": "[]",
-														className: "w-[220px]",
-														children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {
-															"data-uid": "src/pages/Purchases.tsx:164:31",
-															"data-prohibitions": "[editContent]",
-															placeholder: "Selecione um produto..."
-														})
-													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, {
-														"data-uid": "src/pages/Purchases.tsx:166:29",
-														"data-prohibitions": "[editContent]",
-														children: products.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-															"data-uid": "src/pages/Purchases.tsx:168:33",
-															"data-prohibitions": "[editContent]",
-															value: p.id,
-															children: p.name
-														}, p.id))
-													})]
-												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-													"data-uid": "src/pages/Purchases.tsx:174:27",
-													"data-prohibitions": "[]",
-													variant: "outline",
-													size: "icon",
-													onClick: () => setNewProdId(item.id),
-													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, {
-														"data-uid": "src/pages/Purchases.tsx:179:29",
-														"data-prohibitions": "[editContent]",
-														className: "h-4 w-4"
-													})
-												})]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, {
+									"data-uid": "src/pages/Purchases.tsx:146:17",
+									"data-prohibitions": "[]",
+									className: "bg-muted/50",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
+										"data-uid": "src/pages/Purchases.tsx:147:19",
+										"data-prohibitions": "[]",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+												"data-uid": "src/pages/Purchases.tsx:148:21",
+												"data-prohibitions": "[]",
+												className: "whitespace-nowrap",
+												children: "Produto na Nota"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+												"data-uid": "src/pages/Purchases.tsx:149:21",
+												"data-prohibitions": "[]",
+												className: "text-center whitespace-nowrap",
+												children: "Qtd"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+												"data-uid": "src/pages/Purchases.tsx:150:21",
+												"data-prohibitions": "[]",
+												className: "text-right whitespace-nowrap",
+												children: "Preço Un."
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+												"data-uid": "src/pages/Purchases.tsx:151:21",
+												"data-prohibitions": "[]",
+												className: "whitespace-nowrap",
+												children: "Produto no Estoque Cena"
 											})
+										]
+									})
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, {
+									"data-uid": "src/pages/Purchases.tsx:154:17",
+									"data-prohibitions": "[editContent]",
+									children: MOCK_INVOICE.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
+										"data-uid": "src/pages/Purchases.tsx:156:21",
+										"data-prohibitions": "[editContent]",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+												"data-uid": "src/pages/Purchases.tsx:157:23",
+												"data-prohibitions": "[editContent]",
+												className: "font-medium whitespace-nowrap",
+												children: item.name
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+												"data-uid": "src/pages/Purchases.tsx:158:23",
+												"data-prohibitions": "[editContent]",
+												className: "text-center whitespace-nowrap",
+												children: item.qty
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
+												"data-uid": "src/pages/Purchases.tsx:159:23",
+												"data-prohibitions": "[editContent]",
+												className: "text-right whitespace-nowrap",
+												children: ["R$ ", item.price.toFixed(2)]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+												"data-uid": "src/pages/Purchases.tsx:162:23",
+												"data-prohibitions": "[editContent]",
+												className: "whitespace-nowrap",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													"data-uid": "src/pages/Purchases.tsx:163:25",
+													"data-prohibitions": "[editContent]",
+													className: "flex gap-2 items-center min-w-[220px]",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+														"data-uid": "src/pages/Purchases.tsx:164:27",
+														"data-prohibitions": "[editContent]",
+														value: mappings[item.id] || "",
+														onValueChange: (v) => setMappings((p) => ({
+															...p,
+															[item.id]: v
+														})),
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, {
+															"data-uid": "src/pages/Purchases.tsx:168:29",
+															"data-prohibitions": "[]",
+															className: "w-full",
+															children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {
+																"data-uid": "src/pages/Purchases.tsx:169:31",
+																"data-prohibitions": "[editContent]",
+																placeholder: "Selecione um produto..."
+															})
+														}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, {
+															"data-uid": "src/pages/Purchases.tsx:171:29",
+															"data-prohibitions": "[editContent]",
+															children: products.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+																"data-uid": "src/pages/Purchases.tsx:173:33",
+																"data-prohibitions": "[editContent]",
+																value: p.id,
+																children: p.name
+															}, p.id))
+														})]
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+														"data-uid": "src/pages/Purchases.tsx:179:27",
+														"data-prohibitions": "[]",
+														variant: "outline",
+														size: "icon",
+														onClick: () => setNewProdId(item.id),
+														className: "shrink-0",
+														children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, {
+															"data-uid": "src/pages/Purchases.tsx:185:29",
+															"data-prohibitions": "[editContent]",
+															className: "h-4 w-4"
+														})
+													})]
+												})
+											})
+										]
+									}, item.id))
+								})]
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							"data-uid": "src/pages/Purchases.tsx:196:13",
+							"data-prohibitions": "[editContent]",
+							className: "grid grid-cols-1 gap-4 md:hidden",
+							children: MOCK_INVOICE.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								"data-uid": "src/pages/Purchases.tsx:198:17",
+								"data-prohibitions": "[editContent]",
+								className: "p-4 border rounded-lg bg-card space-y-3",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										"data-uid": "src/pages/Purchases.tsx:199:19",
+										"data-prohibitions": "[editContent]",
+										className: "flex justify-between items-start gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											"data-uid": "src/pages/Purchases.tsx:200:21",
+											"data-prohibitions": "[editContent]",
+											className: "font-medium text-sm",
+											children: item.name
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											"data-uid": "src/pages/Purchases.tsx:201:21",
+											"data-prohibitions": "[editContent]",
+											className: "font-semibold whitespace-nowrap text-sm",
+											children: ["R$ ", item.price.toFixed(2)]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										"data-uid": "src/pages/Purchases.tsx:205:19",
+										"data-prohibitions": "[editContent]",
+										className: "text-sm text-muted-foreground",
+										children: ["Qtd: ", item.qty]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										"data-uid": "src/pages/Purchases.tsx:206:19",
+										"data-prohibitions": "[editContent]",
+										className: "space-y-2 pt-2 border-t",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
+											"data-uid": "src/pages/Purchases.tsx:207:21",
+											"data-prohibitions": "[]",
+											className: "text-xs",
+											children: "Produto Correspondente"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											"data-uid": "src/pages/Purchases.tsx:208:21",
+											"data-prohibitions": "[editContent]",
+											className: "flex gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+												"data-uid": "src/pages/Purchases.tsx:209:23",
+												"data-prohibitions": "[editContent]",
+												value: mappings[item.id] || "",
+												onValueChange: (v) => setMappings((p) => ({
+													...p,
+													[item.id]: v
+												})),
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, {
+													"data-uid": "src/pages/Purchases.tsx:213:25",
+													"data-prohibitions": "[]",
+													className: "w-full",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {
+														"data-uid": "src/pages/Purchases.tsx:214:27",
+														"data-prohibitions": "[editContent]",
+														placeholder: "Selecione..."
+													})
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, {
+													"data-uid": "src/pages/Purchases.tsx:216:25",
+													"data-prohibitions": "[editContent]",
+													children: products.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+														"data-uid": "src/pages/Purchases.tsx:218:29",
+														"data-prohibitions": "[editContent]",
+														value: p.id,
+														children: p.name
+													}, p.id))
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+												"data-uid": "src/pages/Purchases.tsx:224:23",
+												"data-prohibitions": "[]",
+												variant: "outline",
+												size: "icon",
+												onClick: () => setNewProdId(item.id),
+												className: "shrink-0",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, {
+													"data-uid": "src/pages/Purchases.tsx:230:25",
+													"data-prohibitions": "[editContent]",
+													className: "h-4 w-4"
+												})
+											})]
+										})]
+									})
+								]
+							}, item.id))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							"data-uid": "src/pages/Purchases.tsx:238:13",
+							"data-prohibitions": "[editContent]",
+							className: "flex flex-col sm:flex-row justify-between items-end gap-4 border-t pt-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								"data-uid": "src/pages/Purchases.tsx:239:15",
+								"data-prohibitions": "[editContent]",
+								className: "w-full sm:w-72 space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
+									"data-uid": "src/pages/Purchases.tsx:240:17",
+									"data-prohibitions": "[]",
+									children: "Sub-área de Destino do Estoque"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+									"data-uid": "src/pages/Purchases.tsx:241:17",
+									"data-prohibitions": "[editContent]",
+									value: destArea,
+									onValueChange: setDestArea,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, {
+										"data-uid": "src/pages/Purchases.tsx:242:19",
+										"data-prohibitions": "[]",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {
+											"data-uid": "src/pages/Purchases.tsx:243:21",
+											"data-prohibitions": "[editContent]"
 										})
-									]
-								}, item.id))
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, {
+										"data-uid": "src/pages/Purchases.tsx:245:19",
+										"data-prohibitions": "[editContent]",
+										children: subAreas.map((sa) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											"data-uid": "src/pages/Purchases.tsx:247:23",
+											"data-prohibitions": "[editContent]",
+											value: sa.id,
+											children: sa.name
+										}, sa.id))
+									})]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+								"data-uid": "src/pages/Purchases.tsx:254:15",
+								"data-prohibitions": "[]",
+								size: "lg",
+								className: "w-full sm:w-auto",
+								onClick: handleConfirm,
+								disabled: !destArea || Object.keys(mappings).length !== MOCK_INVOICE.length,
+								children: "Confirmar Entrada"
 							})]
 						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/pages/Purchases.tsx:189:13",
-						"data-prohibitions": "[editContent]",
-						className: "flex flex-col sm:flex-row justify-between items-end gap-4 border-t pt-4",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/pages/Purchases.tsx:190:15",
-							"data-prohibitions": "[editContent]",
-							className: "w-full sm:w-72 space-y-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-								"data-uid": "src/pages/Purchases.tsx:191:17",
-								"data-prohibitions": "[]",
-								children: "Sub-área de Destino do Estoque"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
-								"data-uid": "src/pages/Purchases.tsx:192:17",
-								"data-prohibitions": "[editContent]",
-								value: destArea,
-								onValueChange: setDestArea,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, {
-									"data-uid": "src/pages/Purchases.tsx:193:19",
-									"data-prohibitions": "[]",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {
-										"data-uid": "src/pages/Purchases.tsx:194:21",
-										"data-prohibitions": "[editContent]"
-									})
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, {
-									"data-uid": "src/pages/Purchases.tsx:196:19",
-									"data-prohibitions": "[editContent]",
-									children: subAreas.map((sa) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-										"data-uid": "src/pages/Purchases.tsx:198:23",
-										"data-prohibitions": "[editContent]",
-										value: sa.id,
-										children: sa.name
-									}, sa.id))
-								})]
-							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-							"data-uid": "src/pages/Purchases.tsx:205:15",
-							"data-prohibitions": "[]",
-							size: "lg",
-							onClick: handleConfirm,
-							disabled: !destArea || Object.keys(mappings).length !== MOCK_INVOICE.length,
-							children: "Confirmar Entrada"
-						})]
-					})]
+					]
 				})]
 			}),
 			step === "done" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Card, {
-				"data-uid": "src/pages/Purchases.tsx:218:9",
+				"data-uid": "src/pages/Purchases.tsx:268:9",
 				"data-prohibitions": "[]",
 				className: "animate-fade-in-up border-success bg-success/5",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardContent, {
-					"data-uid": "src/pages/Purchases.tsx:219:11",
+					"data-uid": "src/pages/Purchases.tsx:269:11",
 					"data-prohibitions": "[]",
 					className: "py-16 flex flex-col items-center justify-center space-y-4 text-center",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, {
-							"data-uid": "src/pages/Purchases.tsx:220:13",
+							"data-uid": "src/pages/Purchases.tsx:270:13",
 							"data-prohibitions": "[editContent]",
 							className: "h-16 w-16 text-success animate-checkmark"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							"data-uid": "src/pages/Purchases.tsx:221:13",
+							"data-uid": "src/pages/Purchases.tsx:271:13",
 							"data-prohibitions": "[]",
 							className: "text-2xl font-bold text-success-foreground",
 							children: "Entrada Registrada!"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							"data-uid": "src/pages/Purchases.tsx:222:13",
+							"data-uid": "src/pages/Purchases.tsx:272:13",
 							"data-prohibitions": "[]",
 							className: "text-muted-foreground max-w-md",
 							children: "O Estoque Atual e o custo unitário (CMV) dos produtos foram atualizados com sucesso."
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-							"data-uid": "src/pages/Purchases.tsx:225:13",
+							"data-uid": "src/pages/Purchases.tsx:275:13",
 							"data-prohibitions": "[]",
 							className: "mt-4",
 							onClick: () => setStep("upload"),
@@ -58681,37 +58796,38 @@ function Purchases() {
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dialog, {
-				"data-uid": "src/pages/Purchases.tsx:232:7",
+				"data-uid": "src/pages/Purchases.tsx:282:7",
 				"data-prohibitions": "[]",
 				open: !!newProdId,
 				onOpenChange: (o) => !o && setNewProdId(null),
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
-					"data-uid": "src/pages/Purchases.tsx:233:9",
+					"data-uid": "src/pages/Purchases.tsx:283:9",
 					"data-prohibitions": "[]",
+					className: "w-[95vw] sm:w-full",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, {
-						"data-uid": "src/pages/Purchases.tsx:234:11",
+						"data-uid": "src/pages/Purchases.tsx:284:11",
 						"data-prohibitions": "[]",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, {
-							"data-uid": "src/pages/Purchases.tsx:235:13",
+							"data-uid": "src/pages/Purchases.tsx:285:13",
 							"data-prohibitions": "[]",
 							children: "Cadastrar Novo Produto"
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
-						"data-uid": "src/pages/Purchases.tsx:237:11",
+						"data-uid": "src/pages/Purchases.tsx:287:11",
 						"data-prohibitions": "[]",
 						onSubmit: handleNewProd,
 						className: "space-y-4 py-4",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/pages/Purchases.tsx:238:13",
+								"data-uid": "src/pages/Purchases.tsx:288:13",
 								"data-prohibitions": "[]",
 								className: "space-y-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-									"data-uid": "src/pages/Purchases.tsx:239:15",
+									"data-uid": "src/pages/Purchases.tsx:289:15",
 									"data-prohibitions": "[]",
 									children: "Nome do Produto"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-									"data-uid": "src/pages/Purchases.tsx:240:15",
+									"data-uid": "src/pages/Purchases.tsx:290:15",
 									"data-prohibitions": "[editContent]",
 									name: "name",
 									defaultValue: newProdId ? MOCK_INVOICE.find((i) => i.id === newProdId)?.name : "",
@@ -58719,43 +58835,43 @@ function Purchases() {
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/pages/Purchases.tsx:246:13",
+								"data-uid": "src/pages/Purchases.tsx:296:13",
 								"data-prohibitions": "[]",
 								className: "grid grid-cols-2 gap-4",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/pages/Purchases.tsx:247:15",
+									"data-uid": "src/pages/Purchases.tsx:297:15",
 									"data-prohibitions": "[]",
 									className: "space-y-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-										"data-uid": "src/pages/Purchases.tsx:248:17",
+										"data-uid": "src/pages/Purchases.tsx:298:17",
 										"data-prohibitions": "[]",
 										children: "Unidade de Medida"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
-										"data-uid": "src/pages/Purchases.tsx:249:17",
+										"data-uid": "src/pages/Purchases.tsx:299:17",
 										"data-prohibitions": "[]",
 										name: "unit",
 										className: "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
 										children: [
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-												"data-uid": "src/pages/Purchases.tsx:253:19",
+												"data-uid": "src/pages/Purchases.tsx:303:19",
 												"data-prohibitions": "[]",
 												value: "Unidade",
 												children: "Unidade"
 											}),
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-												"data-uid": "src/pages/Purchases.tsx:254:19",
+												"data-uid": "src/pages/Purchases.tsx:304:19",
 												"data-prohibitions": "[]",
 												value: "Litro",
 												children: "Litro"
 											}),
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-												"data-uid": "src/pages/Purchases.tsx:255:19",
+												"data-uid": "src/pages/Purchases.tsx:305:19",
 												"data-prohibitions": "[]",
 												value: "Kg",
 												children: "Kg"
 											}),
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-												"data-uid": "src/pages/Purchases.tsx:256:19",
+												"data-uid": "src/pages/Purchases.tsx:306:19",
 												"data-prohibitions": "[]",
 												value: "Pacote/Pote",
 												children: "Pacote/Pote"
@@ -58763,15 +58879,15 @@ function Purchases() {
 										]
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/pages/Purchases.tsx:259:15",
+									"data-uid": "src/pages/Purchases.tsx:309:15",
 									"data-prohibitions": "[]",
 									className: "space-y-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-										"data-uid": "src/pages/Purchases.tsx:260:17",
+										"data-uid": "src/pages/Purchases.tsx:310:17",
 										"data-prohibitions": "[]",
 										children: "Estoque Mínimo"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-										"data-uid": "src/pages/Purchases.tsx:261:17",
+										"data-uid": "src/pages/Purchases.tsx:311:17",
 										"data-prohibitions": "[editContent]",
 										name: "minStock",
 										type: "number",
@@ -58781,12 +58897,13 @@ function Purchases() {
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogFooter, {
-								"data-uid": "src/pages/Purchases.tsx:264:13",
+								"data-uid": "src/pages/Purchases.tsx:314:13",
 								"data-prohibitions": "[]",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-									"data-uid": "src/pages/Purchases.tsx:265:15",
+									"data-uid": "src/pages/Purchases.tsx:315:15",
 									"data-prohibitions": "[]",
 									type: "submit",
+									className: "w-full sm:w-auto",
 									children: "Salvar e Selecionar"
 								})
 							})
@@ -58961,4 +59078,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, {
 }));
 //#endregion
 
-//# sourceMappingURL=index-B5pUBaL2.js.map
+//# sourceMappingURL=index-BNDEiord.js.map

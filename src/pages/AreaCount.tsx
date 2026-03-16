@@ -120,7 +120,7 @@ export default function AreaCount() {
         )}
       </div>
 
-      <div className="fixed bottom-20 left-0 right-0 p-4 md:static md:p-0 md:mt-8 z-30 pointer-events-none flex justify-center">
+      <div className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-0 right-0 p-4 md:static md:p-0 md:mt-8 z-30 pointer-events-none flex justify-center">
         <Button
           size="lg"
           className="w-full max-w-sm shadow-elevation pointer-events-auto rounded-full md:rounded-md h-14 md:h-12 text-base font-semibold"

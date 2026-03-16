@@ -98,7 +98,7 @@ export default function Purchases() {
         <ShoppingCart className="h-6 w-6 text-primary" />
         <div>
           <h2 className="text-2xl font-bold tracking-tight">Estoque Cena - Compras</h2>
-          <p className="text-muted-foreground">
+          <p className="text-sm sm:text-base text-muted-foreground">
             Importe notas fiscais para atualizar o estoque e CMV automaticamente.
           </p>
         </div>
@@ -109,11 +109,13 @@ export default function Purchases() {
           <CardContent className="pt-6">
             <div
               onClick={handleUpload}
-              className="border-2 border-dashed border-muted-foreground/25 hover:border-primary/50 hover:bg-primary/5 rounded-xl p-12 flex flex-col items-center justify-center text-center cursor-pointer transition-colors"
+              className="border-2 border-dashed border-muted-foreground/25 hover:border-primary/50 hover:bg-primary/5 rounded-xl p-8 sm:p-12 flex flex-col items-center justify-center text-center cursor-pointer transition-colors"
             >
               <UploadCloud className="h-12 w-12 text-muted-foreground mb-4" />
-              <h3 className="text-lg font-semibold mb-1">Clique ou arraste sua Nota Fiscal</h3>
-              <p className="text-sm text-muted-foreground mb-6">Suporta arquivos PDF, JPG e PNG</p>
+              <h3 className="text-lg font-semibold mb-1">Toque ou arraste sua Nota Fiscal</h3>
+              <p className="text-sm text-muted-foreground mb-6">
+                Suporta arquivos PDF, JPG (Fotos) e PNG
+              </p>
               <Button>Selecionar Arquivo</Button>
             </div>
           </CardContent>
@@ -122,7 +124,7 @@ export default function Purchases() {
 
       {step === 'process' && (
         <Card>
-          <CardContent className="py-20 flex flex-col items-center justify-center space-y-4">
+          <CardContent className="py-20 flex flex-col items-center justify-center space-y-4 text-center">
             <Loader2 className="h-10 w-10 text-primary animate-spin" />
             <p className="font-medium text-lg">Lendo documento e extraindo itens...</p>
           </CardContent>
@@ -138,29 +140,32 @@ export default function Purchases() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="rounded-md border bg-card overflow-hidden">
+            {/* Desktop View */}
+            <div className="hidden md:block rounded-md border bg-card overflow-hidden">
               <Table>
                 <TableHeader className="bg-muted/50">
                   <TableRow>
-                    <TableHead>Produto na Nota (Fornecedor)</TableHead>
-                    <TableHead className="text-center">Qtd</TableHead>
-                    <TableHead className="text-right">Preço Un.</TableHead>
-                    <TableHead>Produto no Estoque Cena</TableHead>
+                    <TableHead className="whitespace-nowrap">Produto na Nota</TableHead>
+                    <TableHead className="text-center whitespace-nowrap">Qtd</TableHead>
+                    <TableHead className="text-right whitespace-nowrap">Preço Un.</TableHead>
+                    <TableHead className="whitespace-nowrap">Produto no Estoque Cena</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {MOCK_INVOICE.map((item) => (
                     <TableRow key={item.id}>
-                      <TableCell className="font-medium">{item.name}</TableCell>
-                      <TableCell className="text-center">{item.qty}</TableCell>
-                      <TableCell className="text-right">R$ {item.price.toFixed(2)}</TableCell>
-                      <TableCell>
-                        <div className="flex gap-2 items-center">
+                      <TableCell className="font-medium whitespace-nowrap">{item.name}</TableCell>
+                      <TableCell className="text-center whitespace-nowrap">{item.qty}</TableCell>
+                      <TableCell className="text-right whitespace-nowrap">
+                        R$ {item.price.toFixed(2)}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap">
+                        <div className="flex gap-2 items-center min-w-[220px]">
                           <Select
                             value={mappings[item.id] || ''}
                             onValueChange={(v) => setMappings((p) => ({ ...p, [item.id]: v }))}
                           >
-                            <SelectTrigger className="w-[220px]">
+                            <SelectTrigger className="w-full">
                               <SelectValue placeholder="Selecione um produto..." />
                             </SelectTrigger>
                             <SelectContent>
@@ -175,6 +180,7 @@ export default function Purchases() {
                             variant="outline"
                             size="icon"
                             onClick={() => setNewProdId(item.id)}
+                            className="shrink-0"
                           >
                             <Plus className="h-4 w-4" />
                           </Button>
@@ -184,6 +190,49 @@ export default function Purchases() {
                   ))}
                 </TableBody>
               </Table>
+            </div>
+
+            {/* Mobile View */}
+            <div className="grid grid-cols-1 gap-4 md:hidden">
+              {MOCK_INVOICE.map((item) => (
+                <div key={item.id} className="p-4 border rounded-lg bg-card space-y-3">
+                  <div className="flex justify-between items-start gap-2">
+                    <span className="font-medium text-sm">{item.name}</span>
+                    <span className="font-semibold whitespace-nowrap text-sm">
+                      R$ {item.price.toFixed(2)}
+                    </span>
+                  </div>
+                  <div className="text-sm text-muted-foreground">Qtd: {item.qty}</div>
+                  <div className="space-y-2 pt-2 border-t">
+                    <Label className="text-xs">Produto Correspondente</Label>
+                    <div className="flex gap-2">
+                      <Select
+                        value={mappings[item.id] || ''}
+                        onValueChange={(v) => setMappings((p) => ({ ...p, [item.id]: v }))}
+                      >
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder="Selecione..." />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {products.map((p) => (
+                            <SelectItem key={p.id} value={p.id}>
+                              {p.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        onClick={() => setNewProdId(item.id)}
+                        className="shrink-0"
+                      >
+                        <Plus className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
 
             <div className="flex flex-col sm:flex-row justify-between items-end gap-4 border-t pt-4">
@@ -204,6 +253,7 @@ export default function Purchases() {
               </div>
               <Button
                 size="lg"
+                className="w-full sm:w-auto"
                 onClick={handleConfirm}
                 disabled={!destArea || Object.keys(mappings).length !== MOCK_INVOICE.length}
               >
@@ -230,7 +280,7 @@ export default function Purchases() {
       )}
 
       <Dialog open={!!newProdId} onOpenChange={(o) => !o && setNewProdId(null)}>
-        <DialogContent>
+        <DialogContent className="w-[95vw] sm:w-full">
           <DialogHeader>
             <DialogTitle>Cadastrar Novo Produto</DialogTitle>
           </DialogHeader>
@@ -262,7 +312,9 @@ export default function Purchases() {
               </div>
             </div>
             <DialogFooter>
-              <Button type="submit">Salvar e Selecionar</Button>
+              <Button type="submit" className="w-full sm:w-auto">
+                Salvar e Selecionar
+              </Button>
             </DialogFooter>
           </form>
         </DialogContent>

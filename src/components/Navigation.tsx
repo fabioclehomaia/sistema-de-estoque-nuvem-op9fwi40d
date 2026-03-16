@@ -68,7 +68,7 @@ export function MobileNav() {
   })
 
   return (
-    <nav className="fixed bottom-0 left-0 z-40 flex h-16 w-full items-center justify-around border-t bg-background pb-safe md:hidden">
+    <nav className="fixed bottom-0 left-0 z-40 flex h-[calc(4rem+env(safe-area-inset-bottom))] w-full items-center justify-around border-t bg-background pb-[env(safe-area-inset-bottom)] md:hidden shadow-[0_-1px_3px_rgba(0,0,0,0.05)]">
       {filteredNavItems.map((item) => {
         const isActive =
           location.pathname === item.href ||
@@ -78,12 +78,12 @@ export function MobileNav() {
             key={item.href}
             to={item.href}
             className={cn(
-              'flex flex-col items-center justify-center gap-1 p-2 text-xs font-medium transition-colors',
+              'flex flex-col items-center justify-center gap-1 p-2 text-[10px] font-medium transition-colors w-full h-full',
               isActive ? 'text-primary' : 'text-muted-foreground',
             )}
           >
-            <item.icon className="h-5 w-5" />
-            {item.label}
+            <item.icon className={cn('h-5 w-5 mb-0.5', isActive && 'fill-primary/20')} />
+            <span className="truncate w-full text-center">{item.label}</span>
           </Link>
         )
       })}

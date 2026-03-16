@@ -8,7 +8,7 @@ export default function Layout() {
       <Header />
       <div className="flex flex-1 overflow-hidden">
         <DesktopSidebar />
-        <main className="flex-1 overflow-y-auto pb-16 md:pb-0 relative">
+        <main className="flex-1 overflow-y-auto pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0 relative">
           <div className="animate-fade-in mx-auto w-full max-w-6xl p-4 md:p-6 lg:p-8">
             <Outlet />
           </div>

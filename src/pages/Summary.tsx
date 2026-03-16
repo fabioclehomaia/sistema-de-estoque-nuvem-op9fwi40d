@@ -38,7 +38,9 @@ export default function Summary() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold tracking-tight">Resumo Consolidado</h2>
-          <p className="text-muted-foreground">Visão geral de todas as áreas totalizadas.</p>
+          <p className="text-sm sm:text-base text-muted-foreground">
+            Visão geral de todas as áreas totalizadas.
+          </p>
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" className="w-full sm:w-auto">
@@ -63,8 +65,8 @@ export default function Summary() {
         <Table>
           <TableHeader className="bg-muted/50">
             <TableRow>
-              <TableHead className="w-[250px] font-semibold">Produto</TableHead>
-              <TableHead className="font-semibold">Und.</TableHead>
+              <TableHead className="w-[250px] font-semibold whitespace-nowrap">Produto</TableHead>
+              <TableHead className="font-semibold whitespace-nowrap">Und.</TableHead>
               {areas.map((area) => (
                 <TableHead
                   key={area.id}
@@ -73,7 +75,9 @@ export default function Summary() {
                   {area.name.split(' ')[0]}
                 </TableHead>
               ))}
-              <TableHead className="text-right font-bold text-primary">Soma Total</TableHead>
+              <TableHead className="text-right font-bold text-primary whitespace-nowrap">
+                Soma Total
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -84,28 +88,35 @@ export default function Summary() {
 
               return (
                 <TableRow key={product.id} className="hover:bg-muted/30">
-                  <TableCell className="font-medium">
+                  <TableCell className="font-medium whitespace-nowrap">
                     <div className="flex items-center gap-2">
                       <img
                         src={product.imageUrl}
                         alt=""
                         className="h-8 w-8 rounded-sm object-cover"
                       />
-                      <span className="truncate">{product.name}</span>
+                      <span className="truncate max-w-[150px] sm:max-w-[250px]">
+                        {product.name}
+                      </span>
                     </div>
                   </TableCell>
-                  <TableCell className="text-muted-foreground">{product.unit}</TableCell>
+                  <TableCell className="text-muted-foreground whitespace-nowrap">
+                    {product.unit}
+                  </TableCell>
 
                   {areas.map((area) => {
                     const count = getAreaCount(product.id, area.id)
                     return (
-                      <TableCell key={area.id} className="text-center text-muted-foreground">
+                      <TableCell
+                        key={area.id}
+                        className="text-center text-muted-foreground whitespace-nowrap"
+                      >
                         {count !== undefined ? count : '-'}
                       </TableCell>
                     )
                   })}
 
-                  <TableCell className="text-right">
+                  <TableCell className="text-right whitespace-nowrap">
                     <div className="flex justify-end items-center gap-2">
                       {isLowStock && (
                         <Badge variant="outline" className="border-warning text-warning">

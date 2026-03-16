@@ -129,40 +129,40 @@ export default function AdminProducts() {
         <Table>
           <TableHeader className="bg-muted/50">
             <TableRow>
-              <TableHead>Produto</TableHead>
-              <TableHead>Unidade</TableHead>
-              <TableHead>Estoque Mínimo</TableHead>
-              <TableHead>Custo Unitário</TableHead>
-              <TableHead>Compõe CMV</TableHead>
-              <TableHead className="text-right">Ação</TableHead>
+              <TableHead className="whitespace-nowrap">Produto</TableHead>
+              <TableHead className="whitespace-nowrap">Unidade</TableHead>
+              <TableHead className="whitespace-nowrap">Estoque Mínimo</TableHead>
+              <TableHead className="whitespace-nowrap">Custo Unitário</TableHead>
+              <TableHead className="whitespace-nowrap">Compõe CMV</TableHead>
+              <TableHead className="text-right whitespace-nowrap">Ação</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {products.map((product) => (
               <TableRow key={product.id}>
-                <TableCell className="font-medium">
+                <TableCell className="font-medium whitespace-nowrap">
                   <div className="flex items-center gap-2">
                     <img
                       src={product.imageUrl}
                       alt=""
                       className="h-8 w-8 rounded-sm object-cover"
                     />
-                    <span>{product.name}</span>
+                    <span className="truncate max-w-[150px] sm:max-w-[200px]">{product.name}</span>
                   </div>
                 </TableCell>
-                <TableCell>
+                <TableCell className="whitespace-nowrap">
                   <Badge variant="outline">{product.unit}</Badge>
                 </TableCell>
-                <TableCell>{product.minStock}</TableCell>
-                <TableCell>R$ {product.price.toFixed(2)}</TableCell>
-                <TableCell>
+                <TableCell className="whitespace-nowrap">{product.minStock}</TableCell>
+                <TableCell className="whitespace-nowrap">R$ {product.price.toFixed(2)}</TableCell>
+                <TableCell className="whitespace-nowrap">
                   {product.compoeCMV ? (
                     <Badge className="bg-success text-success-foreground">Sim</Badge>
                   ) : (
                     <Badge variant="secondary">Não</Badge>
                   )}
                 </TableCell>
-                <TableCell className="text-right">
+                <TableCell className="text-right whitespace-nowrap">
                   <div className="flex justify-end gap-1">
                     <Button variant="ghost" size="icon" onClick={() => setEditing(product)}>
                       <Pencil className="h-4 w-4" />
@@ -192,7 +192,7 @@ export default function AdminProducts() {
           }
         }}
       >
-        <DialogContent>
+        <DialogContent className="w-[95vw] sm:w-full">
           <DialogHeader>
             <DialogTitle>{editing ? 'Editar Produto' : 'Adicionar Novo Produto'}</DialogTitle>
           </DialogHeader>
@@ -248,10 +248,11 @@ export default function AdminProducts() {
                 <Label htmlFor="compoeCMV">Compõe CMV</Label>
               </div>
             </div>
-            <DialogFooter className="pt-4">
+            <DialogFooter className="pt-4 flex-col sm:flex-row gap-2">
               <Button
                 type="button"
                 variant="outline"
+                className="w-full sm:w-auto"
                 onClick={() => {
                   setEditing(null)
                   setIsAdding(false)
@@ -259,7 +260,9 @@ export default function AdminProducts() {
               >
                 Cancelar
               </Button>
-              <Button type="submit">Salvar Produto</Button>
+              <Button type="submit" className="w-full sm:w-auto">
+                Salvar Produto
+              </Button>
             </DialogFooter>
           </form>
         </DialogContent>
