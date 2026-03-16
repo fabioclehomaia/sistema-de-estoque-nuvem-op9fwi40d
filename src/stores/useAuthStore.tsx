@@ -22,14 +22,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const stored = localStorage.getItem('estoque_users')
       if (stored) {
-        const parsed = JSON.parse(stored) as User[]
-        // Migração para forçar a atualização de credenciais antigas em cache local para a nova padrão
-        return parsed.map((u) => {
-          if (['admin', 'lider', '123'].includes(u.password || '')) {
-            return { ...u, password: 'Estoquecena123' }
-          }
-          return u
-        })
+        return JSON.parse(stored) as User[]
       }
       return MOCK_USERS
     } catch {
@@ -66,7 +59,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const ownerEmail = import.meta.env.VITE_OWNER_EMAIL || 'admin@estoquecena.com'
     let u = users.find((usr) => usr.email === email && usr.password === pass)
 
-    // Criação inicial do Gestor Master com senha padrão
     if (!u && email === ownerEmail && pass === 'Estoquecena123') {
       const newUser: User = {
         id: `usr_${Date.now()}`,

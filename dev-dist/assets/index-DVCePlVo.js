@@ -27275,17 +27275,7 @@ function AuthProvider({ children }) {
 	const [users, setUsers] = (0, import_react.useState)(() => {
 		try {
 			const stored = localStorage.getItem("estoque_users");
-			if (stored) return JSON.parse(stored).map((u) => {
-				if ([
-					"admin",
-					"lider",
-					"123"
-				].includes(u.password || "")) return {
-					...u,
-					password: "Estoquecena123"
-				};
-				return u;
-			});
+			if (stored) return JSON.parse(stored);
 			return MOCK_USERS;
 		} catch {
 			return MOCK_USERS;
@@ -27388,7 +27378,7 @@ function AuthProvider({ children }) {
 		isInitialized
 	]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthContext.Provider, {
-		"data-uid": "src/stores/useAuthStore.tsx:145:10",
+		"data-uid": "src/stores/useAuthStore.tsx:137:10",
 		"data-prohibitions": "[editContent]",
 		value,
 		children
@@ -61110,4 +61100,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, {
 }));
 //#endregion
 
-//# sourceMappingURL=index-Dg-XeQ9A.js.map
+//# sourceMappingURL=index-DVCePlVo.js.map

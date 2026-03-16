@@ -9,7 +9,7 @@ import { AuthProvider, useAuthStore } from './stores/useAuthStore'
 import ErrorBoundary from './components/ErrorBoundary'
 import './main.css'
 
-// Direct imports to prevent chunk loading errors (blank screens)
+// Direct imports to prevent chunk loading errors
 import Login from './pages/Login'
 import Index from './pages/Index'
 import Areas from './pages/Areas'
