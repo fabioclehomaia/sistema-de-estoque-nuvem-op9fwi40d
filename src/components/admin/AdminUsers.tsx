@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Plus, Pencil, Trash2 } from 'lucide-react'
+import { Plus, Pencil, Trash2, Mail } from 'lucide-react'
 import {
   Table,
   TableBody,
@@ -29,35 +29,53 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Badge } from '@/components/ui/badge'
 import { useAuthStore } from '@/stores/useAuthStore'
 import useInventoryStore from '@/stores/useInventoryStore'
-import { User } from '@/lib/mock-data'
+import { useToast } from '@/hooks/use-toast'
+import { User, Role } from '@/lib/mock-data'
 
 export default function AdminUsers() {
   const { users, addUser, updateUser, deleteUser, user: currentUser } = useAuthStore()
   const { areas } = useInventoryStore()
+  const { toast } = useToast()
+
   const [formData, setFormData] = useState<Partial<User> | null>(null)
 
   const handleSave = () => {
     if (!formData) return
     if (formData.id) {
       updateUser(formData.id, formData)
+      toast({ title: 'Usuário atualizado com sucesso.' })
     } else {
       addUser({
         ...formData,
         unitId: currentUser?.unitId || 'u1',
         name: formData.name || 'Novo Usuário',
-        role: formData.role || 'staff',
+        email: formData.email || '',
+        password: formData.password || '123456',
+        role: (formData.role as Role) || 'padrao',
         assignedAreaIds: formData.assignedAreaIds || [],
         avatarUrl: `https://img.usecurling.com/ppl/thumbnail?seed=${Date.now()}`,
       } as Omit<User, 'id'>)
+      toast({ title: 'Usuário criado com sucesso.' })
     }
     setFormData(null)
+  }
+
+  const handleResetPassword = () => {
+    toast({
+      title: 'E-mail enviado',
+      description: `Um link de redefinição de senha foi enviado para ${formData?.email}`,
+    })
   }
 
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
         <h3 className="text-lg font-medium">Equipe e Acessos</h3>
-        <Button onClick={() => setFormData({ name: '', role: 'staff', assignedAreaIds: [] })}>
+        <Button
+          onClick={() =>
+            setFormData({ name: '', email: '', password: '', role: 'padrao', assignedAreaIds: [] })
+          }
+        >
           <Plus className="h-4 w-4 mr-2" /> Novo Usuário
         </Button>
       </div>
@@ -80,18 +98,25 @@ export default function AdminUsers() {
                   <TableCell className="font-medium">
                     <div className="flex items-center gap-2">
                       <img src={u.avatarUrl} alt="" className="h-8 w-8 rounded-full object-cover" />
-                      <span>{u.name}</span>
+                      <div className="flex flex-col">
+                        <span>{u.name}</span>
+                        <span className="text-xs text-muted-foreground">{u.email}</span>
+                      </div>
                     </div>
                   </TableCell>
                   <TableCell>
-                    {u.role === 'admin' ? (
-                      <Badge variant="default">Administrador</Badge>
+                    {u.role === 'gestor' ? (
+                      <Badge variant="default">Gestor</Badge>
+                    ) : u.role === 'lider' ? (
+                      <Badge variant="secondary" className="bg-primary/20 text-primary">
+                        Líder
+                      </Badge>
                     ) : (
-                      <Badge variant="secondary">Equipe</Badge>
+                      <Badge variant="outline">Padrão</Badge>
                     )}
                   </TableCell>
                   <TableCell className="text-muted-foreground text-sm">
-                    {u.role === 'admin'
+                    {u.role === 'gestor'
                       ? 'Acesso Total'
                       : u.assignedAreaIds
                           .map((id) => areas.find((a) => a.id === id)?.name)
@@ -121,7 +146,7 @@ export default function AdminUsers() {
       </div>
 
       <Dialog open={!!formData} onOpenChange={(open) => !open && setFormData(null)}>
-        <DialogContent>
+        <DialogContent className="max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{formData?.id ? 'Editar Usuário' : 'Novo Usuário'}</DialogTitle>
           </DialogHeader>
@@ -136,6 +161,48 @@ export default function AdminUsers() {
                 />
               </div>
               <div className="space-y-2">
+                <Label>E-mail (Login)</Label>
+                <Input
+                  type="email"
+                  value={formData.email || ''}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  placeholder="email@empresa.com"
+                />
+              </div>
+
+              {!formData.id ? (
+                <div className="space-y-2">
+                  <Label>Senha Inicial</Label>
+                  <Input
+                    type="text"
+                    value={formData.password || ''}
+                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                    placeholder="Senha temporária"
+                  />
+                </div>
+              ) : (
+                <div className="flex flex-col space-y-2 pt-2 pb-2 border-y">
+                  <Label>Gerenciamento de Senha</Label>
+                  <div className="flex gap-2 items-center">
+                    <Input
+                      type="text"
+                      value={formData.password || ''}
+                      onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                      placeholder="Redefinir senha manualmente"
+                    />
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={handleResetPassword}
+                      title="Enviar e-mail de redefinição"
+                    >
+                      <Mail className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              <div className="space-y-2">
                 <Label>Nível de Acesso</Label>
                 <Select
                   value={formData.role}
@@ -145,13 +212,14 @@ export default function AdminUsers() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="admin">Administrador (Gestão Total)</SelectItem>
-                    <SelectItem value="staff">Equipe (Contagem de Estoque)</SelectItem>
+                    <SelectItem value="gestor">Gestor (Acesso Total)</SelectItem>
+                    <SelectItem value="lider">Líder (Gestão e Preços)</SelectItem>
+                    <SelectItem value="padrao">Usuário Padrão (Apenas Contagem)</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
-              {formData.role === 'staff' && (
+              {(formData.role === 'padrao' || formData.role === 'lider') && (
                 <div className="space-y-2 pt-2">
                   <Label>Áreas de Contagem Permitidas</Label>
                   <div className="grid grid-cols-2 gap-3 mt-2 bg-muted/30 p-3 rounded-md border">

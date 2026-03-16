@@ -19,7 +19,8 @@ export default function SubAreas() {
     return <div className="p-8 text-center">Área não encontrada.</div>
   }
 
-  if (user?.role === 'staff' && !user.assignedAreaIds.includes(area.id)) {
+  const isManager = user?.role === 'gestor' || user?.role === 'lider'
+  if (!isManager && !user?.assignedAreaIds.includes(area.id)) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
         <ShieldAlert className="h-16 w-16 text-destructive" />

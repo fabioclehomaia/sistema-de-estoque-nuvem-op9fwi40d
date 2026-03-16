@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { ShoppingCart, UploadCloud, CheckCircle2, Loader2, Plus } from 'lucide-react'
+import { ShoppingCart, UploadCloud, CheckCircle2, Loader2, Plus, ShieldAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import {
@@ -27,6 +27,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import useInventoryStore from '@/stores/useInventoryStore'
+import { useAuthStore } from '@/stores/useAuthStore'
 
 const MOCK_INVOICE = [
   { id: 'i1', name: 'Coca-Cola (Lata)', qty: 48, price: 3.2 },
@@ -34,6 +35,7 @@ const MOCK_INVOICE = [
 ]
 
 export default function Purchases() {
+  const { user } = useAuthStore()
   const { products, supplierMappings, registerPurchase, addProduct, subAreas } = useInventoryStore()
   const [step, setStep] = useState<'upload' | 'process' | 'match' | 'done'>('upload')
   const [mappings, setMappings] = useState<Record<string, string>>({})
@@ -54,6 +56,18 @@ export default function Purchases() {
       if (subAreas.length > 0) setDestArea(subAreas[0].id)
     }
   }, [step, supplierMappings, products, subAreas])
+
+  const isManager = user?.role === 'gestor' || user?.role === 'lider'
+
+  if (!isManager) {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
+        <ShieldAlert className="h-16 w-16 text-destructive" />
+        <h2 className="text-2xl font-bold">Acesso Restrito</h2>
+        <p className="text-muted-foreground">O registro de compras é restrito à gestão.</p>
+      </div>
+    )
+  }
 
   const handleUpload = () => {
     setStep('process')
@@ -83,7 +97,7 @@ export default function Purchases() {
       price: item.price,
       compoeCMV: true,
       categoryId: 'c1',
-      unitId: 'u1',
+      unitId: user?.unitId || 'u1',
       imageUrl: 'https://img.usecurling.com/p/200/200?q=box',
       avgStock: 0,
       initialStock: 0,

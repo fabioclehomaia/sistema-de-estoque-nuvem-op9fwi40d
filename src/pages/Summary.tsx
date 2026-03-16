@@ -23,7 +23,9 @@ export default function Summary() {
     return products.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()))
   }, [products, search])
 
-  if (user?.role !== 'admin') {
+  const isManager = user?.role === 'gestor' || user?.role === 'lider'
+
+  if (!isManager) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
         <ShieldAlert className="h-16 w-16 text-destructive" />

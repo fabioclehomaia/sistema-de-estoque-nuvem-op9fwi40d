@@ -4,21 +4,31 @@ import { User, MOCK_USERS } from '@/lib/mock-data'
 interface AuthStore {
   user: User | null
   users: User[]
-  login: (id: string) => void
+  login: (email: string, pass: string) => boolean
+  logout: () => void
   addUser: (user: Omit<User, 'id'>) => void
   updateUser: (id: string, updates: Partial<User>) => void
   deleteUser: (id: string) => void
+  resetPassword: (email: string) => boolean
 }
 
 const AuthContext = createContext<AuthStore | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [users, setUsers] = useState<User[]>(MOCK_USERS)
-  const [currentUser, setCurrentUser] = useState<User | null>(MOCK_USERS[0])
+  const [currentUser, setCurrentUser] = useState<User | null>(null) // starts logged out
 
-  const login = (id: string) => {
-    const u = users.find((u) => u.id === id)
-    if (u) setCurrentUser(u)
+  const login = (email: string, pass: string) => {
+    const u = users.find((u) => u.email === email && u.password === pass)
+    if (u) {
+      setCurrentUser(u)
+      return true
+    }
+    return false
+  }
+
+  const logout = () => {
+    setCurrentUser(null)
   }
 
   const addUser = (u: Omit<User, 'id'>) => {
@@ -36,8 +46,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const deleteUser = (id: string) => {
     setUsers((prev) => prev.filter((u) => u.id !== id))
     if (currentUser?.id === id) {
-      setCurrentUser(users.find((u) => u.id !== id) || null)
+      setCurrentUser(null)
     }
+  }
+
+  const resetPassword = (email: string) => {
+    const user = users.find((u) => u.email === email)
+    return !!user
   }
 
   const value = useMemo(
@@ -45,9 +60,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       user: currentUser,
       users,
       login,
+      logout,
       addUser,
       updateUser,
       deleteUser,
+      resetPassword,
     }),
     [currentUser, users],
   )

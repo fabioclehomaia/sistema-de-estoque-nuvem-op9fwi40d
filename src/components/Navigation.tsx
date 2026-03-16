@@ -6,9 +6,9 @@ import { useAuthStore } from '@/stores/useAuthStore'
 const navItems = [
   { href: '/', label: 'Início', icon: LayoutDashboard },
   { href: '/areas', label: 'Contagem', icon: ListChecks },
-  { href: '/resumo', label: 'Resumo', icon: FileText },
-  { href: '/compras', label: 'Compras', icon: ShoppingCart },
-  { href: '/admin', label: 'Gestão', icon: Settings },
+  { href: '/resumo', label: 'Resumo', icon: FileText, roles: ['gestor', 'lider'] },
+  { href: '/compras', label: 'Compras', icon: ShoppingCart, roles: ['gestor', 'lider'] },
+  { href: '/admin', label: 'Gestão', icon: Settings, roles: ['gestor', 'lider'] },
 ]
 
 export function DesktopSidebar() {
@@ -16,10 +16,7 @@ export function DesktopSidebar() {
   const { user } = useAuthStore()
 
   const filteredNavItems = navItems.filter((item) => {
-    if (
-      (item.href === '/admin' || item.href === '/resumo' || item.href === '/compras') &&
-      user?.role !== 'admin'
-    ) {
+    if (item.roles && !item.roles.includes(user?.role || '')) {
       return false
     }
     return true
@@ -58,10 +55,7 @@ export function MobileNav() {
   const { user } = useAuthStore()
 
   const filteredNavItems = navItems.filter((item) => {
-    if (
-      (item.href === '/admin' || item.href === '/resumo' || item.href === '/compras') &&
-      user?.role !== 'admin'
-    ) {
+    if (item.roles && !item.roles.includes(user?.role || '')) {
       return false
     }
     return true

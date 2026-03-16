@@ -1,8 +1,9 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from '@/components/ui/toaster'
 import { Toaster as Sonner } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import Layout from './components/Layout'
+import Login from './pages/Login'
 import Index from './pages/Index'
 import Areas from './pages/Areas'
 import SubAreas from './pages/SubAreas'
@@ -12,7 +13,39 @@ import Admin from './pages/Admin'
 import Purchases from './pages/Purchases'
 import NotFound from './pages/NotFound'
 import { InventoryProvider } from './stores/useInventoryStore'
-import { AuthProvider } from './stores/useAuthStore'
+import { AuthProvider, useAuthStore } from './stores/useAuthStore'
+
+const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+  const { user } = useAuthStore()
+  if (!user) {
+    return <Navigate to="/login" replace />
+  }
+  return <>{children}</>
+}
+
+const AppRoutes = () => {
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route
+        element={
+          <ProtectedRoute>
+            <Layout />
+          </ProtectedRoute>
+        }
+      >
+        <Route path="/" element={<Index />} />
+        <Route path="/areas" element={<Areas />} />
+        <Route path="/areas/:areaId" element={<SubAreas />} />
+        <Route path="/subareas/:id" element={<AreaCount />} />
+        <Route path="/resumo" element={<Summary />} />
+        <Route path="/compras" element={<Purchases />} />
+        <Route path="/admin" element={<Admin />} />
+      </Route>
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  )
+}
 
 const App = () => (
   <AuthProvider>
@@ -21,18 +54,7 @@ const App = () => (
         <TooltipProvider>
           <Toaster />
           <Sonner />
-          <Routes>
-            <Route element={<Layout />}>
-              <Route path="/" element={<Index />} />
-              <Route path="/areas" element={<Areas />} />
-              <Route path="/areas/:areaId" element={<SubAreas />} />
-              <Route path="/subareas/:id" element={<AreaCount />} />
-              <Route path="/resumo" element={<Summary />} />
-              <Route path="/compras" element={<Purchases />} />
-              <Route path="/admin" element={<Admin />} />
-            </Route>
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <AppRoutes />
         </TooltipProvider>
       </BrowserRouter>
     </InventoryProvider>

@@ -10,14 +10,15 @@ import { useAuthStore } from '@/stores/useAuthStore'
 export default function Admin() {
   const { user } = useAuthStore()
 
-  if (user?.role !== 'admin') {
+  const isGestor = user?.role === 'gestor'
+  const isLider = user?.role === 'lider'
+
+  if (!isGestor && !isLider) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
         <ShieldAlert className="h-16 w-16 text-destructive" />
         <h2 className="text-2xl font-bold">Acesso Restrito</h2>
-        <p className="text-muted-foreground">
-          Esta área é reservada para administradores e líderes.
-        </p>
+        <p className="text-muted-foreground">Esta área é reservada para gestores e líderes.</p>
       </div>
     )
   }
@@ -36,18 +37,19 @@ export default function Admin() {
         <div className="overflow-x-auto pb-2 scrollbar-hide">
           <TabsList className="w-max inline-flex justify-start">
             <TabsTrigger value="dashboard">Dashboard Estratégico</TabsTrigger>
-            <TabsTrigger value="users">Usuários e Permissões</TabsTrigger>
             <TabsTrigger value="products">Parâmetros de Produtos</TabsTrigger>
             <TabsTrigger value="shopping">Lista de Compras</TabsTrigger>
-            <TabsTrigger value="cmv">Cálculo CMV</TabsTrigger>
+            {isGestor && (
+              <>
+                <TabsTrigger value="users">Usuários e Permissões</TabsTrigger>
+                <TabsTrigger value="cmv">Cálculo CMV</TabsTrigger>
+              </>
+            )}
           </TabsList>
         </div>
         <div className="mt-4">
           <TabsContent value="dashboard">
             <AdminDashboard />
-          </TabsContent>
-          <TabsContent value="users">
-            <AdminUsers />
           </TabsContent>
           <TabsContent value="products">
             <AdminProducts />
@@ -55,9 +57,16 @@ export default function Admin() {
           <TabsContent value="shopping">
             <AdminShopping />
           </TabsContent>
-          <TabsContent value="cmv">
-            <AdminCMV />
-          </TabsContent>
+          {isGestor && (
+            <>
+              <TabsContent value="users">
+                <AdminUsers />
+              </TabsContent>
+              <TabsContent value="cmv">
+                <AdminCMV />
+              </TabsContent>
+            </>
+          )}
         </div>
       </Tabs>
     </div>

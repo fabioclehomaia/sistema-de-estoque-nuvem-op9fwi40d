@@ -16,8 +16,8 @@ export default function Areas() {
   const { user } = useAuthStore()
   const { areas, subAreas, products, counts } = useInventoryStore()
 
-  const visibleAreas =
-    user?.role === 'admin' ? areas : areas.filter((a) => user?.assignedAreaIds.includes(a.id))
+  const isManager = user?.role === 'gestor' || user?.role === 'lider'
+  const visibleAreas = isManager ? areas : areas.filter((a) => user?.assignedAreaIds.includes(a.id))
 
   return (
     <div className="space-y-6">

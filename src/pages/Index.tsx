@@ -48,15 +48,15 @@ export default function Index() {
     }))
     .slice(0, 5)
 
-  const visibleAreas =
-    user?.role === 'admin' ? areas : areas.filter((a) => user?.assignedAreaIds.includes(a.id))
+  const isManager = user?.role === 'gestor' || user?.role === 'lider'
+  const visibleAreas = isManager ? areas : areas.filter((a) => user?.assignedAreaIds.includes(a.id))
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold tracking-tight">
-            {user?.role === 'admin' ? 'Visão Geral' : 'Suas Áreas de Contagem'}
+            {isManager ? 'Visão Geral' : 'Suas Áreas de Contagem'}
           </h2>
           <p className="text-muted-foreground">Resumo do estoque atualizado em tempo real.</p>
         </div>
@@ -98,7 +98,7 @@ export default function Index() {
         )}
       </div>
 
-      {user?.role === 'admin' && (
+      {isManager && (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Card>
@@ -146,7 +146,7 @@ export default function Index() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">10m</div>
-                <p className="text-xs text-muted-foreground">Atrás por Carlos S.</p>
+                <p className="text-xs text-muted-foreground">Atrás</p>
               </CardContent>
             </Card>
           </div>

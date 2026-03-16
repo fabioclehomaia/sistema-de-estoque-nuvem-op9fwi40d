@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react'
-import { Pencil, Plus, Trash2, Upload, Loader2 } from 'lucide-react'
+import { Pencil, Plus, Trash2, Upload, Loader2, ShieldAlert } from 'lucide-react'
 import {
   Table,
   TableBody,
@@ -35,6 +35,8 @@ export default function AdminProducts() {
   const [isAdding, setIsAdding] = useState(false)
   const [isImporting, setIsImporting] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
+
+  const isGestor = user?.role === 'gestor'
 
   const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -95,7 +97,14 @@ export default function AdminProducts() {
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row gap-2 justify-between items-start sm:items-center">
-        <h3 className="text-lg font-medium">Gestão de Produtos</h3>
+        <div>
+          <h3 className="text-lg font-medium">Gestão de Produtos</h3>
+          {!isGestor && (
+            <p className="text-xs text-muted-foreground">
+              Como líder, você pode editar preços e dados básicos.
+            </p>
+          )}
+        </div>
         <div className="flex gap-2 w-full sm:w-auto">
           <Button onClick={() => setIsAdding(true)} className="flex-1 sm:flex-none">
             <Plus className="h-4 w-4 mr-2" /> Novo Produto
@@ -172,6 +181,8 @@ export default function AdminProducts() {
                       size="icon"
                       className="text-destructive"
                       onClick={() => deleteProduct(product.id)}
+                      disabled={!isGestor}
+                      title={!isGestor ? 'Apenas Gestores podem excluir produtos' : 'Excluir'}
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
@@ -199,7 +210,14 @@ export default function AdminProducts() {
           <form onSubmit={handleSave} className="space-y-4 py-4">
             <div className="space-y-2">
               <Label htmlFor="name">Nome do Produto</Label>
-              <Input type="text" id="name" name="name" defaultValue={editing?.name} required />
+              <Input
+                type="text"
+                id="name"
+                name="name"
+                defaultValue={editing?.name}
+                required
+                disabled={editing && !isGestor}
+              />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
@@ -219,7 +237,8 @@ export default function AdminProducts() {
                   id="unit"
                   name="unit"
                   defaultValue={editing?.unit || 'Unidade'}
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  disabled={editing && !isGestor}
+                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50"
                 >
                   <option value="Unidade">Unidade</option>
                   <option value="Litro">Litro</option>
@@ -236,6 +255,7 @@ export default function AdminProducts() {
                   id="minStock"
                   name="minStock"
                   defaultValue={editing?.minStock}
+                  disabled={editing && !isGestor}
                   required
                 />
               </div>
@@ -244,10 +264,17 @@ export default function AdminProducts() {
                   id="compoeCMV"
                   name="compoeCMV"
                   defaultChecked={editing ? editing.compoeCMV : true}
+                  disabled={editing && !isGestor}
                 />
                 <Label htmlFor="compoeCMV">Compõe CMV</Label>
               </div>
             </div>
+            {!isGestor && editing && (
+              <div className="text-xs text-muted-foreground flex items-center gap-1 bg-muted/50 p-2 rounded">
+                <ShieldAlert className="h-3 w-3" /> Apenas Gestores podem alterar parâmetros além do
+                custo.
+              </div>
+            )}
             <DialogFooter className="pt-4 flex-col sm:flex-row gap-2">
               <Button
                 type="button"

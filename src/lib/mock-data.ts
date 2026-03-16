@@ -37,12 +37,14 @@ export type Product = {
   initialStock: number
 }
 
-export type Role = 'admin' | 'staff'
+export type Role = 'gestor' | 'lider' | 'padrao'
 
 export type User = {
   id: string
   unitId: string
   name: string
+  email: string
+  password?: string
   role: Role
   assignedAreaIds: string[]
   avatarUrl: string
@@ -57,24 +59,30 @@ export const MOCK_USERS: User[] = [
   {
     id: 'usr1',
     unitId: 'u1',
-    name: 'Carlos Admin',
-    role: 'admin',
+    name: 'Carlos Gestor',
+    email: 'admin@estoquecena.com',
+    password: 'admin',
+    role: 'gestor',
     assignedAreaIds: [],
     avatarUrl: 'https://img.usecurling.com/ppl/thumbnail?gender=male&seed=1',
   },
   {
     id: 'usr2',
     unitId: 'u1',
-    name: 'Ana Cozinha',
-    role: 'staff',
-    assignedAreaIds: ['a1'],
+    name: 'Ana Líder',
+    email: 'lider@estoquecena.com',
+    password: 'lider',
+    role: 'lider',
+    assignedAreaIds: ['a1', 'a2', 'a3'],
     avatarUrl: 'https://img.usecurling.com/ppl/thumbnail?gender=female&seed=2',
   },
   {
     id: 'usr3',
     unitId: 'u1',
-    name: 'João Bar',
-    role: 'staff',
+    name: 'João Padrão',
+    email: 'joao@estoquecena.com',
+    password: '123',
+    role: 'padrao',
     assignedAreaIds: ['a3'],
     avatarUrl: 'https://img.usecurling.com/ppl/thumbnail?gender=male&seed=3',
   },
@@ -230,7 +238,7 @@ export const MOCK_PRODUCTS: Product[] = [
 ]
 
 export const MOCK_RECENT_ACTIVITY = [
-  { id: 'act1', user: 'Carlos Silva', area: 'Cozinha', time: '10 min atrás' },
-  { id: 'act2', user: 'Ana Souza', area: 'Bar', time: '1 hora atrás' },
-  { id: 'act3', user: 'Marcos Lima', area: 'Salão', time: '3 horas atrás' },
+  { id: 'act1', user: 'Carlos Gestor', area: 'Cozinha', time: '10 min atrás' },
+  { id: 'act2', user: 'Ana Líder', area: 'Bar', time: '1 hora atrás' },
+  { id: 'act3', user: 'João Padrão', area: 'Salão', time: '3 horas atrás' },
 ]
