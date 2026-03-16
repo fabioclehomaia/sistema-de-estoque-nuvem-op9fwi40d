@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useState, useMemo } from 'react'
-import { User, MOCK_USERS } from '@/lib/mock-data'
+import React, { createContext, useContext, useState, useMemo, useEffect } from 'react'
+import { User, MOCK_USERS, Role } from '@/lib/mock-data'
 
 interface AuthStore {
   user: User | null
@@ -15,13 +15,64 @@ interface AuthStore {
 const AuthContext = createContext<AuthStore | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [users, setUsers] = useState<User[]>(MOCK_USERS)
-  const [currentUser, setCurrentUser] = useState<User | null>(null) // starts logged out
+  const [users, setUsers] = useState<User[]>(() => {
+    try {
+      const stored = localStorage.getItem('estoque_users')
+      return stored ? JSON.parse(stored) : MOCK_USERS
+    } catch {
+      return MOCK_USERS
+    }
+  })
+
+  const [currentUser, setCurrentUser] = useState<User | null>(() => {
+    try {
+      const stored = localStorage.getItem('estoque_current_user')
+      return stored ? JSON.parse(stored) : null
+    } catch {
+      return null
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem('estoque_users', JSON.stringify(users))
+  }, [users])
+
+  useEffect(() => {
+    if (currentUser) {
+      localStorage.setItem('estoque_current_user', JSON.stringify(currentUser))
+    } else {
+      localStorage.removeItem('estoque_current_user')
+    }
+  }, [currentUser])
 
   const login = (email: string, pass: string) => {
-    const u = users.find((u) => u.email === email && u.password === pass)
+    const ownerEmail = import.meta.env.VITE_OWNER_EMAIL || 'admin@estoquecena.com'
+    let u = users.find((usr) => usr.email === email && usr.password === pass)
+
+    if (!u && email === ownerEmail) {
+      const newUser: User = {
+        id: `usr_${Date.now()}`,
+        unitId: 'u1',
+        name: 'Gestor Master',
+        email,
+        password: pass,
+        role: 'gestor',
+        assignedAreaIds: [],
+        avatarUrl: `https://img.usecurling.com/ppl/thumbnail?seed=${Date.now()}`,
+      }
+      setUsers((prev) => [...prev, newUser])
+      setCurrentUser(newUser)
+      return true
+    }
+
     if (u) {
-      setCurrentUser(u)
+      if (email === ownerEmail && u.role !== 'gestor') {
+        const updated = { ...u, role: 'gestor' as Role }
+        updateUser(u.id, { role: 'gestor' })
+        setCurrentUser(updated)
+      } else {
+        setCurrentUser(u)
+      }
       return true
     }
     return false

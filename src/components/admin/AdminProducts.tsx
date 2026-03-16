@@ -37,6 +37,7 @@ export default function AdminProducts() {
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const isGestor = user?.role === 'gestor'
+  const isLider = user?.role === 'lider'
 
   const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -101,36 +102,40 @@ export default function AdminProducts() {
           <h3 className="text-lg font-medium">Gestão de Produtos</h3>
           {!isGestor && (
             <p className="text-xs text-muted-foreground">
-              Como líder, você pode editar preços e dados básicos.
+              Como líder, você pode editar apenas os preços dos produtos.
             </p>
           )}
         </div>
         <div className="flex gap-2 w-full sm:w-auto">
-          <Button onClick={() => setIsAdding(true)} className="flex-1 sm:flex-none">
-            <Plus className="h-4 w-4 mr-2" /> Novo Produto
-          </Button>
-          <div className="relative flex-1 sm:flex-none">
-            <input
-              type="file"
-              accept=".xlsx, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-              ref={fileInputRef}
-              onChange={handleImport}
-              className="hidden"
-            />
-            <Button
-              variant="outline"
-              onClick={() => fileInputRef.current?.click()}
-              className="w-full"
-              disabled={isImporting}
-            >
-              {isImporting ? (
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-              ) : (
-                <Upload className="h-4 w-4 mr-2" />
-              )}
-              {isImporting ? 'Importando...' : 'Importar XLSX'}
-            </Button>
-          </div>
+          {isGestor && (
+            <>
+              <Button onClick={() => setIsAdding(true)} className="flex-1 sm:flex-none">
+                <Plus className="h-4 w-4 mr-2" /> Novo Produto
+              </Button>
+              <div className="relative flex-1 sm:flex-none">
+                <input
+                  type="file"
+                  accept=".xlsx, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                  ref={fileInputRef}
+                  onChange={handleImport}
+                  className="hidden"
+                />
+                <Button
+                  variant="outline"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="w-full"
+                  disabled={isImporting}
+                >
+                  {isImporting ? (
+                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  ) : (
+                    <Upload className="h-4 w-4 mr-2" />
+                  )}
+                  {isImporting ? 'Importando...' : 'Importar XLSX'}
+                </Button>
+              </div>
+            </>
+          )}
         </div>
       </div>
 
@@ -176,16 +181,17 @@ export default function AdminProducts() {
                     <Button variant="ghost" size="icon" onClick={() => setEditing(product)}>
                       <Pencil className="h-4 w-4" />
                     </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="text-destructive"
-                      onClick={() => deleteProduct(product.id)}
-                      disabled={!isGestor}
-                      title={!isGestor ? 'Apenas Gestores podem excluir produtos' : 'Excluir'}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
+                    {isGestor && (
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="text-destructive"
+                        onClick={() => deleteProduct(product.id)}
+                        title="Excluir"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    )}
                   </div>
                 </TableCell>
               </TableRow>
@@ -229,6 +235,7 @@ export default function AdminProducts() {
                   name="price"
                   defaultValue={editing?.price}
                   required
+                  disabled={editing && !isGestor && !isLider}
                 />
               </div>
               <div className="space-y-2">
@@ -271,8 +278,8 @@ export default function AdminProducts() {
             </div>
             {!isGestor && editing && (
               <div className="text-xs text-muted-foreground flex items-center gap-1 bg-muted/50 p-2 rounded">
-                <ShieldAlert className="h-3 w-3" /> Apenas Gestores podem alterar parâmetros além do
-                custo.
+                <ShieldAlert className="h-3 w-3" /> Como Líder, você pode alterar apenas o custo do
+                produto.
               </div>
             )}
             <DialogFooter className="pt-4 flex-col sm:flex-row gap-2">

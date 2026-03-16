@@ -41,7 +41,7 @@ export function Header() {
                 <div className="flex items-center gap-2">
                   <Avatar className="h-6 w-6">
                     <AvatarImage src={user?.avatarUrl} />
-                    <AvatarFallback>{user?.name.charAt(0)}</AvatarFallback>
+                    <AvatarFallback>{user?.name?.charAt(0) || 'U'}</AvatarFallback>
                   </Avatar>
                   <span className="truncate text-xs font-medium max-w-[100px]">{user?.name}</span>
                 </div>

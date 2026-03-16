@@ -20,7 +20,7 @@ export default function SubAreas() {
   }
 
   const isManager = user?.role === 'gestor' || user?.role === 'lider'
-  if (!isManager && !user?.assignedAreaIds.includes(area.id)) {
+  if (!isManager && !user?.assignedAreaIds?.includes(area.id)) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
         <ShieldAlert className="h-16 w-16 text-destructive" />

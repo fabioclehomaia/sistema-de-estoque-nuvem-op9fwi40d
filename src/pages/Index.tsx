@@ -49,7 +49,9 @@ export default function Index() {
     .slice(0, 5)
 
   const isManager = user?.role === 'gestor' || user?.role === 'lider'
-  const visibleAreas = isManager ? areas : areas.filter((a) => user?.assignedAreaIds.includes(a.id))
+  const visibleAreas = isManager
+    ? areas
+    : areas.filter((a) => user?.assignedAreaIds?.includes(a.id))
 
   return (
     <div className="space-y-6">
