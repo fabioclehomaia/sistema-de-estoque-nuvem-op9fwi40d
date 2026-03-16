@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/AdminDashboard-rRAyERg-.js","assets/useInventoryStore-B7gy0VKm.js","assets/AdminProducts-CYwU3V15.js","assets/dist-COEF6fNV.js","assets/label-dcuOMwc2.js","assets/dist-DX8lsezz.js","assets/trash-2-BnqnbBw7.js","assets/AdminShopping-BCS2XNjk.js","assets/AdminCMV-Fn9kTy2L.js","assets/AdminUsers-B0QsAVfG.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/AdminDashboard-U5bACUHo.js","assets/useInventoryStore-B7gy0VKm.js","assets/AdminProducts-DTP04Fzh.js","assets/dist-COEF6fNV.js","assets/label-dcuOMwc2.js","assets/dist-DX8lsezz.js","assets/trash-2-BnqnbBw7.js","assets/AdminShopping-BL3Mue3q.js","assets/AdminCMV-rgSLpzT_.js","assets/AdminUsers-ClDSmv7w.js"])))=>i.map(i=>d[i]);
 import { a as MOCK_RECENT_ACTIVITY, c as require_jsx_runtime, d as __exportAll, f as __toESM, i as useAuthStore, l as require_react, n as useInventoryStore, o as cn$1, r as AuthProvider, s as clsx, t as InventoryProvider, u as __commonJSMin } from "./useInventoryStore-B7gy0VKm.js";
 import { a as composeRefs, n as Primitive, o as useComposedRefs, r as Input, s as require_react_dom, t as Label$3 } from "./label-dcuOMwc2.js";
 import { A as X, C as Primitive$1, D as createContextScope$1, E as createSlottable, M as createLucideIcon, O as composeEventHandlers$1, S as useCallbackRef, T as createSlot, _ as Portal$2, a as DialogFooter, b as DismissableLayer, c as ReactRemoveScroll, d as useFocusGuards, f as Button, g as Presence, h as useControllableState, i as DialogDescription, j as Plus, k as useToast, l as hideOthers, m as useId, n as Dialog, o as DialogHeader, p as useSize, r as DialogContent, s as DialogTitle, t as usePrevious, u as FocusScope, v as useLayoutEffect2, w as dispatchDiscreteCustomEvent, x as Root$5, y as Branch } from "./dist-COEF6fNV.js";
@@ -22213,6 +22213,14 @@ function ProfileDialog({ open, onOpenChange }) {
 			});
 			return;
 		}
+		if (newPassword && newPassword.length < 6) {
+			toast({
+				title: "Erro",
+				description: "A nova senha deve ter pelo menos 6 caracteres.",
+				variant: "destructive"
+			});
+			return;
+		}
 		const updates = { name };
 		if (newPassword) updates.password = newPassword;
 		updateUser(user.id, updates);
@@ -22220,7 +22228,7 @@ function ProfileDialog({ open, onOpenChange }) {
 			title: "Perfil Atualizado",
 			description: "Suas informações foram salvas.",
 			action: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, {
-				"data-uid": "src/components/ProfileDialog.tsx:44:15",
+				"data-uid": "src/components/ProfileDialog.tsx:53:15",
 				"data-prohibitions": "[editContent]",
 				className: "text-success h-5 w-5"
 			})
@@ -22230,100 +22238,83 @@ function ProfileDialog({ open, onOpenChange }) {
 		setNewPassword("");
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dialog, {
-		"data-uid": "src/components/ProfileDialog.tsx:52:5",
+		"data-uid": "src/components/ProfileDialog.tsx:61:5",
 		"data-prohibitions": "[editContent]",
 		open,
 		onOpenChange,
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
-			"data-uid": "src/components/ProfileDialog.tsx:53:7",
+			"data-uid": "src/components/ProfileDialog.tsx:62:7",
 			"data-prohibitions": "[editContent]",
 			className: "sm:max-w-[425px]",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, {
-					"data-uid": "src/components/ProfileDialog.tsx:54:9",
+					"data-uid": "src/components/ProfileDialog.tsx:63:9",
 					"data-prohibitions": "[]",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, {
-						"data-uid": "src/components/ProfileDialog.tsx:55:11",
+						"data-uid": "src/components/ProfileDialog.tsx:64:11",
 						"data-prohibitions": "[]",
 						children: "Meu Perfil"
 					})
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/components/ProfileDialog.tsx:58:9",
+					"data-uid": "src/components/ProfileDialog.tsx:67:9",
 					"data-prohibitions": "[editContent]",
 					className: "py-4 space-y-6",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/components/ProfileDialog.tsx:59:11",
+						"data-uid": "src/components/ProfileDialog.tsx:68:11",
 						"data-prohibitions": "[editContent]",
 						className: "flex flex-col items-center justify-center p-4 bg-muted/30 rounded-lg border border-dashed border-border mb-4",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(User, {
-								"data-uid": "src/components/ProfileDialog.tsx:60:13",
+								"data-uid": "src/components/ProfileDialog.tsx:69:13",
 								"data-prohibitions": "[editContent]",
 								className: "h-12 w-12 text-muted-foreground mb-2"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-								"data-uid": "src/components/ProfileDialog.tsx:61:13",
+								"data-uid": "src/components/ProfileDialog.tsx:70:13",
 								"data-prohibitions": "[editContent]",
 								className: "font-medium text-lg",
 								children: name
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								"data-uid": "src/components/ProfileDialog.tsx:62:13",
+								"data-uid": "src/components/ProfileDialog.tsx:71:13",
 								"data-prohibitions": "[editContent]",
 								className: "text-sm text-muted-foreground",
 								children: user.email
 							})
 						]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/components/ProfileDialog.tsx:65:11",
+						"data-uid": "src/components/ProfileDialog.tsx:74:11",
 						"data-prohibitions": "[]",
 						className: "space-y-4",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/components/ProfileDialog.tsx:66:13",
+							"data-uid": "src/components/ProfileDialog.tsx:75:13",
 							"data-prohibitions": "[]",
 							className: "space-y-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label$3, {
-								"data-uid": "src/components/ProfileDialog.tsx:67:15",
+								"data-uid": "src/components/ProfileDialog.tsx:76:15",
 								"data-prohibitions": "[]",
 								children: "Nome Completo"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-								"data-uid": "src/components/ProfileDialog.tsx:68:15",
+								"data-uid": "src/components/ProfileDialog.tsx:77:15",
 								"data-prohibitions": "[editContent]",
 								value: name,
 								onChange: (e) => setName(e.target.value)
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/components/ProfileDialog.tsx:71:13",
+							"data-uid": "src/components/ProfileDialog.tsx:80:13",
 							"data-prohibitions": "[]",
 							className: "pt-4 border-t space-y-4",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/ProfileDialog.tsx:72:15",
+									"data-uid": "src/components/ProfileDialog.tsx:81:15",
 									"data-prohibitions": "[]",
 									className: "flex items-center gap-2 mb-2 text-sm font-medium",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
-										"data-uid": "src/components/ProfileDialog.tsx:73:17",
+										"data-uid": "src/components/ProfileDialog.tsx:82:17",
 										"data-prohibitions": "[editContent]",
 										className: "h-4 w-4"
 									}), " Alterar Senha"]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/ProfileDialog.tsx:75:15",
-									"data-prohibitions": "[]",
-									className: "space-y-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label$3, {
-										"data-uid": "src/components/ProfileDialog.tsx:76:17",
-										"data-prohibitions": "[]",
-										children: "Senha Atual"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-										"data-uid": "src/components/ProfileDialog.tsx:77:17",
-										"data-prohibitions": "[editContent]",
-										type: "password",
-										value: password,
-										onChange: (e) => setPassword(e.target.value),
-										placeholder: "Necessário apenas para alterar a senha"
-									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									"data-uid": "src/components/ProfileDialog.tsx:84:15",
@@ -22332,14 +22323,32 @@ function ProfileDialog({ open, onOpenChange }) {
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label$3, {
 										"data-uid": "src/components/ProfileDialog.tsx:85:17",
 										"data-prohibitions": "[]",
-										children: "Nova Senha"
+										children: "Senha Atual"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 										"data-uid": "src/components/ProfileDialog.tsx:86:17",
 										"data-prohibitions": "[editContent]",
 										type: "password",
+										value: password,
+										onChange: (e) => setPassword(e.target.value),
+										placeholder: "Necessário apenas para alterar a senha"
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									"data-uid": "src/components/ProfileDialog.tsx:93:15",
+									"data-prohibitions": "[]",
+									className: "space-y-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label$3, {
+										"data-uid": "src/components/ProfileDialog.tsx:94:17",
+										"data-prohibitions": "[]",
+										children: "Nova Senha"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										"data-uid": "src/components/ProfileDialog.tsx:95:17",
+										"data-prohibitions": "[editContent]",
+										type: "password",
 										value: newPassword,
 										onChange: (e) => setNewPassword(e.target.value),
-										disabled: !password
+										disabled: !password,
+										placeholder: "Mínimo 6 caracteres"
 									})]
 								})
 							]
@@ -22347,16 +22356,16 @@ function ProfileDialog({ open, onOpenChange }) {
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogFooter, {
-					"data-uid": "src/components/ProfileDialog.tsx:97:9",
+					"data-uid": "src/components/ProfileDialog.tsx:107:9",
 					"data-prohibitions": "[]",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-						"data-uid": "src/components/ProfileDialog.tsx:98:11",
+						"data-uid": "src/components/ProfileDialog.tsx:108:11",
 						"data-prohibitions": "[]",
 						variant: "outline",
 						onClick: () => onOpenChange(false),
 						children: "Cancelar"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-						"data-uid": "src/components/ProfileDialog.tsx:101:11",
+						"data-uid": "src/components/ProfileDialog.tsx:111:11",
 						"data-prohibitions": "[]",
 						onClick: handleSave,
 						children: "Salvar Alterações"
@@ -49582,11 +49591,11 @@ function Summary() {
 }
 //#endregion
 //#region src/pages/Admin.tsx
-var AdminDashboard = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminDashboard-rRAyERg-.js"), __vite__mapDeps([0,1])));
-var AdminProducts = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminProducts-CYwU3V15.js"), __vite__mapDeps([2,1,3,4,5,6])));
-var AdminShopping = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminShopping-BCS2XNjk.js"), __vite__mapDeps([7,1])));
-var AdminCMV = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminCMV-Fn9kTy2L.js"), __vite__mapDeps([8,1,4,5])));
-var AdminUsers = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminUsers-B0QsAVfG.js"), __vite__mapDeps([9,1,3,4,5,6])));
+var AdminDashboard = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminDashboard-U5bACUHo.js"), __vite__mapDeps([0,1])));
+var AdminProducts = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminProducts-DTP04Fzh.js"), __vite__mapDeps([2,1,3,4,5,6])));
+var AdminShopping = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminShopping-BL3Mue3q.js"), __vite__mapDeps([7,1])));
+var AdminCMV = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminCMV-rgSLpzT_.js"), __vite__mapDeps([8,1,4,5])));
+var AdminUsers = (0, import_react.lazy)(() => __vitePreload(() => import("./AdminUsers-ClDSmv7w.js"), __vite__mapDeps([9,1,3,4,5,6])));
 var TabFallback = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 	"data-uid": "src/pages/Admin.tsx:13:3",
 	"data-prohibitions": "[]",
@@ -51493,360 +51502,126 @@ var NotFound = () => {
 	});
 };
 //#endregion
-//#region src/pages/ForceChangePassword.tsx
-function ForceChangePassword() {
-	const navigate = useNavigate();
-	const { toast } = useToast();
-	const { user, updateUser } = useAuthStore();
-	const [password, setPassword] = (0, import_react.useState)("");
-	const [confirmPassword, setConfirmPassword] = (0, import_react.useState)("");
-	const [error, setError] = (0, import_react.useState)("");
-	const validate = (pass) => {
-		if (pass.length < 6) return "A senha deve ter pelo menos 6 caracteres.";
-		if (!/^[a-zA-Z0-9]+$/.test(pass)) return "A senha deve conter apenas letras e números.";
-		if (pass === "Estoquecena123") return "A nova senha não pode ser igual à senha padrão.";
-		return null;
-	};
-	const handleSubmit = (e) => {
-		e.preventDefault();
-		setError("");
-		if (password !== confirmPassword) {
-			setError("As senhas não coincidem.");
-			return;
-		}
-		const validationError = validate(password);
-		if (validationError) {
-			setError(validationError);
-			return;
-		}
-		if (user) {
-			updateUser(user.id, { password });
-			toast({
-				title: "Senha atualizada com sucesso",
-				description: "Seu acesso seguro foi configurado. Bem-vindo(a)!"
-			});
-			navigate("/");
-		}
-	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		"data-uid": "src/pages/ForceChangePassword.tsx:53:5",
-		"data-prohibitions": "[editContent]",
-		className: "min-h-screen flex items-center justify-center bg-muted/30 p-4",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-			"data-uid": "src/pages/ForceChangePassword.tsx:54:7",
-			"data-prohibitions": "[editContent]",
-			className: "w-full max-w-md animate-fade-in-up",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(CardHeader, {
-				"data-uid": "src/pages/ForceChangePassword.tsx:55:9",
-				"data-prohibitions": "[]",
-				className: "space-y-1 text-center",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						"data-uid": "src/pages/ForceChangePassword.tsx:56:11",
-						"data-prohibitions": "[]",
-						className: "flex justify-center mb-4",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							"data-uid": "src/pages/ForceChangePassword.tsx:57:13",
-							"data-prohibitions": "[]",
-							className: "flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-lg",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, {
-								"data-uid": "src/pages/ForceChangePassword.tsx:58:15",
-								"data-prohibitions": "[editContent]",
-								className: "h-6 w-6"
-							})
-						})
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-						"data-uid": "src/pages/ForceChangePassword.tsx:61:11",
-						"data-prohibitions": "[]",
-						className: "text-2xl font-bold tracking-tight",
-						children: "Atualize sua Senha"
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardDescription, {
-						"data-uid": "src/pages/ForceChangePassword.tsx:62:11",
-						"data-prohibitions": "[]",
-						children: "Como este é seu primeiro acesso, ou sua senha foi resetada, defina uma nova senha segura para continuar."
-					})
-				]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
-				"data-uid": "src/pages/ForceChangePassword.tsx:67:9",
-				"data-prohibitions": "[editContent]",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
-					"data-uid": "src/pages/ForceChangePassword.tsx:68:11",
-					"data-prohibitions": "[editContent]",
-					onSubmit: handleSubmit,
-					className: "space-y-4",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/pages/ForceChangePassword.tsx:69:13",
-							"data-prohibitions": "[]",
-							className: "space-y-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label$3, {
-								"data-uid": "src/pages/ForceChangePassword.tsx:70:15",
-								"data-prohibitions": "[]",
-								htmlFor: "password",
-								children: "Nova Senha"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/pages/ForceChangePassword.tsx:71:15",
-								"data-prohibitions": "[]",
-								className: "relative",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
-									"data-uid": "src/pages/ForceChangePassword.tsx:72:17",
-									"data-prohibitions": "[editContent]",
-									className: "absolute left-3 top-3 h-4 w-4 text-muted-foreground"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-									"data-uid": "src/pages/ForceChangePassword.tsx:73:17",
-									"data-prohibitions": "[editContent]",
-									id: "password",
-									type: "password",
-									placeholder: "Apenas letras e números (Mín. 6)",
-									className: "pl-9",
-									value: password,
-									onChange: (e) => setPassword(e.target.value),
-									required: true
-								})]
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/pages/ForceChangePassword.tsx:84:13",
-							"data-prohibitions": "[]",
-							className: "space-y-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label$3, {
-								"data-uid": "src/pages/ForceChangePassword.tsx:85:15",
-								"data-prohibitions": "[]",
-								htmlFor: "confirmPassword",
-								children: "Confirme a Nova Senha"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/pages/ForceChangePassword.tsx:86:15",
-								"data-prohibitions": "[]",
-								className: "relative",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
-									"data-uid": "src/pages/ForceChangePassword.tsx:87:17",
-									"data-prohibitions": "[editContent]",
-									className: "absolute left-3 top-3 h-4 w-4 text-muted-foreground"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-									"data-uid": "src/pages/ForceChangePassword.tsx:88:17",
-									"data-prohibitions": "[editContent]",
-									id: "confirmPassword",
-									type: "password",
-									placeholder: "Repita a senha",
-									className: "pl-9",
-									value: confirmPassword,
-									onChange: (e) => setConfirmPassword(e.target.value),
-									required: true
-								})]
-							})]
-						}),
-						error && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/pages/ForceChangePassword.tsx:100:15",
-							"data-prohibitions": "[editContent]",
-							className: "flex items-start gap-2 text-sm text-destructive bg-destructive/10 p-3 rounded-md animate-fade-in",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, {
-								"data-uid": "src/pages/ForceChangePassword.tsx:101:17",
-								"data-prohibitions": "[editContent]",
-								className: "h-4 w-4 mt-0.5 shrink-0"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								"data-uid": "src/pages/ForceChangePassword.tsx:102:17",
-								"data-prohibitions": "[editContent]",
-								children: error
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-							"data-uid": "src/pages/ForceChangePassword.tsx:105:13",
-							"data-prohibitions": "[]",
-							type: "submit",
-							className: "w-full",
-							children: "Salvar e Continuar"
-						})
-					]
-				})
-			})]
-		})
-	});
-}
-//#endregion
 //#region src/App.tsx
 var FullPageFallback = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-	"data-uid": "src/App.tsx:25:3",
+	"data-uid": "src/App.tsx:24:3",
 	"data-prohibitions": "[]",
 	className: "min-h-screen flex items-center justify-center bg-muted/30",
 	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, {
-		"data-uid": "src/App.tsx:26:5",
+		"data-uid": "src/App.tsx:25:5",
 		"data-prohibitions": "[editContent]",
 		className: "h-8 w-8 animate-spin text-primary"
 	})
 });
-var ProtectedRoute = ({ children }) => {
-	const { user, isInitialized } = useAuthStore();
-	if (!isInitialized) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FullPageFallback, {
-		"data-uid": "src/App.tsx:33:30",
-		"data-prohibitions": "[editContent]"
-	});
-	if (!user) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigate, {
-		"data-uid": "src/App.tsx:34:21",
-		"data-prohibitions": "[editContent]",
-		to: "/login",
-		replace: true
-	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children });
-};
-var RequireSetup = ({ children }) => {
-	const { user } = useAuthStore();
-	if (user?.password === "Estoquecena123") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigate, {
-		"data-uid": "src/App.tsx:41:51",
-		"data-prohibitions": "[editContent]",
-		to: "/setup-password",
-		replace: true
-	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children });
-};
-var RequireNoSetup = ({ children }) => {
-	const { user } = useAuthStore();
-	if (user?.password !== "Estoquecena123") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigate, {
-		"data-uid": "src/App.tsx:47:51",
-		"data-prohibitions": "[editContent]",
-		to: "/",
-		replace: true
-	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children });
-};
-var PublicRoute = ({ children }) => {
-	const { user, isInitialized } = useAuthStore();
-	if (!isInitialized) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FullPageFallback, {
-		"data-uid": "src/App.tsx:54:30",
-		"data-prohibitions": "[editContent]"
-	});
-	if (user) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigate, {
-		"data-uid": "src/App.tsx:55:20",
-		"data-prohibitions": "[editContent]",
-		to: "/",
-		replace: true
-	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children });
-};
 var AppRoutes = () => {
+	const { user, isInitialized } = useAuthStore();
+	if (!isInitialized) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FullPageFallback, {
+		"data-uid": "src/App.tsx:32:30",
+		"data-prohibitions": "[editContent]"
+	});
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Routes, {
-		"data-uid": "src/App.tsx:62:5",
+		"data-uid": "src/App.tsx:35:5",
 		"data-prohibitions": "[]",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-				"data-uid": "src/App.tsx:63:7",
+				"data-uid": "src/App.tsx:36:7",
 				"data-prohibitions": "[editContent]",
 				path: "/login",
-				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PublicRoute, {
-					"data-uid": "src/App.tsx:66:11",
-					"data-prohibitions": "[]",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Login, {
-						"data-uid": "src/App.tsx:67:13",
-						"data-prohibitions": "[editContent]"
-					})
-				})
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-				"data-uid": "src/App.tsx:71:7",
-				"data-prohibitions": "[editContent]",
-				path: "/setup-password",
-				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
-					"data-uid": "src/App.tsx:74:11",
-					"data-prohibitions": "[]",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RequireNoSetup, {
-						"data-uid": "src/App.tsx:75:13",
-						"data-prohibitions": "[]",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ForceChangePassword, {
-							"data-uid": "src/App.tsx:76:15",
-							"data-prohibitions": "[editContent]"
-						})
-					})
+				element: user ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigate, {
+					"data-uid": "src/App.tsx:36:44",
+					"data-prohibitions": "[editContent]",
+					to: "/",
+					replace: true
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Login, {
+					"data-uid": "src/App.tsx:36:74",
+					"data-prohibitions": "[editContent]"
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Route, {
-				"data-uid": "src/App.tsx:81:7",
+				"data-uid": "src/App.tsx:37:7",
 				"data-prohibitions": "[]",
 				path: "/",
-				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProtectedRoute, {
-					"data-uid": "src/App.tsx:84:11",
-					"data-prohibitions": "[]",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RequireSetup, {
-						"data-uid": "src/App.tsx:85:13",
-						"data-prohibitions": "[]",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layout, {
-							"data-uid": "src/App.tsx:86:15",
-							"data-prohibitions": "[editContent]"
-						})
-					})
+				element: user ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layout, {
+					"data-uid": "src/App.tsx:37:39",
+					"data-prohibitions": "[editContent]"
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigate, {
+					"data-uid": "src/App.tsx:37:52",
+					"data-prohibitions": "[editContent]",
+					to: "/login",
+					replace: true
 				}),
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-						"data-uid": "src/App.tsx:91:9",
+						"data-uid": "src/App.tsx:38:9",
 						"data-prohibitions": "[editContent]",
 						index: true,
 						element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Index, {
-							"data-uid": "src/App.tsx:91:31",
+							"data-uid": "src/App.tsx:38:31",
 							"data-prohibitions": "[editContent]"
 						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-						"data-uid": "src/App.tsx:92:9",
+						"data-uid": "src/App.tsx:39:9",
 						"data-prohibitions": "[editContent]",
 						path: "areas",
 						element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Areas, {
-							"data-uid": "src/App.tsx:92:38",
+							"data-uid": "src/App.tsx:39:38",
 							"data-prohibitions": "[editContent]"
 						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-						"data-uid": "src/App.tsx:93:9",
+						"data-uid": "src/App.tsx:40:9",
 						"data-prohibitions": "[editContent]",
 						path: "areas/:areaId",
 						element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SubAreas, {
-							"data-uid": "src/App.tsx:93:46",
+							"data-uid": "src/App.tsx:40:46",
 							"data-prohibitions": "[editContent]"
 						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-						"data-uid": "src/App.tsx:94:9",
+						"data-uid": "src/App.tsx:41:9",
 						"data-prohibitions": "[editContent]",
 						path: "subareas/:id",
 						element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AreaCount, {
-							"data-uid": "src/App.tsx:94:45",
+							"data-uid": "src/App.tsx:41:45",
 							"data-prohibitions": "[editContent]"
 						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-						"data-uid": "src/App.tsx:95:9",
+						"data-uid": "src/App.tsx:42:9",
 						"data-prohibitions": "[editContent]",
 						path: "resumo",
 						element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Summary, {
-							"data-uid": "src/App.tsx:95:39",
+							"data-uid": "src/App.tsx:42:39",
 							"data-prohibitions": "[editContent]"
 						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-						"data-uid": "src/App.tsx:96:9",
+						"data-uid": "src/App.tsx:43:9",
 						"data-prohibitions": "[editContent]",
 						path: "compras",
 						element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Purchases, {
-							"data-uid": "src/App.tsx:96:40",
+							"data-uid": "src/App.tsx:43:40",
 							"data-prohibitions": "[editContent]"
 						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-						"data-uid": "src/App.tsx:97:9",
+						"data-uid": "src/App.tsx:44:9",
 						"data-prohibitions": "[editContent]",
 						path: "admin",
 						element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Admin, {
-							"data-uid": "src/App.tsx:97:38",
+							"data-uid": "src/App.tsx:44:38",
 							"data-prohibitions": "[editContent]"
 						})
 					})
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Route, {
-				"data-uid": "src/App.tsx:99:7",
+				"data-uid": "src/App.tsx:46:7",
 				"data-prohibitions": "[editContent]",
 				path: "*",
 				element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NotFound, {
-					"data-uid": "src/App.tsx:99:32",
+					"data-uid": "src/App.tsx:46:32",
 					"data-prohibitions": "[editContent]"
 				})
 			})
@@ -51854,35 +51629,35 @@ var AppRoutes = () => {
 	});
 };
 var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, {
-	"data-uid": "src/App.tsx:105:3",
+	"data-uid": "src/App.tsx:52:3",
 	"data-prohibitions": "[]",
 	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, {
-		"data-uid": "src/App.tsx:106:5",
+		"data-uid": "src/App.tsx:53:5",
 		"data-prohibitions": "[]",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InventoryProvider, {
-			"data-uid": "src/App.tsx:107:7",
+			"data-uid": "src/App.tsx:54:7",
 			"data-prohibitions": "[]",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrowserRouter, {
-				"data-uid": "src/App.tsx:108:9",
+				"data-uid": "src/App.tsx:55:9",
 				"data-prohibitions": "[]",
 				future: {
 					v7_startTransition: true,
 					v7_relativeSplatPath: true
 				},
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TooltipProvider, {
-					"data-uid": "src/App.tsx:109:11",
+					"data-uid": "src/App.tsx:56:11",
 					"data-prohibitions": "[]",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster$2, {
-							"data-uid": "src/App.tsx:110:13",
+							"data-uid": "src/App.tsx:57:13",
 							"data-prohibitions": "[editContent]"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster, {
-							"data-uid": "src/App.tsx:111:13",
+							"data-uid": "src/App.tsx:58:13",
 							"data-prohibitions": "[editContent]"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppRoutes, {
-							"data-uid": "src/App.tsx:112:13",
+							"data-uid": "src/App.tsx:59:13",
 							"data-prohibitions": "[editContent]"
 						})
 					]
@@ -51900,4 +51675,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorBoundary, {
 //#endregion
 export { isNumber$1 as $, formatAxisMap$1 as A, require__baseExtremum as B, Bar as C, Curve as D, es6_default as E, getValueByDataKey as F, warn$1 as G, Cell as H, ErrorBar as I, findAllByType as J, Layer as K, require_isEqual as L, getTickClassName as M, polarToCartesian as N, LabelList as O, getCateCoordinateOfLine as P, interpolateNumber$1 as Q, require__baseLt as R, formatAxisMap as S, Dot as T, Global as U, Text as V, require__baseIteratee as W, adaptEventsOfChild as X, hasClipDot as Y, getPercentValue as Z, BarChart as _, SelectValue as a, Card as at, XAxis as b, TableBody as c, CardHeader as ct, TableHeader as d, Mail as dt, mathSign as et, TableRow as f, LoaderCircle as ft, ChartTooltipContent as g, ChartTooltip as h, SelectTrigger as i, require_isFunction as it, getMaxRadius as j, Label$1 as k, TableCell as l, CardTitle as lt, ChartContainer as m, SelectContent as n, require_isNil as nt, Badge as o, CardContent as ot, Switch as p, Check as pt, filterProps as q, SelectItem as r, require_get as rt, Table as s, CardDescription as st, Select as t, uniqueId as tt, TableHead as u, ShieldAlert as ut, generateCategoricalChart as v, Shape as w, CartesianGrid as x, YAxis as y, require__baseGt as z };
 
-//# sourceMappingURL=index-BlnCVMa9.js.map
+//# sourceMappingURL=index-pVewLHXB.js.map

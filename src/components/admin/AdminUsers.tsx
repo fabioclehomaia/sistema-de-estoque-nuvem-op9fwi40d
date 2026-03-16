@@ -41,6 +41,16 @@ export default function AdminUsers() {
 
   const handleSave = () => {
     if (!formData) return
+
+    if (formData.password && formData.password.length < 6) {
+      toast({
+        title: 'Erro',
+        description: 'A senha deve ter pelo menos 6 caracteres.',
+        variant: 'destructive',
+      })
+      return
+    }
+
     if (formData.id) {
       updateUser(formData.id, formData)
       toast({ title: 'Usuário atualizado com sucesso.' })
@@ -173,7 +183,7 @@ export default function AdminUsers() {
                     type="text"
                     value={formData.password || ''}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    placeholder="Senha temporária"
+                    placeholder="Senha temporária (mín 6 caracteres)"
                   />
                 </div>
               ) : (
@@ -184,7 +194,7 @@ export default function AdminUsers() {
                       type="text"
                       value={formData.password || ''}
                       onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                      placeholder="Redefinir senha manualmente"
+                      placeholder="Redefinir senha (mín 6 caracteres)"
                     />
                     <Button
                       variant="outline"

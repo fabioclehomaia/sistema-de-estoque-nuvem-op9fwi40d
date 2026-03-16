@@ -34,6 +34,15 @@ export function ProfileDialog({ open, onOpenChange }: ProfileDialogProps) {
       return
     }
 
+    if (newPassword && newPassword.length < 6) {
+      toast({
+        title: 'Erro',
+        description: 'A nova senha deve ter pelo menos 6 caracteres.',
+        variant: 'destructive',
+      })
+      return
+    }
+
     const updates: any = { name }
     if (newPassword) updates.password = newPassword
 
@@ -88,6 +97,7 @@ export function ProfileDialog({ open, onOpenChange }: ProfileDialogProps) {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   disabled={!password}
+                  placeholder="Mínimo 6 caracteres"
                 />
               </div>
             </div>

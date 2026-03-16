@@ -2,7 +2,7 @@ import { c as require_jsx_runtime, f as __toESM, i as useAuthStore, l as require
 import { o as useComposedRefs, r as Input, t as Label } from "./label-dcuOMwc2.js";
 import { C as Primitive, D as createContextScope, O as composeEventHandlers, a as DialogFooter, f as Button, g as Presence, h as useControllableState, j as Plus, k as useToast, n as Dialog, o as DialogHeader, p as useSize, r as DialogContent, s as DialogTitle, t as usePrevious } from "./dist-COEF6fNV.js";
 import { n as Pencil, t as Trash2 } from "./trash-2-BnqnbBw7.js";
-import { a as SelectValue, c as TableBody, d as TableHeader, dt as Mail, f as TableRow, i as SelectTrigger, l as TableCell, n as SelectContent, o as Badge, pt as Check, r as SelectItem, s as Table, t as Select, u as TableHead } from "./index-BlnCVMa9.js";
+import { a as SelectValue, c as TableBody, d as TableHeader, dt as Mail, f as TableRow, i as SelectTrigger, l as TableCell, n as SelectContent, o as Badge, pt as Check, r as SelectItem, s as Table, t as Select, u as TableHead } from "./index-pVewLHXB.js";
 //#region ../../cache/modules/sistema-de-estoque-nuvem-3ca7e/node_modules/.pnpm/@radix-ui+react-checkbox@1.3.3_@types+react-dom@19.2.3_@types+react@19.2.14__@types+rea_a9bfe74df417688e01ae6068318bf0dd/node_modules/@radix-ui/react-checkbox/dist/index.mjs
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var import_jsx_runtime = require_jsx_runtime();
@@ -206,6 +206,14 @@ function AdminUsers() {
 	const [formData, setFormData] = (0, import_react.useState)(null);
 	const handleSave = () => {
 		if (!formData) return;
+		if (formData.password && formData.password.length < 6) {
+			toast({
+				title: "Erro",
+				description: "A senha deve ter pelo menos 6 caracteres.",
+				variant: "destructive"
+			});
+			return;
+		}
 		if (formData.id) {
 			updateUser(formData.id, formData);
 			toast({ title: "Usuário atualizado com sucesso." });
@@ -230,21 +238,21 @@ function AdminUsers() {
 		});
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		"data-uid": "src/components/admin/AdminUsers.tsx:70:5",
+		"data-uid": "src/components/admin/AdminUsers.tsx:80:5",
 		"data-prohibitions": "[editContent]",
 		className: "space-y-4",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-uid": "src/components/admin/AdminUsers.tsx:71:7",
+				"data-uid": "src/components/admin/AdminUsers.tsx:81:7",
 				"data-prohibitions": "[]",
 				className: "flex justify-between items-center",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-					"data-uid": "src/components/admin/AdminUsers.tsx:72:9",
+					"data-uid": "src/components/admin/AdminUsers.tsx:82:9",
 					"data-prohibitions": "[]",
 					className: "text-lg font-medium",
 					children: "Equipe e Acessos"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-					"data-uid": "src/components/admin/AdminUsers.tsx:73:9",
+					"data-uid": "src/components/admin/AdminUsers.tsx:83:9",
 					"data-prohibitions": "[]",
 					onClick: () => setFormData({
 						name: "",
@@ -254,44 +262,44 @@ function AdminUsers() {
 						assignedAreaIds: []
 					}),
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, {
-						"data-uid": "src/components/admin/AdminUsers.tsx:78:11",
+						"data-uid": "src/components/admin/AdminUsers.tsx:88:11",
 						"data-prohibitions": "[editContent]",
 						className: "h-4 w-4 mr-2"
 					}), " Novo Usuário"]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				"data-uid": "src/components/admin/AdminUsers.tsx:82:7",
+				"data-uid": "src/components/admin/AdminUsers.tsx:92:7",
 				"data-prohibitions": "[editContent]",
 				className: "rounded-md border bg-card overflow-hidden",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, {
-					"data-uid": "src/components/admin/AdminUsers.tsx:83:9",
+					"data-uid": "src/components/admin/AdminUsers.tsx:93:9",
 					"data-prohibitions": "[editContent]",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, {
-						"data-uid": "src/components/admin/AdminUsers.tsx:84:11",
+						"data-uid": "src/components/admin/AdminUsers.tsx:94:11",
 						"data-prohibitions": "[]",
 						className: "bg-muted/50",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
-							"data-uid": "src/components/admin/AdminUsers.tsx:85:13",
+							"data-uid": "src/components/admin/AdminUsers.tsx:95:13",
 							"data-prohibitions": "[]",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-									"data-uid": "src/components/admin/AdminUsers.tsx:86:15",
+									"data-uid": "src/components/admin/AdminUsers.tsx:96:15",
 									"data-prohibitions": "[]",
 									children: "Usuário"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-									"data-uid": "src/components/admin/AdminUsers.tsx:87:15",
+									"data-uid": "src/components/admin/AdminUsers.tsx:97:15",
 									"data-prohibitions": "[]",
 									children: "Função"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-									"data-uid": "src/components/admin/AdminUsers.tsx:88:15",
+									"data-uid": "src/components/admin/AdminUsers.tsx:98:15",
 									"data-prohibitions": "[]",
 									children: "Áreas Atribuídas"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-									"data-uid": "src/components/admin/AdminUsers.tsx:89:15",
+									"data-uid": "src/components/admin/AdminUsers.tsx:99:15",
 									"data-prohibitions": "[]",
 									className: "text-right",
 									children: "Ação"
@@ -299,26 +307,26 @@ function AdminUsers() {
 							]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, {
-						"data-uid": "src/components/admin/AdminUsers.tsx:92:11",
+						"data-uid": "src/components/admin/AdminUsers.tsx:102:11",
 						"data-prohibitions": "[editContent]",
 						children: users.filter((u) => u.unitId === currentUser?.unitId).map((u) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
-							"data-uid": "src/components/admin/AdminUsers.tsx:96:17",
+							"data-uid": "src/components/admin/AdminUsers.tsx:106:17",
 							"data-prohibitions": "[editContent]",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-									"data-uid": "src/components/admin/AdminUsers.tsx:97:19",
+									"data-uid": "src/components/admin/AdminUsers.tsx:107:19",
 									"data-prohibitions": "[editContent]",
 									className: "font-medium",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										"data-uid": "src/components/admin/AdminUsers.tsx:98:21",
+										"data-uid": "src/components/admin/AdminUsers.tsx:108:21",
 										"data-prohibitions": "[editContent]",
 										className: "flex flex-col",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											"data-uid": "src/components/admin/AdminUsers.tsx:99:23",
+											"data-uid": "src/components/admin/AdminUsers.tsx:109:23",
 											"data-prohibitions": "[editContent]",
 											children: u.name
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											"data-uid": "src/components/admin/AdminUsers.tsx:100:23",
+											"data-uid": "src/components/admin/AdminUsers.tsx:110:23",
 											"data-prohibitions": "[editContent]",
 											className: "text-xs text-muted-foreground",
 											children: u.email
@@ -326,53 +334,53 @@ function AdminUsers() {
 									})
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-									"data-uid": "src/components/admin/AdminUsers.tsx:103:19",
+									"data-uid": "src/components/admin/AdminUsers.tsx:113:19",
 									"data-prohibitions": "[editContent]",
 									children: u.role === "gestor" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
-										"data-uid": "src/components/admin/AdminUsers.tsx:105:23",
+										"data-uid": "src/components/admin/AdminUsers.tsx:115:23",
 										"data-prohibitions": "[]",
 										variant: "default",
 										children: "Gestor"
 									}) : u.role === "lider" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
-										"data-uid": "src/components/admin/AdminUsers.tsx:107:23",
+										"data-uid": "src/components/admin/AdminUsers.tsx:117:23",
 										"data-prohibitions": "[]",
 										variant: "secondary",
 										className: "bg-primary/20 text-primary",
 										children: "Líder"
 									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
-										"data-uid": "src/components/admin/AdminUsers.tsx:111:23",
+										"data-uid": "src/components/admin/AdminUsers.tsx:121:23",
 										"data-prohibitions": "[]",
 										variant: "outline",
 										children: "Padrão"
 									})
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-									"data-uid": "src/components/admin/AdminUsers.tsx:114:19",
+									"data-uid": "src/components/admin/AdminUsers.tsx:124:19",
 									"data-prohibitions": "[editContent]",
 									className: "text-muted-foreground text-sm",
 									children: u.role === "gestor" ? "Acesso Total" : u.assignedAreaIds.map((id) => areas.find((a) => a.id === id)?.name).filter(Boolean).join(", ") || "Nenhuma"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-									"data-uid": "src/components/admin/AdminUsers.tsx:122:19",
+									"data-uid": "src/components/admin/AdminUsers.tsx:132:19",
 									"data-prohibitions": "[]",
 									className: "text-right",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										"data-uid": "src/components/admin/AdminUsers.tsx:123:21",
+										"data-uid": "src/components/admin/AdminUsers.tsx:133:21",
 										"data-prohibitions": "[]",
 										className: "flex items-center justify-end gap-2",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-											"data-uid": "src/components/admin/AdminUsers.tsx:124:23",
+											"data-uid": "src/components/admin/AdminUsers.tsx:134:23",
 											"data-prohibitions": "[]",
 											variant: "ghost",
 											size: "icon",
 											onClick: () => setFormData(u),
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, {
-												"data-uid": "src/components/admin/AdminUsers.tsx:125:25",
+												"data-uid": "src/components/admin/AdminUsers.tsx:135:25",
 												"data-prohibitions": "[editContent]",
 												className: "h-4 w-4"
 											})
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-											"data-uid": "src/components/admin/AdminUsers.tsx:127:23",
+											"data-uid": "src/components/admin/AdminUsers.tsx:137:23",
 											"data-prohibitions": "[]",
 											variant: "ghost",
 											size: "icon",
@@ -380,7 +388,7 @@ function AdminUsers() {
 											onClick: () => deleteUser(u.id),
 											disabled: u.id === currentUser?.id,
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, {
-												"data-uid": "src/components/admin/AdminUsers.tsx:134:25",
+												"data-uid": "src/components/admin/AdminUsers.tsx:144:25",
 												"data-prohibitions": "[editContent]",
 												className: "h-4 w-4"
 											})
@@ -393,39 +401,39 @@ function AdminUsers() {
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dialog, {
-				"data-uid": "src/components/admin/AdminUsers.tsx:144:7",
+				"data-uid": "src/components/admin/AdminUsers.tsx:154:7",
 				"data-prohibitions": "[editContent]",
 				open: !!formData,
 				onOpenChange: (open) => !open && setFormData(null),
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
-					"data-uid": "src/components/admin/AdminUsers.tsx:145:9",
+					"data-uid": "src/components/admin/AdminUsers.tsx:155:9",
 					"data-prohibitions": "[editContent]",
 					className: "max-h-[90vh] overflow-y-auto",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, {
-							"data-uid": "src/components/admin/AdminUsers.tsx:146:11",
+							"data-uid": "src/components/admin/AdminUsers.tsx:156:11",
 							"data-prohibitions": "[editContent]",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, {
-								"data-uid": "src/components/admin/AdminUsers.tsx:147:13",
+								"data-uid": "src/components/admin/AdminUsers.tsx:157:13",
 								"data-prohibitions": "[editContent]",
 								children: formData?.id ? "Editar Usuário" : "Novo Usuário"
 							})
 						}),
 						formData && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/components/admin/AdminUsers.tsx:150:13",
+							"data-uid": "src/components/admin/AdminUsers.tsx:160:13",
 							"data-prohibitions": "[editContent]",
 							className: "space-y-4 py-4",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/admin/AdminUsers.tsx:151:15",
+									"data-uid": "src/components/admin/AdminUsers.tsx:161:15",
 									"data-prohibitions": "[]",
 									className: "space-y-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-										"data-uid": "src/components/admin/AdminUsers.tsx:152:17",
+										"data-uid": "src/components/admin/AdminUsers.tsx:162:17",
 										"data-prohibitions": "[]",
 										children: "Nome Completo"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-										"data-uid": "src/components/admin/AdminUsers.tsx:153:17",
+										"data-uid": "src/components/admin/AdminUsers.tsx:163:17",
 										"data-prohibitions": "[editContent]",
 										value: formData.name || "",
 										onChange: (e) => setFormData({
@@ -436,15 +444,15 @@ function AdminUsers() {
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/admin/AdminUsers.tsx:159:15",
+									"data-uid": "src/components/admin/AdminUsers.tsx:169:15",
 									"data-prohibitions": "[]",
 									className: "space-y-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-										"data-uid": "src/components/admin/AdminUsers.tsx:160:17",
+										"data-uid": "src/components/admin/AdminUsers.tsx:170:17",
 										"data-prohibitions": "[]",
 										children: "E-mail (Login)"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-										"data-uid": "src/components/admin/AdminUsers.tsx:161:17",
+										"data-uid": "src/components/admin/AdminUsers.tsx:171:17",
 										"data-prohibitions": "[editContent]",
 										type: "email",
 										value: formData.email || "",
@@ -456,15 +464,15 @@ function AdminUsers() {
 									})]
 								}),
 								!formData.id ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/admin/AdminUsers.tsx:170:17",
+									"data-uid": "src/components/admin/AdminUsers.tsx:180:17",
 									"data-prohibitions": "[]",
 									className: "space-y-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-										"data-uid": "src/components/admin/AdminUsers.tsx:171:19",
+										"data-uid": "src/components/admin/AdminUsers.tsx:181:19",
 										"data-prohibitions": "[]",
 										children: "Senha Inicial"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-										"data-uid": "src/components/admin/AdminUsers.tsx:172:19",
+										"data-uid": "src/components/admin/AdminUsers.tsx:182:19",
 										"data-prohibitions": "[editContent]",
 										type: "text",
 										value: formData.password || "",
@@ -472,22 +480,22 @@ function AdminUsers() {
 											...formData,
 											password: e.target.value
 										}),
-										placeholder: "Senha temporária"
+										placeholder: "Senha temporária (mín 6 caracteres)"
 									})]
 								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/admin/AdminUsers.tsx:180:17",
+									"data-uid": "src/components/admin/AdminUsers.tsx:190:17",
 									"data-prohibitions": "[]",
 									className: "flex flex-col space-y-2 pt-2 pb-2 border-y",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-										"data-uid": "src/components/admin/AdminUsers.tsx:181:19",
+										"data-uid": "src/components/admin/AdminUsers.tsx:191:19",
 										"data-prohibitions": "[]",
 										children: "Gerenciamento de Senha"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										"data-uid": "src/components/admin/AdminUsers.tsx:182:19",
+										"data-uid": "src/components/admin/AdminUsers.tsx:192:19",
 										"data-prohibitions": "[]",
 										className: "flex gap-2 items-center",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-											"data-uid": "src/components/admin/AdminUsers.tsx:183:21",
+											"data-uid": "src/components/admin/AdminUsers.tsx:193:21",
 											"data-prohibitions": "[editContent]",
 											type: "text",
 											value: formData.password || "",
@@ -495,16 +503,16 @@ function AdminUsers() {
 												...formData,
 												password: e.target.value
 											}),
-											placeholder: "Redefinir senha manualmente"
+											placeholder: "Redefinir senha (mín 6 caracteres)"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-											"data-uid": "src/components/admin/AdminUsers.tsx:189:21",
+											"data-uid": "src/components/admin/AdminUsers.tsx:199:21",
 											"data-prohibitions": "[]",
 											variant: "outline",
 											size: "icon",
 											onClick: handleResetPassword,
 											title: "Enviar e-mail de redefinição",
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, {
-												"data-uid": "src/components/admin/AdminUsers.tsx:195:23",
+												"data-uid": "src/components/admin/AdminUsers.tsx:205:23",
 												"data-prohibitions": "[editContent]",
 												className: "h-4 w-4"
 											})
@@ -512,15 +520,15 @@ function AdminUsers() {
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/admin/AdminUsers.tsx:201:15",
+									"data-uid": "src/components/admin/AdminUsers.tsx:211:15",
 									"data-prohibitions": "[]",
 									className: "space-y-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-										"data-uid": "src/components/admin/AdminUsers.tsx:202:17",
+										"data-uid": "src/components/admin/AdminUsers.tsx:212:17",
 										"data-prohibitions": "[]",
 										children: "Nível de Acesso"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
-										"data-uid": "src/components/admin/AdminUsers.tsx:203:17",
+										"data-uid": "src/components/admin/AdminUsers.tsx:213:17",
 										"data-prohibitions": "[]",
 										value: formData.role,
 										onValueChange: (val) => setFormData({
@@ -528,30 +536,30 @@ function AdminUsers() {
 											role: val
 										}),
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, {
-											"data-uid": "src/components/admin/AdminUsers.tsx:207:19",
+											"data-uid": "src/components/admin/AdminUsers.tsx:217:19",
 											"data-prohibitions": "[]",
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {
-												"data-uid": "src/components/admin/AdminUsers.tsx:208:21",
+												"data-uid": "src/components/admin/AdminUsers.tsx:218:21",
 												"data-prohibitions": "[editContent]"
 											})
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectContent, {
-											"data-uid": "src/components/admin/AdminUsers.tsx:210:19",
+											"data-uid": "src/components/admin/AdminUsers.tsx:220:19",
 											"data-prohibitions": "[]",
 											children: [
 												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-													"data-uid": "src/components/admin/AdminUsers.tsx:211:21",
+													"data-uid": "src/components/admin/AdminUsers.tsx:221:21",
 													"data-prohibitions": "[]",
 													value: "gestor",
 													children: "Gestor (Acesso Total)"
 												}),
 												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-													"data-uid": "src/components/admin/AdminUsers.tsx:212:21",
+													"data-uid": "src/components/admin/AdminUsers.tsx:222:21",
 													"data-prohibitions": "[]",
 													value: "lider",
 													children: "Líder (Gestão e Preços)"
 												}),
 												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
-													"data-uid": "src/components/admin/AdminUsers.tsx:213:21",
+													"data-uid": "src/components/admin/AdminUsers.tsx:223:21",
 													"data-prohibitions": "[]",
 													value: "padrao",
 													children: "Usuário Padrão (Apenas Contagem)"
@@ -561,23 +569,23 @@ function AdminUsers() {
 									})]
 								}),
 								(formData.role === "padrao" || formData.role === "lider") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/admin/AdminUsers.tsx:219:17",
+									"data-uid": "src/components/admin/AdminUsers.tsx:229:17",
 									"data-prohibitions": "[editContent]",
 									className: "space-y-2 pt-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-										"data-uid": "src/components/admin/AdminUsers.tsx:220:19",
+										"data-uid": "src/components/admin/AdminUsers.tsx:230:19",
 										"data-prohibitions": "[]",
 										children: "Áreas de Contagem Permitidas"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										"data-uid": "src/components/admin/AdminUsers.tsx:221:19",
+										"data-uid": "src/components/admin/AdminUsers.tsx:231:19",
 										"data-prohibitions": "[editContent]",
 										className: "grid grid-cols-2 gap-3 mt-2 bg-muted/30 p-3 rounded-md border",
 										children: areas.map((area) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											"data-uid": "src/components/admin/AdminUsers.tsx:223:23",
+											"data-uid": "src/components/admin/AdminUsers.tsx:233:23",
 											"data-prohibitions": "[editContent]",
 											className: "flex items-center space-x-2",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Checkbox, {
-												"data-uid": "src/components/admin/AdminUsers.tsx:224:25",
+												"data-uid": "src/components/admin/AdminUsers.tsx:234:25",
 												"data-prohibitions": "[editContent]",
 												id: `area-${area.id}`,
 												checked: formData.assignedAreaIds?.includes(area.id),
@@ -593,7 +601,7 @@ function AdminUsers() {
 													});
 												}
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-												"data-uid": "src/components/admin/AdminUsers.tsx:239:25",
+												"data-uid": "src/components/admin/AdminUsers.tsx:249:25",
 												"data-prohibitions": "[editContent]",
 												htmlFor: `area-${area.id}`,
 												className: "text-sm font-normal cursor-pointer",
@@ -605,16 +613,16 @@ function AdminUsers() {
 							]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogFooter, {
-							"data-uid": "src/components/admin/AdminUsers.tsx:252:11",
+							"data-uid": "src/components/admin/AdminUsers.tsx:262:11",
 							"data-prohibitions": "[]",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-								"data-uid": "src/components/admin/AdminUsers.tsx:253:13",
+								"data-uid": "src/components/admin/AdminUsers.tsx:263:13",
 								"data-prohibitions": "[]",
 								variant: "outline",
 								onClick: () => setFormData(null),
 								children: "Cancelar"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-								"data-uid": "src/components/admin/AdminUsers.tsx:256:13",
+								"data-uid": "src/components/admin/AdminUsers.tsx:266:13",
 								"data-prohibitions": "[]",
 								onClick: handleSave,
 								children: "Salvar Usuário"
@@ -629,4 +637,4 @@ function AdminUsers() {
 //#endregion
 export { AdminUsers as default };
 
-//# sourceMappingURL=AdminUsers-B0QsAVfG.js.map
+//# sourceMappingURL=AdminUsers-ClDSmv7w.js.map

@@ -19,7 +19,6 @@ import Summary from './pages/Summary'
 import Admin from './pages/Admin'
 import Purchases from './pages/Purchases'
 import NotFound from './pages/NotFound'
-import ForceChangePassword from './pages/ForceChangePassword'
 
 const FullPageFallback = () => (
   <div className="min-h-screen flex items-center justify-center bg-muted/30">
@@ -27,67 +26,15 @@ const FullPageFallback = () => (
   </div>
 )
 
-const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
-  const { user, isInitialized } = useAuthStore()
-
-  if (!isInitialized) return <FullPageFallback />
-  if (!user) return <Navigate to="/login" replace />
-
-  return <>{children}</>
-}
-
-const RequireSetup = ({ children }: { children: React.ReactNode }) => {
-  const { user } = useAuthStore()
-  if (user?.password === 'Estoquecena123') return <Navigate to="/setup-password" replace />
-  return <>{children}</>
-}
-
-const RequireNoSetup = ({ children }: { children: React.ReactNode }) => {
-  const { user } = useAuthStore()
-  if (user?.password !== 'Estoquecena123') return <Navigate to="/" replace />
-  return <>{children}</>
-}
-
-const PublicRoute = ({ children }: { children: React.ReactNode }) => {
-  const { user, isInitialized } = useAuthStore()
-
-  if (!isInitialized) return <FullPageFallback />
-  if (user) return <Navigate to="/" replace />
-
-  return <>{children}</>
-}
-
 const AppRoutes = () => {
+  const { user, isInitialized } = useAuthStore()
+
+  if (!isInitialized) return <FullPageFallback />
+
   return (
     <Routes>
-      <Route
-        path="/login"
-        element={
-          <PublicRoute>
-            <Login />
-          </PublicRoute>
-        }
-      />
-      <Route
-        path="/setup-password"
-        element={
-          <ProtectedRoute>
-            <RequireNoSetup>
-              <ForceChangePassword />
-            </RequireNoSetup>
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/"
-        element={
-          <ProtectedRoute>
-            <RequireSetup>
-              <Layout />
-            </RequireSetup>
-          </ProtectedRoute>
-        }
-      >
+      <Route path="/login" element={user ? <Navigate to="/" replace /> : <Login />} />
+      <Route path="/" element={user ? <Layout /> : <Navigate to="/login" replace />}>
         <Route index element={<Index />} />
         <Route path="areas" element={<Areas />} />
         <Route path="areas/:areaId" element={<SubAreas />} />

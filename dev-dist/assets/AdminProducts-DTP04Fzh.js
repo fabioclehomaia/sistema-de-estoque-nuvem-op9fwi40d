@@ -2,7 +2,7 @@ import { c as require_jsx_runtime, f as __toESM, i as useAuthStore, l as require
 import { r as Input, t as Label } from "./label-dcuOMwc2.js";
 import { M as createLucideIcon, a as DialogFooter, f as Button, j as Plus, k as useToast, n as Dialog, o as DialogHeader, r as DialogContent, s as DialogTitle } from "./dist-COEF6fNV.js";
 import { n as Pencil, t as Trash2 } from "./trash-2-BnqnbBw7.js";
-import { c as TableBody, d as TableHeader, f as TableRow, ft as LoaderCircle, l as TableCell, o as Badge, p as Switch, s as Table, u as TableHead, ut as ShieldAlert } from "./index-BlnCVMa9.js";
+import { c as TableBody, d as TableHeader, f as TableRow, ft as LoaderCircle, l as TableCell, o as Badge, p as Switch, s as Table, u as TableHead, ut as ShieldAlert } from "./index-pVewLHXB.js";
 var Upload = createLucideIcon("upload", [
 	["path", {
 		d: "M12 3v12",
@@ -523,4 +523,4 @@ function AdminProducts() {
 //#endregion
 export { AdminProducts as default };
 
-//# sourceMappingURL=AdminProducts-CYwU3V15.js.map
+//# sourceMappingURL=AdminProducts-DTP04Fzh.js.map
