@@ -21,7 +21,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [users, setUsers] = useState<User[]>(() => {
     try {
       const stored = localStorage.getItem('estoque_users')
-      return stored ? JSON.parse(stored) : MOCK_USERS
+      if (stored) {
+        const parsed = JSON.parse(stored) as User[]
+        // Migração para forçar a atualização de credenciais antigas em cache local para a nova padrão
+        return parsed.map((u) => {
+          if (['admin', 'lider', '123'].includes(u.password || '')) {
+            return { ...u, password: 'Estoquecena123' }
+          }
+          return u
+        })
+      }
+      return MOCK_USERS
     } catch {
       return MOCK_USERS
     }
@@ -56,13 +66,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const ownerEmail = import.meta.env.VITE_OWNER_EMAIL || 'admin@estoquecena.com'
     let u = users.find((usr) => usr.email === email && usr.password === pass)
 
-    if (!u && email === ownerEmail) {
+    // Criação inicial do Gestor Master com senha padrão
+    if (!u && email === ownerEmail && pass === 'Estoquecena123') {
       const newUser: User = {
         id: `usr_${Date.now()}`,
         unitId: 'u1',
         name: 'Gestor Master',
         email,
-        password: pass,
+        password: 'Estoquecena123',
         role: 'gestor',
         assignedAreaIds: [],
         avatarUrl: `https://img.usecurling.com/ppl/thumbnail?seed=${Date.now()}`,
@@ -90,7 +101,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   const addUser = (u: Omit<User, 'id'>) => {
-    const newUser = { ...u, id: `usr_${Date.now()}` }
+    const newUser = { ...u, id: `usr_${Date.now()}`, password: 'Estoquecena123' }
     setUsers((prev) => [...prev, newUser])
   }
 
@@ -110,7 +121,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const resetPassword = (email: string) => {
     const user = users.find((u) => u.email === email)
-    return !!user
+    if (user) {
+      updateUser(user.id, { password: 'Estoquecena123' })
+      return true
+    }
+    return false
   }
 
   const value = useMemo(

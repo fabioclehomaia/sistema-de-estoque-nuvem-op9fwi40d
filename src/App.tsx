@@ -13,6 +13,7 @@ import Summary from './pages/Summary'
 import Admin from './pages/Admin'
 import Purchases from './pages/Purchases'
 import NotFound from './pages/NotFound'
+import ForceChangePassword from './pages/ForceChangePassword'
 import { InventoryProvider } from './stores/useInventoryStore'
 import { AuthProvider, useAuthStore } from './stores/useAuthStore'
 import ErrorBoundary from './components/ErrorBoundary'
@@ -31,6 +32,29 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   if (!user) {
     return <Navigate to="/login" replace />
   }
+
+  return <>{children}</>
+}
+
+const RequireSetup = ({ children }: { children: React.ReactNode }) => {
+  const { user } = useAuthStore()
+  const needsChange = user?.password === 'Estoquecena123'
+
+  if (needsChange) {
+    return <Navigate to="/setup-password" replace />
+  }
+
+  return <>{children}</>
+}
+
+const RequireNoSetup = ({ children }: { children: React.ReactNode }) => {
+  const { user } = useAuthStore()
+  const needsChange = user?.password === 'Estoquecena123'
+
+  if (!needsChange) {
+    return <Navigate to="/" replace />
+  }
+
   return <>{children}</>
 }
 
@@ -64,9 +88,21 @@ const AppRoutes = () => {
         }
       />
       <Route
+        path="/setup-password"
         element={
           <ProtectedRoute>
-            <Layout />
+            <RequireNoSetup>
+              <ForceChangePassword />
+            </RequireNoSetup>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        element={
+          <ProtectedRoute>
+            <RequireSetup>
+              <Layout />
+            </RequireSetup>
           </ProtectedRoute>
         }
       >
