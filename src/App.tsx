@@ -1,4 +1,3 @@
-import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
 import { Toaster } from '@/components/ui/toaster'
@@ -10,22 +9,17 @@ import { AuthProvider, useAuthStore } from './stores/useAuthStore'
 import ErrorBoundary from './components/ErrorBoundary'
 import './main.css'
 
-const Login = lazy(() => import('./pages/Login'))
-const Index = lazy(() => import('./pages/Index'))
-const Areas = lazy(() => import('./pages/Areas'))
-const SubAreas = lazy(() => import('./pages/SubAreas'))
-const AreaCount = lazy(() => import('./pages/AreaCount'))
-const Summary = lazy(() => import('./pages/Summary'))
-const Admin = lazy(() => import('./pages/Admin'))
-const Purchases = lazy(() => import('./pages/Purchases'))
-const NotFound = lazy(() => import('./pages/NotFound'))
-const ForceChangePassword = lazy(() => import('./pages/ForceChangePassword'))
-
-const PageFallback = () => (
-  <div className="flex h-full min-h-[50vh] w-full items-center justify-center">
-    <Loader2 className="h-8 w-8 animate-spin text-primary" />
-  </div>
-)
+// Direct imports to prevent chunk loading errors (blank screens)
+import Login from './pages/Login'
+import Index from './pages/Index'
+import Areas from './pages/Areas'
+import SubAreas from './pages/SubAreas'
+import AreaCount from './pages/AreaCount'
+import Summary from './pages/Summary'
+import Admin from './pages/Admin'
+import Purchases from './pages/Purchases'
+import NotFound from './pages/NotFound'
+import ForceChangePassword from './pages/ForceChangePassword'
 
 const FullPageFallback = () => (
   <div className="min-h-screen flex items-center justify-center bg-muted/30">
@@ -70,9 +64,7 @@ const AppRoutes = () => {
         path="/login"
         element={
           <PublicRoute>
-            <Suspense fallback={<FullPageFallback />}>
-              <Login />
-            </Suspense>
+            <Login />
           </PublicRoute>
         }
       />
@@ -81,9 +73,7 @@ const AppRoutes = () => {
         element={
           <ProtectedRoute>
             <RequireNoSetup>
-              <Suspense fallback={<FullPageFallback />}>
-                <ForceChangePassword />
-              </Suspense>
+              <ForceChangePassword />
             </RequireNoSetup>
           </ProtectedRoute>
         }
@@ -98,71 +88,15 @@ const AppRoutes = () => {
           </ProtectedRoute>
         }
       >
-        <Route
-          index
-          element={
-            <Suspense fallback={<PageFallback />}>
-              <Index />
-            </Suspense>
-          }
-        />
-        <Route
-          path="areas"
-          element={
-            <Suspense fallback={<PageFallback />}>
-              <Areas />
-            </Suspense>
-          }
-        />
-        <Route
-          path="areas/:areaId"
-          element={
-            <Suspense fallback={<PageFallback />}>
-              <SubAreas />
-            </Suspense>
-          }
-        />
-        <Route
-          path="subareas/:id"
-          element={
-            <Suspense fallback={<PageFallback />}>
-              <AreaCount />
-            </Suspense>
-          }
-        />
-        <Route
-          path="resumo"
-          element={
-            <Suspense fallback={<PageFallback />}>
-              <Summary />
-            </Suspense>
-          }
-        />
-        <Route
-          path="compras"
-          element={
-            <Suspense fallback={<PageFallback />}>
-              <Purchases />
-            </Suspense>
-          }
-        />
-        <Route
-          path="admin"
-          element={
-            <Suspense fallback={<PageFallback />}>
-              <Admin />
-            </Suspense>
-          }
-        />
+        <Route index element={<Index />} />
+        <Route path="areas" element={<Areas />} />
+        <Route path="areas/:areaId" element={<SubAreas />} />
+        <Route path="subareas/:id" element={<AreaCount />} />
+        <Route path="resumo" element={<Summary />} />
+        <Route path="compras" element={<Purchases />} />
+        <Route path="admin" element={<Admin />} />
       </Route>
-      <Route
-        path="*"
-        element={
-          <Suspense fallback={<FullPageFallback />}>
-            <NotFound />
-          </Suspense>
-        }
-      />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   )
 }
