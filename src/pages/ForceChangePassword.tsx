@@ -44,7 +44,7 @@ export default function ForceChangePassword() {
       updateUser(user.id, { password })
       toast({
         title: 'Senha atualizada com sucesso',
-        description: 'Seu acesso seguro foi configurado.',
+        description: 'Seu acesso seguro foi configurado. Bem-vindo(a)!',
       })
       navigate('/')
     }

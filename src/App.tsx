@@ -8,6 +8,7 @@ import Layout from './components/Layout'
 import { InventoryProvider } from './stores/useInventoryStore'
 import { AuthProvider, useAuthStore } from './stores/useAuthStore'
 import ErrorBoundary from './components/ErrorBoundary'
+import './main.css'
 
 const Login = lazy(() => import('./pages/Login'))
 const Index = lazy(() => import('./pages/Index'))
@@ -88,6 +89,7 @@ const AppRoutes = () => {
         }
       />
       <Route
+        path="/"
         element={
           <ProtectedRoute>
             <RequireSetup>
@@ -97,7 +99,7 @@ const AppRoutes = () => {
         }
       >
         <Route
-          path="/"
+          index
           element={
             <Suspense fallback={<PageFallback />}>
               <Index />
@@ -105,7 +107,7 @@ const AppRoutes = () => {
           }
         />
         <Route
-          path="/areas"
+          path="areas"
           element={
             <Suspense fallback={<PageFallback />}>
               <Areas />
@@ -113,7 +115,7 @@ const AppRoutes = () => {
           }
         />
         <Route
-          path="/areas/:areaId"
+          path="areas/:areaId"
           element={
             <Suspense fallback={<PageFallback />}>
               <SubAreas />
@@ -121,7 +123,7 @@ const AppRoutes = () => {
           }
         />
         <Route
-          path="/subareas/:id"
+          path="subareas/:id"
           element={
             <Suspense fallback={<PageFallback />}>
               <AreaCount />
@@ -129,7 +131,7 @@ const AppRoutes = () => {
           }
         />
         <Route
-          path="/resumo"
+          path="resumo"
           element={
             <Suspense fallback={<PageFallback />}>
               <Summary />
@@ -137,7 +139,7 @@ const AppRoutes = () => {
           }
         />
         <Route
-          path="/compras"
+          path="compras"
           element={
             <Suspense fallback={<PageFallback />}>
               <Purchases />
@@ -145,7 +147,7 @@ const AppRoutes = () => {
           }
         />
         <Route
-          path="/admin"
+          path="admin"
           element={
             <Suspense fallback={<PageFallback />}>
               <Admin />
@@ -169,7 +171,7 @@ const App = () => (
   <ErrorBoundary>
     <AuthProvider>
       <InventoryProvider>
-        <BrowserRouter future={{ v7_startTransition: false, v7_relativeSplatPath: false }}>
+        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <TooltipProvider>
             <Toaster />
             <Sonner />
