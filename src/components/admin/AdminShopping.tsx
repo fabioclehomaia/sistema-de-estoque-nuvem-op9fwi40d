@@ -63,10 +63,10 @@ export default function AdminShopping() {
                       </div>
                     </TableCell>
                     <TableCell className="text-center text-destructive font-medium">
-                      {item.current}
+                      {item.current} <span className="text-xs font-normal">{item.unit}</span>
                     </TableCell>
                     <TableCell className="text-center text-muted-foreground">
-                      {item.minStock}
+                      {item.minStock} <span className="text-xs">{item.unit}</span>
                     </TableCell>
                     <TableCell className="text-center">
                       <Badge variant="outline" className="border-primary text-primary">

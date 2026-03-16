@@ -70,9 +70,10 @@ export default function AdminProducts() {
     const price = parseFloat(formData.get('price') as string)
     const minStock = parseInt(formData.get('minStock') as string, 10)
     const compoeCMV = formData.get('compoeCMV') === 'on'
+    const unit = formData.get('unit') as string
 
     if (editing) {
-      updateProduct(editing.id, { name, price, minStock, compoeCMV })
+      updateProduct(editing.id, { name, price, minStock, compoeCMV, unit })
       setEditing(null)
     } else {
       addProduct({
@@ -80,9 +81,9 @@ export default function AdminProducts() {
         price,
         minStock,
         compoeCMV,
+        unit,
         unitId: user?.unitId || 'u1',
         categoryId: 'c1',
-        unit: 'un',
         imageUrl: `https://img.usecurling.com/p/200/200?q=${encodeURIComponent(name.split(' ')[0] || 'box')}`,
         avgStock: 0,
         initialStock: 0,
@@ -129,6 +130,7 @@ export default function AdminProducts() {
           <TableHeader className="bg-muted/50">
             <TableRow>
               <TableHead>Produto</TableHead>
+              <TableHead>Unidade</TableHead>
               <TableHead>Estoque Mínimo</TableHead>
               <TableHead>Custo Unitário</TableHead>
               <TableHead>Compõe CMV</TableHead>
@@ -149,14 +151,13 @@ export default function AdminProducts() {
                   </div>
                 </TableCell>
                 <TableCell>
-                  {product.minStock} {product.unit}
+                  <Badge variant="outline">{product.unit}</Badge>
                 </TableCell>
+                <TableCell>{product.minStock}</TableCell>
                 <TableCell>R$ {product.price.toFixed(2)}</TableCell>
                 <TableCell>
                   {product.compoeCMV ? (
-                    <Badge className="bg-success text-success-foreground hover:bg-success/80">
-                      Sim
-                    </Badge>
+                    <Badge className="bg-success text-success-foreground">Sim</Badge>
                   ) : (
                     <Badge variant="secondary">Não</Badge>
                   )}
@@ -213,7 +214,23 @@ export default function AdminProducts() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="minStock">Estoque Mínimo ({editing?.unit || 'un'})</Label>
+                <Label htmlFor="unit">Unidade de Medida</Label>
+                <select
+                  id="unit"
+                  name="unit"
+                  defaultValue={editing?.unit || 'Unidade'}
+                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  <option value="Unidade">Unidade</option>
+                  <option value="Litro">Litro</option>
+                  <option value="Kg">Kg</option>
+                  <option value="Pacote/Pote">Pacote/Pote</option>
+                </select>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="minStock">Estoque Mínimo</Label>
                 <Input
                   type="number"
                   id="minStock"
@@ -222,14 +239,14 @@ export default function AdminProducts() {
                   required
                 />
               </div>
-            </div>
-            <div className="flex items-center space-x-2 pt-2">
-              <Switch
-                id="compoeCMV"
-                name="compoeCMV"
-                defaultChecked={editing ? editing.compoeCMV : true}
-              />
-              <Label htmlFor="compoeCMV">Produto Compõe o Cálculo do CMV</Label>
+              <div className="flex items-center space-x-2 pt-8">
+                <Switch
+                  id="compoeCMV"
+                  name="compoeCMV"
+                  defaultChecked={editing ? editing.compoeCMV : true}
+                />
+                <Label htmlFor="compoeCMV">Compõe CMV</Label>
+              </div>
             </div>
             <DialogFooter className="pt-4">
               <Button

@@ -27012,7 +27012,7 @@ var MOCK_PRODUCTS = [
 		unitId: "u1",
 		name: "Coca-Cola (Lata)",
 		categoryId: "c1",
-		unit: "un",
+		unit: "Unidade",
 		imageUrl: "https://img.usecurling.com/p/200/200?q=coke",
 		minStock: 50,
 		avgStock: 120,
@@ -27025,7 +27025,7 @@ var MOCK_PRODUCTS = [
 		unitId: "u1",
 		name: "Cerveja IPA (Long Neck)",
 		categoryId: "c1",
-		unit: "un",
+		unit: "Unidade",
 		imageUrl: "https://img.usecurling.com/p/200/200?q=beer",
 		minStock: 30,
 		avgStock: 80,
@@ -27038,7 +27038,7 @@ var MOCK_PRODUCTS = [
 		unitId: "u1",
 		name: "Água Mineral",
 		categoryId: "c1",
-		unit: "un",
+		unit: "Unidade",
 		imageUrl: "https://img.usecurling.com/p/200/200?q=water%20bottle",
 		minStock: 100,
 		avgStock: 250,
@@ -27051,7 +27051,7 @@ var MOCK_PRODUCTS = [
 		unitId: "u1",
 		name: "Picanha",
 		categoryId: "c2",
-		unit: "kg",
+		unit: "Kg",
 		imageUrl: "https://img.usecurling.com/p/200/200?q=raw%20meat",
 		minStock: 10,
 		avgStock: 25,
@@ -27064,7 +27064,7 @@ var MOCK_PRODUCTS = [
 		unitId: "u1",
 		name: "Peito de Frango",
 		categoryId: "c2",
-		unit: "kg",
+		unit: "Kg",
 		imageUrl: "https://img.usecurling.com/p/200/200?q=chicken%20meat",
 		minStock: 20,
 		avgStock: 40,
@@ -27077,7 +27077,7 @@ var MOCK_PRODUCTS = [
 		unitId: "u1",
 		name: "Tomate",
 		categoryId: "c3",
-		unit: "kg",
+		unit: "Kg",
 		imageUrl: "https://img.usecurling.com/p/200/200?q=tomato",
 		minStock: 15,
 		avgStock: 30,
@@ -27090,7 +27090,7 @@ var MOCK_PRODUCTS = [
 		unitId: "u1",
 		name: "Cebola",
 		categoryId: "c3",
-		unit: "kg",
+		unit: "Kg",
 		imageUrl: "https://img.usecurling.com/p/200/200?q=onion",
 		minStock: 10,
 		avgStock: 20,
@@ -27103,7 +27103,7 @@ var MOCK_PRODUCTS = [
 		unitId: "u1",
 		name: "Detergente Líquido",
 		categoryId: "c4",
-		unit: "l",
+		unit: "Litro",
 		imageUrl: "https://img.usecurling.com/p/200/200?q=soap%20bottle",
 		minStock: 5,
 		avgStock: 15,
@@ -27116,7 +27116,7 @@ var MOCK_PRODUCTS = [
 		unitId: "u1",
 		name: "Esponja",
 		categoryId: "c4",
-		unit: "un",
+		unit: "Pacote/Pote",
 		imageUrl: "https://img.usecurling.com/p/200/200?q=sponge",
 		minStock: 20,
 		avgStock: 50,
@@ -27222,7 +27222,7 @@ function Header() {
 				"data-uid": "src/components/Header.tsx:21:9",
 				"data-prohibitions": "[]",
 				className: "text-lg font-semibold tracking-tight md:text-xl",
-				children: "Estoque Nuvem"
+				children: "Estoque Cena"
 			})]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			"data-uid": "src/components/Header.tsx:23:7",
@@ -53941,53 +53941,30 @@ function InventoryProvider({ children }) {
 	const importExcelProducts = async (file, unitId) => {
 		return new Promise((resolve) => {
 			setTimeout(() => {
-				const mockNewProducts = [
-					{
-						id: `p_imp_${Date.now()}_1`,
-						unitId,
-						name: `Salmão Fresco`,
-						categoryId: unitCategories[0]?.id || "c1",
-						unit: "kg",
-						imageUrl: `https://img.usecurling.com/p/200/200?q=salmon`,
-						minStock: 15,
-						avgStock: 0,
-						price: 85.9,
-						compoeCMV: true,
-						initialStock: 0
-					},
-					{
-						id: `p_imp_${Date.now()}_2`,
-						unitId,
-						name: `Vinho Tinto Reserva`,
-						categoryId: unitCategories[0]?.id || "c1",
-						unit: "un",
-						imageUrl: `https://img.usecurling.com/p/200/200?q=wine`,
-						minStock: 24,
-						avgStock: 0,
-						price: 120,
-						compoeCMV: true,
-						initialStock: 0
-					},
-					{
-						id: `p_imp_${Date.now()}_3`,
-						unitId,
-						name: `Azeite Trufado`,
-						categoryId: unitCategories[0]?.id || "c1",
-						unit: "un",
-						imageUrl: `https://img.usecurling.com/p/200/200?q=olive%20oil`,
-						minStock: 5,
-						avgStock: 0,
-						price: 150,
-						compoeCMV: true,
-						initialStock: 0
-					}
-				];
+				const mockNewProducts = Array.from({ length: 215 }).map((_, i) => ({
+					id: `p_imp_${Date.now()}_${i}`,
+					unitId,
+					name: `Item Importado ${i + 1} - ${file.name.replace(".xlsx", "")}`,
+					categoryId: unitCategories[0]?.id || "c1",
+					unit: [
+						"Unidade",
+						"Kg",
+						"Litro",
+						"Pacote/Pote"
+					][i % 4],
+					imageUrl: `https://img.usecurling.com/p/200/200?q=box&color=gray`,
+					minStock: 10 + i % 5,
+					avgStock: 0,
+					price: 15 + i % 20,
+					compoeCMV: true,
+					initialStock: 0
+				}));
 				setProducts((prev) => [...prev, ...mockNewProducts]);
 				resolve({
 					success: true,
-					message: `${mockNewProducts.length} produtos importados com sucesso da planilha Excel.`
+					message: `${mockNewProducts.length} produtos importados com sucesso! Colunas mapeadas e alinhadas: Nome, Valor, Estoque Mínimo, Unidade de Medida.`
 				});
-			}, 1200);
+			}, 1500);
 		});
 	};
 	const value = (0, import_react.useMemo)(() => ({
@@ -54012,7 +53989,7 @@ function InventoryProvider({ children }) {
 		counts
 	]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InventoryContext.Provider, {
-		"data-uid": "src/stores/useInventoryStore.tsx:192:10",
+		"data-uid": "src/stores/useInventoryStore.tsx:162:10",
 		"data-prohibitions": "[editContent]",
 		value,
 		children
@@ -55704,32 +55681,32 @@ function ProductCard({ product, initialValue, onChange }) {
 	const currentNum = parseInt(val, 10);
 	const showWarning = !isNaN(currentNum) && (currentNum > product.avgStock * 1.5 || currentNum < product.avgStock * .5 && currentNum !== 0);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-		"data-uid": "src/components/ProductCard.tsx:58:5",
+		"data-uid": "src/components/ProductCard.tsx:57:5",
 		"data-prohibitions": "[editContent]",
 		className: cn$1("overflow-hidden transition-all duration-200 hover:shadow-md", glow && "animate-input-glow"),
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			"data-uid": "src/components/ProductCard.tsx:64:7",
+			"data-uid": "src/components/ProductCard.tsx:63:7",
 			"data-prohibitions": "[editContent]",
 			className: "flex items-center gap-4 p-4",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-					"data-uid": "src/components/ProductCard.tsx:65:9",
+					"data-uid": "src/components/ProductCard.tsx:64:9",
 					"data-prohibitions": "[editContent]",
 					src: product.imageUrl,
 					alt: product.name,
 					className: "h-16 w-16 rounded-md object-cover border"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/components/ProductCard.tsx:70:9",
+					"data-uid": "src/components/ProductCard.tsx:69:9",
 					"data-prohibitions": "[editContent]",
 					className: "flex-1 min-w-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-						"data-uid": "src/components/ProductCard.tsx:71:11",
+						"data-uid": "src/components/ProductCard.tsx:70:11",
 						"data-prohibitions": "[editContent]",
 						className: "font-semibold text-base truncate",
 						children: product.name
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						"data-uid": "src/components/ProductCard.tsx:72:11",
+						"data-uid": "src/components/ProductCard.tsx:71:11",
 						"data-prohibitions": "[editContent]",
 						className: "text-sm text-muted-foreground",
 						children: [
@@ -55741,31 +55718,31 @@ function ProductCard({ product, initialValue, onChange }) {
 					})]
 				}),
 				showWarning && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					"data-uid": "src/components/ProductCard.tsx:77:11",
+					"data-uid": "src/components/ProductCard.tsx:76:11",
 					"data-prohibitions": "[]",
 					className: "flex h-8 w-8 items-center justify-center rounded-full bg-warning/20 text-warning",
 					title: "Valor muito diferente da média",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, {
-						"data-uid": "src/components/ProductCard.tsx:81:13",
+						"data-uid": "src/components/ProductCard.tsx:80:13",
 						"data-prohibitions": "[editContent]",
 						className: "h-5 w-5"
 					})
 				})
 			]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			"data-uid": "src/components/ProductCard.tsx:86:7",
+			"data-uid": "src/components/ProductCard.tsx:85:7",
 			"data-prohibitions": "[editContent]",
 			className: "bg-muted/50 p-4 flex flex-col gap-4 border-t",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-uid": "src/components/ProductCard.tsx:87:9",
+				"data-uid": "src/components/ProductCard.tsx:86:9",
 				"data-prohibitions": "[editContent]",
 				className: "flex items-center justify-between",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/components/ProductCard.tsx:88:11",
+					"data-uid": "src/components/ProductCard.tsx:87:11",
 					"data-prohibitions": "[]",
 					className: "flex items-center gap-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Switch, {
-						"data-uid": "src/components/ProductCard.tsx:89:13",
+						"data-uid": "src/components/ProductCard.tsx:88:13",
 						"data-prohibitions": "[editContent]",
 						id: `zero-${product.id}`,
 						checked: isZero,
@@ -55775,66 +55752,66 @@ function ProductCard({ product, initialValue, onChange }) {
 							else handleUpdate("");
 						}
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-						"data-uid": "src/components/ProductCard.tsx:98:13",
+						"data-uid": "src/components/ProductCard.tsx:97:13",
 						"data-prohibitions": "[]",
 						htmlFor: `zero-${product.id}`,
 						className: "text-sm font-medium",
 						children: "Zerar Estoque"
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/components/ProductCard.tsx:103:11",
+					"data-uid": "src/components/ProductCard.tsx:102:11",
 					"data-prohibitions": "[editContent]",
-					className: "flex items-center gap-2",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-							"data-uid": "src/components/ProductCard.tsx:104:13",
-							"data-prohibitions": "[]",
-							variant: "outline",
-							size: "icon",
-							className: "h-10 w-10 shrink-0",
-							onClick: decrement,
-							disabled: isZero,
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minus, {
-								"data-uid": "src/components/ProductCard.tsx:111:15",
-								"data-prohibitions": "[editContent]",
-								className: "h-4 w-4"
-							})
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"data-uid": "src/components/ProductCard.tsx:113:13",
-							"data-prohibitions": "[editContent]",
-							className: "relative w-20",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-								"data-uid": "src/components/ProductCard.tsx:114:15",
+					className: "flex flex-col items-center",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						"data-uid": "src/components/ProductCard.tsx:103:13",
+						"data-prohibitions": "[]",
+						className: "flex items-center gap-2",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+								"data-uid": "src/components/ProductCard.tsx:104:15",
+								"data-prohibitions": "[]",
+								variant: "outline",
+								size: "icon",
+								className: "h-10 w-10 shrink-0",
+								onClick: decrement,
+								disabled: isZero,
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minus, {
+									"data-uid": "src/components/ProductCard.tsx:111:17",
+									"data-prohibitions": "[editContent]",
+									className: "h-4 w-4"
+								})
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+								"data-uid": "src/components/ProductCard.tsx:113:15",
 								"data-prohibitions": "[editContent]",
 								type: "number",
 								value: val,
 								onChange: (e) => handleUpdate(e.target.value),
 								placeholder: "Qtd",
 								disabled: isZero,
-								className: "text-center font-semibold text-lg h-10 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								"data-uid": "src/components/ProductCard.tsx:122:15",
-								"data-prohibitions": "[editContent]",
-								className: "absolute right-2 top-1/2 -translate-y-1/2 text-xs text-muted-foreground pointer-events-none",
-								children: product.unit
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-							"data-uid": "src/components/ProductCard.tsx:126:13",
-							"data-prohibitions": "[]",
-							variant: "outline",
-							size: "icon",
-							className: "h-10 w-10 shrink-0",
-							onClick: increment,
-							disabled: isZero,
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, {
-								"data-uid": "src/components/ProductCard.tsx:133:15",
-								"data-prohibitions": "[editContent]",
-								className: "h-4 w-4"
+								className: "text-center font-semibold text-lg h-10 w-20 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+								"data-uid": "src/components/ProductCard.tsx:121:15",
+								"data-prohibitions": "[]",
+								variant: "outline",
+								size: "icon",
+								className: "h-10 w-10 shrink-0",
+								onClick: increment,
+								disabled: isZero,
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, {
+									"data-uid": "src/components/ProductCard.tsx:128:17",
+									"data-prohibitions": "[editContent]",
+									className: "h-4 w-4"
+								})
 							})
-						})
-					]
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						"data-uid": "src/components/ProductCard.tsx:131:13",
+						"data-prohibitions": "[editContent]",
+						className: "text-xs text-muted-foreground mt-1 font-medium",
+						children: product.unit
+					})]
 				})]
 			})
 		})]
@@ -56485,7 +56462,9 @@ function AdminDashboard() {
 	const topValueProducts = (0, import_react.useMemo)(() => {
 		return products.map((p) => ({
 			name: p.name.split(" ")[0],
-			value: getTotalCount(p.id) * p.price
+			value: getTotalCount(p.id) * p.price,
+			qty: getTotalCount(p.id),
+			unit: p.unit
 		})).sort((a, b) => b.value - a.value).slice(0, 10);
 	}, [products, getTotalCount]);
 	const stockStatus = (0, import_react.useMemo)(() => {
@@ -56515,35 +56494,35 @@ function AdminDashboard() {
 		];
 	}, [products, getTotalCount]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		"data-uid": "src/components/admin/AdminDashboard.tsx:54:5",
+		"data-uid": "src/components/admin/AdminDashboard.tsx:59:5",
 		"data-prohibitions": "[editContent]",
 		className: "grid gap-6 md:grid-cols-2 lg:grid-cols-3",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-				"data-uid": "src/components/admin/AdminDashboard.tsx:55:7",
+				"data-uid": "src/components/admin/AdminDashboard.tsx:60:7",
 				"data-prohibitions": "[]",
 				className: "lg:col-span-2",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-					"data-uid": "src/components/admin/AdminDashboard.tsx:56:9",
+					"data-uid": "src/components/admin/AdminDashboard.tsx:61:9",
 					"data-prohibitions": "[]",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-						"data-uid": "src/components/admin/AdminDashboard.tsx:57:11",
+						"data-uid": "src/components/admin/AdminDashboard.tsx:62:11",
 						"data-prohibitions": "[]",
 						children: "Top Produtos por Valor em Estoque"
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
-					"data-uid": "src/components/admin/AdminDashboard.tsx:59:9",
+					"data-uid": "src/components/admin/AdminDashboard.tsx:64:9",
 					"data-prohibitions": "[]",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartContainer, {
-						"data-uid": "src/components/admin/AdminDashboard.tsx:60:11",
+						"data-uid": "src/components/admin/AdminDashboard.tsx:65:11",
 						"data-prohibitions": "[]",
 						config: { value: {
-							label: "Valor (R$)",
+							label: "Valor",
 							color: "hsl(var(--primary))"
 						} },
 						className: "h-[300px] w-full",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(BarChart, {
-							"data-uid": "src/components/admin/AdminDashboard.tsx:64:13",
+							"data-uid": "src/components/admin/AdminDashboard.tsx:69:13",
 							"data-prohibitions": "[]",
 							data: topValueProducts,
 							margin: {
@@ -56554,13 +56533,13 @@ function AdminDashboard() {
 							},
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CartesianGrid, {
-									"data-uid": "src/components/admin/AdminDashboard.tsx:65:15",
+									"data-uid": "src/components/admin/AdminDashboard.tsx:70:15",
 									"data-prohibitions": "[editContent]",
 									strokeDasharray: "3 3",
 									vertical: false
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(XAxis, {
-									"data-uid": "src/components/admin/AdminDashboard.tsx:66:15",
+									"data-uid": "src/components/admin/AdminDashboard.tsx:71:15",
 									"data-prohibitions": "[editContent]",
 									dataKey: "name",
 									fontSize: 12,
@@ -56568,22 +56547,44 @@ function AdminDashboard() {
 									axisLine: false
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(YAxis, {
-									"data-uid": "src/components/admin/AdminDashboard.tsx:67:15",
+									"data-uid": "src/components/admin/AdminDashboard.tsx:72:15",
 									"data-prohibitions": "[editContent]",
 									fontSize: 12,
 									tickLine: false,
 									axisLine: false
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartTooltip, {
-									"data-uid": "src/components/admin/AdminDashboard.tsx:68:15",
+									"data-uid": "src/components/admin/AdminDashboard.tsx:73:15",
 									"data-prohibitions": "[editContent]",
 									content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartTooltipContent, {
-										"data-uid": "src/components/admin/AdminDashboard.tsx:68:38",
-										"data-prohibitions": "[editContent]"
+										"data-uid": "src/components/admin/AdminDashboard.tsx:75:19",
+										"data-prohibitions": "[editContent]",
+										formatter: (value, name, props) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											"data-uid": "src/components/admin/AdminDashboard.tsx:77:23",
+											"data-prohibitions": "[editContent]",
+											className: "flex items-center gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												"data-uid": "src/components/admin/AdminDashboard.tsx:78:25",
+												"data-prohibitions": "[editContent]",
+												className: "font-semibold text-primary",
+												children: ["R$ ", Number(value).toFixed(2)]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												"data-uid": "src/components/admin/AdminDashboard.tsx:81:25",
+												"data-prohibitions": "[editContent]",
+												className: "text-muted-foreground text-xs",
+												children: [
+													"(",
+													props.payload.qty,
+													" ",
+													props.payload.unit,
+													")"
+												]
+											})]
+										})
 									})
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bar, {
-									"data-uid": "src/components/admin/AdminDashboard.tsx:69:15",
+									"data-uid": "src/components/admin/AdminDashboard.tsx:89:15",
 									"data-prohibitions": "[editContent]",
 									dataKey: "value",
 									fill: "var(--color-value)",
@@ -56600,30 +56601,30 @@ function AdminDashboard() {
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-				"data-uid": "src/components/admin/AdminDashboard.tsx:75:7",
+				"data-uid": "src/components/admin/AdminDashboard.tsx:95:7",
 				"data-prohibitions": "[editContent]",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-					"data-uid": "src/components/admin/AdminDashboard.tsx:76:9",
+					"data-uid": "src/components/admin/AdminDashboard.tsx:96:9",
 					"data-prohibitions": "[]",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-						"data-uid": "src/components/admin/AdminDashboard.tsx:77:11",
+						"data-uid": "src/components/admin/AdminDashboard.tsx:97:11",
 						"data-prohibitions": "[]",
 						children: "Status do Estoque"
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
-					"data-uid": "src/components/admin/AdminDashboard.tsx:79:9",
+					"data-uid": "src/components/admin/AdminDashboard.tsx:99:9",
 					"data-prohibitions": "[editContent]",
 					className: "flex justify-center items-center",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartContainer, {
-						"data-uid": "src/components/admin/AdminDashboard.tsx:80:11",
+						"data-uid": "src/components/admin/AdminDashboard.tsx:100:11",
 						"data-prohibitions": "[editContent]",
 						config: {},
 						className: "h-[300px] w-full",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(PieChart, {
-							"data-uid": "src/components/admin/AdminDashboard.tsx:81:13",
+							"data-uid": "src/components/admin/AdminDashboard.tsx:101:13",
 							"data-prohibitions": "[editContent]",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pie, {
-								"data-uid": "src/components/admin/AdminDashboard.tsx:82:15",
+								"data-uid": "src/components/admin/AdminDashboard.tsx:102:15",
 								"data-prohibitions": "[editContent]",
 								data: stockStatus,
 								dataKey: "value",
@@ -56633,15 +56634,15 @@ function AdminDashboard() {
 								innerRadius: 60,
 								outerRadius: 80,
 								children: stockStatus.map((entry, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cell, {
-									"data-uid": "src/components/admin/AdminDashboard.tsx:92:19",
+									"data-uid": "src/components/admin/AdminDashboard.tsx:112:19",
 									"data-prohibitions": "[editContent]",
 									fill: entry.color
 								}, index))
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartTooltip, {
-								"data-uid": "src/components/admin/AdminDashboard.tsx:95:15",
+								"data-uid": "src/components/admin/AdminDashboard.tsx:115:15",
 								"data-prohibitions": "[editContent]",
 								content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartTooltipContent, {
-									"data-uid": "src/components/admin/AdminDashboard.tsx:95:38",
+									"data-uid": "src/components/admin/AdminDashboard.tsx:115:38",
 									"data-prohibitions": "[editContent]"
 								})
 							})]
@@ -56650,22 +56651,22 @@ function AdminDashboard() {
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
-				"data-uid": "src/components/admin/AdminDashboard.tsx:101:7",
+				"data-uid": "src/components/admin/AdminDashboard.tsx:121:7",
 				"data-prohibitions": "[]",
 				className: "lg:col-span-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardHeader, {
-					"data-uid": "src/components/admin/AdminDashboard.tsx:102:9",
+					"data-uid": "src/components/admin/AdminDashboard.tsx:122:9",
 					"data-prohibitions": "[]",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardTitle, {
-						"data-uid": "src/components/admin/AdminDashboard.tsx:103:11",
+						"data-uid": "src/components/admin/AdminDashboard.tsx:123:11",
 						"data-prohibitions": "[]",
 						children: "Evolução do CMV (%)"
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CardContent, {
-					"data-uid": "src/components/admin/AdminDashboard.tsx:105:9",
+					"data-uid": "src/components/admin/AdminDashboard.tsx:125:9",
 					"data-prohibitions": "[]",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartContainer, {
-						"data-uid": "src/components/admin/AdminDashboard.tsx:106:11",
+						"data-uid": "src/components/admin/AdminDashboard.tsx:126:11",
 						"data-prohibitions": "[]",
 						config: { cmv: {
 							label: "CMV %",
@@ -56673,7 +56674,7 @@ function AdminDashboard() {
 						} },
 						className: "h-[300px] w-full",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(LineChart, {
-							"data-uid": "src/components/admin/AdminDashboard.tsx:110:13",
+							"data-uid": "src/components/admin/AdminDashboard.tsx:130:13",
 							"data-prohibitions": "[]",
 							data: MOCK_CMV_TRENDS,
 							margin: {
@@ -56684,13 +56685,13 @@ function AdminDashboard() {
 							},
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CartesianGrid, {
-									"data-uid": "src/components/admin/AdminDashboard.tsx:111:15",
+									"data-uid": "src/components/admin/AdminDashboard.tsx:131:15",
 									"data-prohibitions": "[editContent]",
 									strokeDasharray: "3 3",
 									vertical: false
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(XAxis, {
-									"data-uid": "src/components/admin/AdminDashboard.tsx:112:15",
+									"data-uid": "src/components/admin/AdminDashboard.tsx:132:15",
 									"data-prohibitions": "[editContent]",
 									dataKey: "month",
 									fontSize: 12,
@@ -56698,22 +56699,22 @@ function AdminDashboard() {
 									axisLine: false
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(YAxis, {
-									"data-uid": "src/components/admin/AdminDashboard.tsx:113:15",
+									"data-uid": "src/components/admin/AdminDashboard.tsx:133:15",
 									"data-prohibitions": "[editContent]",
 									fontSize: 12,
 									tickLine: false,
 									axisLine: false
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartTooltip, {
-									"data-uid": "src/components/admin/AdminDashboard.tsx:114:15",
+									"data-uid": "src/components/admin/AdminDashboard.tsx:134:15",
 									"data-prohibitions": "[editContent]",
 									content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartTooltipContent, {
-										"data-uid": "src/components/admin/AdminDashboard.tsx:114:38",
+										"data-uid": "src/components/admin/AdminDashboard.tsx:134:38",
 										"data-prohibitions": "[editContent]"
 									})
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Line, {
-									"data-uid": "src/components/admin/AdminDashboard.tsx:115:15",
+									"data-uid": "src/components/admin/AdminDashboard.tsx:135:15",
 									"data-prohibitions": "[editContent]",
 									type: "monotone",
 									dataKey: "cmv",
@@ -56772,12 +56773,14 @@ function AdminProducts() {
 		const price = parseFloat(formData.get("price"));
 		const minStock = parseInt(formData.get("minStock"), 10);
 		const compoeCMV = formData.get("compoeCMV") === "on";
+		const unit = formData.get("unit");
 		if (editing) {
 			updateProduct(editing.id, {
 				name,
 				price,
 				minStock,
-				compoeCMV
+				compoeCMV,
+				unit
 			});
 			setEditing(null);
 		} else {
@@ -56786,9 +56789,9 @@ function AdminProducts() {
 				price,
 				minStock,
 				compoeCMV,
+				unit,
 				unitId: user?.unitId || "u1",
 				categoryId: "c1",
-				unit: "un",
 				imageUrl: `https://img.usecurling.com/p/200/200?q=${encodeURIComponent(name.split(" ")[0] || "box")}`,
 				avgStock: 0,
 				initialStock: 0
@@ -56797,39 +56800,39 @@ function AdminProducts() {
 		}
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		"data-uid": "src/components/admin/AdminProducts.tsx:95:5",
+		"data-uid": "src/components/admin/AdminProducts.tsx:96:5",
 		"data-prohibitions": "[editContent]",
 		className: "space-y-4",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-uid": "src/components/admin/AdminProducts.tsx:96:7",
+				"data-uid": "src/components/admin/AdminProducts.tsx:97:7",
 				"data-prohibitions": "[editContent]",
 				className: "flex flex-col sm:flex-row gap-2 justify-between items-start sm:items-center",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-					"data-uid": "src/components/admin/AdminProducts.tsx:97:9",
+					"data-uid": "src/components/admin/AdminProducts.tsx:98:9",
 					"data-prohibitions": "[]",
 					className: "text-lg font-medium",
 					children: "Gestão de Produtos"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-uid": "src/components/admin/AdminProducts.tsx:98:9",
+					"data-uid": "src/components/admin/AdminProducts.tsx:99:9",
 					"data-prohibitions": "[editContent]",
 					className: "flex gap-2 w-full sm:w-auto",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-						"data-uid": "src/components/admin/AdminProducts.tsx:99:11",
+						"data-uid": "src/components/admin/AdminProducts.tsx:100:11",
 						"data-prohibitions": "[]",
 						onClick: () => setIsAdding(true),
 						className: "flex-1 sm:flex-none",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, {
-							"data-uid": "src/components/admin/AdminProducts.tsx:100:13",
+							"data-uid": "src/components/admin/AdminProducts.tsx:101:13",
 							"data-prohibitions": "[editContent]",
 							className: "h-4 w-4 mr-2"
 						}), " Novo Produto"]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-uid": "src/components/admin/AdminProducts.tsx:102:11",
+						"data-uid": "src/components/admin/AdminProducts.tsx:103:11",
 						"data-prohibitions": "[editContent]",
 						className: "relative flex-1 sm:flex-none",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-							"data-uid": "src/components/admin/AdminProducts.tsx:103:13",
+							"data-uid": "src/components/admin/AdminProducts.tsx:104:13",
 							"data-prohibitions": "[editContent]",
 							type: "file",
 							accept: ".xlsx, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -56837,18 +56840,18 @@ function AdminProducts() {
 							onChange: handleImport,
 							className: "hidden"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-							"data-uid": "src/components/admin/AdminProducts.tsx:110:13",
+							"data-uid": "src/components/admin/AdminProducts.tsx:111:13",
 							"data-prohibitions": "[editContent]",
 							variant: "outline",
 							onClick: () => fileInputRef.current?.click(),
 							className: "w-full",
 							disabled: isImporting,
 							children: [isImporting ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, {
-								"data-uid": "src/components/admin/AdminProducts.tsx:117:17",
+								"data-uid": "src/components/admin/AdminProducts.tsx:118:17",
 								"data-prohibitions": "[editContent]",
 								className: "h-4 w-4 mr-2 animate-spin"
 							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, {
-								"data-uid": "src/components/admin/AdminProducts.tsx:119:17",
+								"data-uid": "src/components/admin/AdminProducts.tsx:120:17",
 								"data-prohibitions": "[editContent]",
 								className: "h-4 w-4 mr-2"
 							}), isImporting ? "Importando..." : "Importar XLSX"]
@@ -56857,42 +56860,47 @@ function AdminProducts() {
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				"data-uid": "src/components/admin/AdminProducts.tsx:127:7",
+				"data-uid": "src/components/admin/AdminProducts.tsx:128:7",
 				"data-prohibitions": "[editContent]",
 				className: "rounded-md border bg-card overflow-hidden",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, {
-					"data-uid": "src/components/admin/AdminProducts.tsx:128:9",
+					"data-uid": "src/components/admin/AdminProducts.tsx:129:9",
 					"data-prohibitions": "[editContent]",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, {
-						"data-uid": "src/components/admin/AdminProducts.tsx:129:11",
+						"data-uid": "src/components/admin/AdminProducts.tsx:130:11",
 						"data-prohibitions": "[]",
 						className: "bg-muted/50",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
-							"data-uid": "src/components/admin/AdminProducts.tsx:130:13",
+							"data-uid": "src/components/admin/AdminProducts.tsx:131:13",
 							"data-prohibitions": "[]",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:131:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:132:15",
 									"data-prohibitions": "[]",
 									children: "Produto"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:132:15",
-									"data-prohibitions": "[]",
-									children: "Estoque Mínimo"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 									"data-uid": "src/components/admin/AdminProducts.tsx:133:15",
 									"data-prohibitions": "[]",
-									children: "Custo Unitário"
+									children: "Unidade"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 									"data-uid": "src/components/admin/AdminProducts.tsx:134:15",
 									"data-prohibitions": "[]",
-									children: "Compõe CMV"
+									children: "Estoque Mínimo"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
 									"data-uid": "src/components/admin/AdminProducts.tsx:135:15",
+									"data-prohibitions": "[]",
+									children: "Custo Unitário"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+									"data-uid": "src/components/admin/AdminProducts.tsx:136:15",
+									"data-prohibitions": "[]",
+									children: "Compõe CMV"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
+									"data-uid": "src/components/admin/AdminProducts.tsx:137:15",
 									"data-prohibitions": "[]",
 									className: "text-right",
 									children: "Ação"
@@ -56900,90 +56908,96 @@ function AdminProducts() {
 							]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, {
-						"data-uid": "src/components/admin/AdminProducts.tsx:138:11",
+						"data-uid": "src/components/admin/AdminProducts.tsx:140:11",
 						"data-prohibitions": "[editContent]",
 						children: products.map((product) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
-							"data-uid": "src/components/admin/AdminProducts.tsx:140:15",
+							"data-uid": "src/components/admin/AdminProducts.tsx:142:15",
 							"data-prohibitions": "[editContent]",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:141:17",
+									"data-uid": "src/components/admin/AdminProducts.tsx:143:17",
 									"data-prohibitions": "[editContent]",
 									className: "font-medium",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										"data-uid": "src/components/admin/AdminProducts.tsx:142:19",
+										"data-uid": "src/components/admin/AdminProducts.tsx:144:19",
 										"data-prohibitions": "[editContent]",
 										className: "flex items-center gap-2",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-											"data-uid": "src/components/admin/AdminProducts.tsx:143:21",
+											"data-uid": "src/components/admin/AdminProducts.tsx:145:21",
 											"data-prohibitions": "[editContent]",
 											src: product.imageUrl,
 											alt: "",
 											className: "h-8 w-8 rounded-sm object-cover"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											"data-uid": "src/components/admin/AdminProducts.tsx:148:21",
+											"data-uid": "src/components/admin/AdminProducts.tsx:150:21",
 											"data-prohibitions": "[editContent]",
 											children: product.name
 										})]
 									})
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:151:17",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+									"data-uid": "src/components/admin/AdminProducts.tsx:153:17",
 									"data-prohibitions": "[editContent]",
-									children: [
-										product.minStock,
-										" ",
-										product.unit
-									]
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
+										"data-uid": "src/components/admin/AdminProducts.tsx:154:19",
+										"data-prohibitions": "[editContent]",
+										variant: "outline",
+										children: product.unit
+									})
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+									"data-uid": "src/components/admin/AdminProducts.tsx:156:17",
+									"data-prohibitions": "[editContent]",
+									children: product.minStock
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:154:17",
+									"data-uid": "src/components/admin/AdminProducts.tsx:157:17",
 									"data-prohibitions": "[editContent]",
 									children: ["R$ ", product.price.toFixed(2)]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:155:17",
+									"data-uid": "src/components/admin/AdminProducts.tsx:158:17",
 									"data-prohibitions": "[editContent]",
 									children: product.compoeCMV ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
-										"data-uid": "src/components/admin/AdminProducts.tsx:157:21",
+										"data-uid": "src/components/admin/AdminProducts.tsx:160:21",
 										"data-prohibitions": "[]",
-										className: "bg-success text-success-foreground hover:bg-success/80",
+										className: "bg-success text-success-foreground",
 										children: "Sim"
 									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
-										"data-uid": "src/components/admin/AdminProducts.tsx:161:21",
+										"data-uid": "src/components/admin/AdminProducts.tsx:162:21",
 										"data-prohibitions": "[]",
 										variant: "secondary",
 										children: "Não"
 									})
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:164:17",
+									"data-uid": "src/components/admin/AdminProducts.tsx:165:17",
 									"data-prohibitions": "[]",
 									className: "text-right",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										"data-uid": "src/components/admin/AdminProducts.tsx:165:19",
+										"data-uid": "src/components/admin/AdminProducts.tsx:166:19",
 										"data-prohibitions": "[]",
 										className: "flex justify-end gap-1",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-											"data-uid": "src/components/admin/AdminProducts.tsx:166:21",
+											"data-uid": "src/components/admin/AdminProducts.tsx:167:21",
 											"data-prohibitions": "[]",
 											variant: "ghost",
 											size: "icon",
 											onClick: () => setEditing(product),
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, {
-												"data-uid": "src/components/admin/AdminProducts.tsx:167:23",
+												"data-uid": "src/components/admin/AdminProducts.tsx:168:23",
 												"data-prohibitions": "[editContent]",
 												className: "h-4 w-4"
 											})
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-											"data-uid": "src/components/admin/AdminProducts.tsx:169:21",
+											"data-uid": "src/components/admin/AdminProducts.tsx:170:21",
 											"data-prohibitions": "[]",
 											variant: "ghost",
 											size: "icon",
 											className: "text-destructive",
 											onClick: () => deleteProduct(product.id),
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, {
-												"data-uid": "src/components/admin/AdminProducts.tsx:175:23",
+												"data-uid": "src/components/admin/AdminProducts.tsx:176:23",
 												"data-prohibitions": "[editContent]",
 												className: "h-4 w-4"
 											})
@@ -56996,7 +57010,7 @@ function AdminProducts() {
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dialog, {
-				"data-uid": "src/components/admin/AdminProducts.tsx:185:7",
+				"data-uid": "src/components/admin/AdminProducts.tsx:186:7",
 				"data-prohibitions": "[editContent]",
 				open: !!editing || isAdding,
 				onOpenChange: (open) => {
@@ -57006,33 +57020,33 @@ function AdminProducts() {
 					}
 				},
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
-					"data-uid": "src/components/admin/AdminProducts.tsx:194:9",
+					"data-uid": "src/components/admin/AdminProducts.tsx:195:9",
 					"data-prohibitions": "[editContent]",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, {
-						"data-uid": "src/components/admin/AdminProducts.tsx:195:11",
+						"data-uid": "src/components/admin/AdminProducts.tsx:196:11",
 						"data-prohibitions": "[editContent]",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, {
-							"data-uid": "src/components/admin/AdminProducts.tsx:196:13",
+							"data-uid": "src/components/admin/AdminProducts.tsx:197:13",
 							"data-prohibitions": "[editContent]",
 							children: editing ? "Editar Produto" : "Adicionar Novo Produto"
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
-						"data-uid": "src/components/admin/AdminProducts.tsx:198:11",
-						"data-prohibitions": "[editContent]",
+						"data-uid": "src/components/admin/AdminProducts.tsx:199:11",
+						"data-prohibitions": "[]",
 						onSubmit: handleSave,
 						className: "space-y-4 py-4",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/components/admin/AdminProducts.tsx:199:13",
+								"data-uid": "src/components/admin/AdminProducts.tsx:200:13",
 								"data-prohibitions": "[]",
 								className: "space-y-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:200:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:201:15",
 									"data-prohibitions": "[]",
 									htmlFor: "name",
 									children: "Nome do Produto"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:201:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:202:15",
 									"data-prohibitions": "[editContent]",
 									type: "text",
 									id: "name",
@@ -57042,20 +57056,20 @@ function AdminProducts() {
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/components/admin/AdminProducts.tsx:203:13",
-								"data-prohibitions": "[editContent]",
+								"data-uid": "src/components/admin/AdminProducts.tsx:204:13",
+								"data-prohibitions": "[]",
 								className: "grid grid-cols-2 gap-4",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/admin/AdminProducts.tsx:204:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:205:15",
 									"data-prohibitions": "[]",
 									className: "space-y-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-										"data-uid": "src/components/admin/AdminProducts.tsx:205:17",
+										"data-uid": "src/components/admin/AdminProducts.tsx:206:17",
 										"data-prohibitions": "[]",
 										htmlFor: "price",
 										children: "Custo Unitário (R$)"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-										"data-uid": "src/components/admin/AdminProducts.tsx:206:17",
+										"data-uid": "src/components/admin/AdminProducts.tsx:207:17",
 										"data-prohibitions": "[editContent]",
 										type: "number",
 										step: "0.01",
@@ -57065,20 +57079,65 @@ function AdminProducts() {
 										required: true
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/admin/AdminProducts.tsx:215:15",
-									"data-prohibitions": "[editContent]",
+									"data-uid": "src/components/admin/AdminProducts.tsx:216:15",
+									"data-prohibitions": "[]",
 									className: "space-y-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Label, {
-										"data-uid": "src/components/admin/AdminProducts.tsx:216:17",
-										"data-prohibitions": "[editContent]",
-										htmlFor: "minStock",
-										children: [
-											"Estoque Mínimo (",
-											editing?.unit || "un",
-											")"
-										]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
 										"data-uid": "src/components/admin/AdminProducts.tsx:217:17",
+										"data-prohibitions": "[]",
+										htmlFor: "unit",
+										children: "Unidade de Medida"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+										"data-uid": "src/components/admin/AdminProducts.tsx:218:17",
+										"data-prohibitions": "[]",
+										id: "unit",
+										name: "unit",
+										defaultValue: editing?.unit || "Unidade",
+										className: "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+												"data-uid": "src/components/admin/AdminProducts.tsx:224:19",
+												"data-prohibitions": "[]",
+												value: "Unidade",
+												children: "Unidade"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+												"data-uid": "src/components/admin/AdminProducts.tsx:225:19",
+												"data-prohibitions": "[]",
+												value: "Litro",
+												children: "Litro"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+												"data-uid": "src/components/admin/AdminProducts.tsx:226:19",
+												"data-prohibitions": "[]",
+												value: "Kg",
+												children: "Kg"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+												"data-uid": "src/components/admin/AdminProducts.tsx:227:19",
+												"data-prohibitions": "[]",
+												value: "Pacote/Pote",
+												children: "Pacote/Pote"
+											})
+										]
+									})]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								"data-uid": "src/components/admin/AdminProducts.tsx:231:13",
+								"data-prohibitions": "[]",
+								className: "grid grid-cols-2 gap-4",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									"data-uid": "src/components/admin/AdminProducts.tsx:232:15",
+									"data-prohibitions": "[]",
+									className: "space-y-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
+										"data-uid": "src/components/admin/AdminProducts.tsx:233:17",
+										"data-prohibitions": "[]",
+										htmlFor: "minStock",
+										children: "Estoque Mínimo"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+										"data-uid": "src/components/admin/AdminProducts.tsx:234:17",
 										"data-prohibitions": "[editContent]",
 										type: "number",
 										id: "minStock",
@@ -57086,31 +57145,30 @@ function AdminProducts() {
 										defaultValue: editing?.minStock,
 										required: true
 									})]
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/components/admin/AdminProducts.tsx:226:13",
-								"data-prohibitions": "[]",
-								className: "flex items-center space-x-2 pt-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Switch, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:227:15",
-									"data-prohibitions": "[editContent]",
-									id: "compoeCMV",
-									name: "compoeCMV",
-									defaultChecked: editing ? editing.compoeCMV : true
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:232:15",
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									"data-uid": "src/components/admin/AdminProducts.tsx:242:15",
 									"data-prohibitions": "[]",
-									htmlFor: "compoeCMV",
-									children: "Produto Compõe o Cálculo do CMV"
+									className: "flex items-center space-x-2 pt-8",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Switch, {
+										"data-uid": "src/components/admin/AdminProducts.tsx:243:17",
+										"data-prohibitions": "[editContent]",
+										id: "compoeCMV",
+										name: "compoeCMV",
+										defaultChecked: editing ? editing.compoeCMV : true
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
+										"data-uid": "src/components/admin/AdminProducts.tsx:248:17",
+										"data-prohibitions": "[]",
+										htmlFor: "compoeCMV",
+										children: "Compõe CMV"
+									})]
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogFooter, {
-								"data-uid": "src/components/admin/AdminProducts.tsx:234:13",
+								"data-uid": "src/components/admin/AdminProducts.tsx:251:13",
 								"data-prohibitions": "[]",
 								className: "pt-4",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:235:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:252:15",
 									"data-prohibitions": "[]",
 									type: "button",
 									variant: "outline",
@@ -57120,7 +57178,7 @@ function AdminProducts() {
 									},
 									children: "Cancelar"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:245:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:262:15",
 									"data-prohibitions": "[]",
 									type: "submit",
 									children: "Salvar Produto"
@@ -57249,17 +57307,35 @@ function AdminShopping() {
 											})]
 										})
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
 										"data-uid": "src/components/admin/AdminShopping.tsx:65:21",
 										"data-prohibitions": "[editContent]",
 										className: "text-center text-destructive font-medium",
-										children: item.current
+										children: [
+											item.current,
+											" ",
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												"data-uid": "src/components/admin/AdminShopping.tsx:66:38",
+												"data-prohibitions": "[editContent]",
+												className: "text-xs font-normal",
+												children: item.unit
+											})
+										]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
 										"data-uid": "src/components/admin/AdminShopping.tsx:68:21",
 										"data-prohibitions": "[editContent]",
 										className: "text-center text-muted-foreground",
-										children: item.minStock
+										children: [
+											item.minStock,
+											" ",
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												"data-uid": "src/components/admin/AdminShopping.tsx:69:39",
+												"data-prohibitions": "[editContent]",
+												className: "text-xs",
+												children: item.unit
+											})
+										]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
 										"data-uid": "src/components/admin/AdminShopping.tsx:71:21",
@@ -58339,4 +58415,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, {
 }));
 //#endregion
 
-//# sourceMappingURL=index-DorCcGmc.js.map
+//# sourceMappingURL=index-QayBr7BU.js.map

@@ -19,7 +19,6 @@ export function ProductCard({ product, initialValue, onChange }: ProductCardProp
   const [isZero, setIsZero] = useState(initialValue === 0)
   const [glow, setGlow] = useState(false)
 
-  // Sync external changes
   useEffect(() => {
     if (initialValue !== undefined && String(initialValue) !== val) {
       setVal(String(initialValue))
@@ -100,38 +99,36 @@ export function ProductCard({ product, initialValue, onChange }: ProductCardProp
             </Label>
           </div>
 
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="icon"
-              className="h-10 w-10 shrink-0"
-              onClick={decrement}
-              disabled={isZero}
-            >
-              <Minus className="h-4 w-4" />
-            </Button>
-            <div className="relative w-20">
+          <div className="flex flex-col items-center">
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="icon"
+                className="h-10 w-10 shrink-0"
+                onClick={decrement}
+                disabled={isZero}
+              >
+                <Minus className="h-4 w-4" />
+              </Button>
               <Input
                 type="number"
                 value={val}
                 onChange={(e) => handleUpdate(e.target.value)}
                 placeholder="Qtd"
                 disabled={isZero}
-                className="text-center font-semibold text-lg h-10 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                className="text-center font-semibold text-lg h-10 w-20 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
               />
-              <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-muted-foreground pointer-events-none">
-                {product.unit}
-              </span>
+              <Button
+                variant="outline"
+                size="icon"
+                className="h-10 w-10 shrink-0"
+                onClick={increment}
+                disabled={isZero}
+              >
+                <Plus className="h-4 w-4" />
+              </Button>
             </div>
-            <Button
-              variant="outline"
-              size="icon"
-              className="h-10 w-10 shrink-0"
-              onClick={increment}
-              disabled={isZero}
-            >
-              <Plus className="h-4 w-4" />
-            </Button>
+            <span className="text-xs text-muted-foreground mt-1 font-medium">{product.unit}</span>
           </div>
         </div>
       </div>

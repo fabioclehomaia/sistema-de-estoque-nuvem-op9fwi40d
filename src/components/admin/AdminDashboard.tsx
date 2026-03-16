@@ -28,7 +28,12 @@ export default function AdminDashboard() {
 
   const topValueProducts = useMemo(() => {
     return products
-      .map((p) => ({ name: p.name.split(' ')[0], value: getTotalCount(p.id) * p.price }))
+      .map((p) => ({
+        name: p.name.split(' ')[0],
+        value: getTotalCount(p.id) * p.price,
+        qty: getTotalCount(p.id),
+        unit: p.unit,
+      }))
       .sort((a, b) => b.value - a.value)
       .slice(0, 10)
   }, [products, getTotalCount])
@@ -58,14 +63,29 @@ export default function AdminDashboard() {
         </CardHeader>
         <CardContent>
           <ChartContainer
-            config={{ value: { label: 'Valor (R$)', color: 'hsl(var(--primary))' } }}
+            config={{ value: { label: 'Valor', color: 'hsl(var(--primary))' } }}
             className="h-[300px] w-full"
           >
             <BarChart data={topValueProducts} margin={{ top: 20, right: 0, left: -20, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
               <XAxis dataKey="name" fontSize={12} tickLine={false} axisLine={false} />
               <YAxis fontSize={12} tickLine={false} axisLine={false} />
-              <ChartTooltip content={<ChartTooltipContent />} />
+              <ChartTooltip
+                content={
+                  <ChartTooltipContent
+                    formatter={(value, name, props) => (
+                      <div className="flex items-center gap-2">
+                        <span className="font-semibold text-primary">
+                          R$ {Number(value).toFixed(2)}
+                        </span>
+                        <span className="text-muted-foreground text-xs">
+                          ({props.payload.qty} {props.payload.unit})
+                        </span>
+                      </div>
+                    )}
+                  />
+                }
+              />
               <Bar dataKey="value" fill="var(--color-value)" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ChartContainer>
