@@ -42,13 +42,23 @@ export default function AdminUsers() {
   const handleSave = () => {
     if (!formData) return
 
-    if (formData.password && formData.password.length < 6) {
-      toast({
-        title: 'Erro',
-        description: 'A senha deve ter pelo menos 6 caracteres.',
-        variant: 'destructive',
-      })
-      return
+    if (formData.password) {
+      if (formData.password.length < 6) {
+        toast({
+          title: 'Erro',
+          description: 'A senha deve ter pelo menos 6 caracteres.',
+          variant: 'destructive',
+        })
+        return
+      }
+      if (!/^[a-zA-Z0-9]+$/.test(formData.password)) {
+        toast({
+          title: 'Erro',
+          description: 'A senha deve conter apenas letras e números.',
+          variant: 'destructive',
+        })
+        return
+      }
     }
 
     if (formData.id) {

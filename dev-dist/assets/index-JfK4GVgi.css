@@ -1072,10 +1072,6 @@ body{
   height: 350px;
 }
 
-.h-\[400px\]{
-  height: 400px;
-}
-
 .h-\[90px\]{
   height: 90px;
 }
@@ -1869,10 +1865,6 @@ body{
 
 .bg-card{
   background-color: hsl(var(--card));
-}
-
-.bg-card\/50{
-  background-color: hsl(var(--card) / 0.5);
 }
 
 .bg-destructive{
