@@ -1,4 +1,3 @@
-import { useState, useEffect, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -19,7 +18,6 @@ import { MOCK_RECENT_ACTIVITY } from '@/lib/mock-data'
 import { WidgetErrorBoundary } from '@/components/WidgetErrorBoundary'
 import { OverviewWidgets } from '@/components/dashboard/OverviewWidgets'
 import { LowStockChart } from '@/components/dashboard/LowStockChart'
-import { DashboardSkeleton } from '@/components/dashboard/DashboardSkeleton'
 
 const iconMap: Record<string, React.ElementType> = {
   Package,
@@ -34,8 +32,7 @@ function DashboardError({ onRetry }: { onRetry: () => void }) {
       <AlertCircle className="h-12 w-12 text-destructive" />
       <h2 className="text-xl font-bold">Falha ao carregar o Dashboard</h2>
       <p className="text-muted-foreground max-w-md">
-        Ocorreu um erro inesperado ao buscar os dados do seu estoque. Verifique sua conexão e tente
-        novamente.
+        Ocorreu um erro ao identificar seu usuário. Verifique sua conexão e tente novamente.
       </p>
       <Button onClick={onRetry}>
         <RefreshCw className="mr-2 h-4 w-4" /> Tentar Novamente
@@ -48,43 +45,19 @@ export default function Index() {
   const { user } = useAuthStore()
   const { areas, subAreas } = useInventoryStore()
 
-  const [isLoading, setIsLoading] = useState(true)
-  const [hasError, setHasError] = useState(false)
+  if (!user) {
+    return <DashboardError onRetry={() => window.location.reload()} />
+  }
 
-  const fetchDashboardData = useCallback(() => {
-    let isMounted = true
-    setIsLoading(true)
-    setHasError(false)
-    setTimeout(() => {
-      if (!isMounted) return
-      if (!user) {
-        setHasError(true)
-      } else {
-        setIsLoading(false)
-      }
-    }, 600)
-    return () => {
-      isMounted = false
-    }
-  }, [user])
-
-  useEffect(() => {
-    const cleanup = fetchDashboardData()
-    return cleanup
-  }, [fetchDashboardData])
-
-  if (isLoading) return <DashboardSkeleton />
-  if (hasError) return <DashboardError onRetry={fetchDashboardData} />
-
-  const isManager = user?.role === 'gestor' || user?.role === 'lider'
+  const isManager = user.role === 'gestor' || user.role === 'lider'
   const ownerEmail = import.meta.env.VITE_OWNER_EMAIL || 'admin@estoquecena.com'
-  const isGestorMaster = user?.role === 'gestor' && user?.email === ownerEmail
+  const isGestorMaster = user.role === 'gestor' && user.email === ownerEmail
   const safeAreas = areas || []
   const safeSubAreas = subAreas || []
 
   const visibleAreas = isManager
     ? safeAreas
-    : safeAreas.filter((a) => user?.assignedAreaIds?.includes(a.id))
+    : safeAreas.filter((a) => user.assignedAreaIds?.includes(a.id))
 
   return (
     <div className="space-y-6 animate-fade-in">

@@ -76,7 +76,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         password: 'Estoquecena123',
         role: 'gestor',
         assignedAreaIds: [],
-        avatarUrl: `https://img.usecurling.com/ppl/thumbnail?seed=${Date.now()}`,
       }
       setUsers((prev) => [...prev, newUser])
       setCurrentUser(newUser)

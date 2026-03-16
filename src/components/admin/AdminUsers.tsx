@@ -50,10 +50,9 @@ export default function AdminUsers() {
         unitId: currentUser?.unitId || 'u1',
         name: formData.name || 'Novo Usuário',
         email: formData.email || '',
-        password: formData.password || '123456',
+        password: formData.password || 'Estoquecena123',
         role: (formData.role as Role) || 'padrao',
         assignedAreaIds: formData.assignedAreaIds || [],
-        avatarUrl: `https://img.usecurling.com/ppl/thumbnail?seed=${Date.now()}`,
       } as Omit<User, 'id'>)
       toast({ title: 'Usuário criado com sucesso.' })
     }
@@ -96,12 +95,9 @@ export default function AdminUsers() {
               .map((u) => (
                 <TableRow key={u.id}>
                   <TableCell className="font-medium">
-                    <div className="flex items-center gap-2">
-                      <img src={u.avatarUrl} alt="" className="h-8 w-8 rounded-full object-cover" />
-                      <div className="flex flex-col">
-                        <span>{u.name}</span>
-                        <span className="text-xs text-muted-foreground">{u.email}</span>
-                      </div>
+                    <div className="flex flex-col">
+                      <span>{u.name}</span>
+                      <span className="text-xs text-muted-foreground">{u.email}</span>
                     </div>
                   </TableCell>
                   <TableCell>

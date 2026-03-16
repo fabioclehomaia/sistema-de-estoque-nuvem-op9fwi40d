@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Cloud, UserCircle, LogOut } from 'lucide-react'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -39,10 +38,7 @@ export function Header() {
                 className="relative h-9 rounded-full pl-2 pr-4 bg-muted/50 hover:bg-muted focus-visible:ring-0"
               >
                 <div className="flex items-center gap-2">
-                  <Avatar className="h-6 w-6">
-                    <AvatarImage src={user?.avatarUrl} />
-                    <AvatarFallback>{user?.name?.charAt(0) || 'U'}</AvatarFallback>
-                  </Avatar>
+                  <UserCircle className="h-5 w-5 text-muted-foreground" />
                   <span className="truncate text-xs font-medium max-w-[100px]">{user?.name}</span>
                 </div>
               </Button>

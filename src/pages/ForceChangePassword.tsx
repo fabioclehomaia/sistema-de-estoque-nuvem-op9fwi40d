@@ -19,6 +19,7 @@ export default function ForceChangePassword() {
 
   const validate = (pass: string) => {
     if (pass.length < 6) return 'A senha deve ter pelo menos 6 caracteres.'
+    if (!/^[a-zA-Z0-9]+$/.test(pass)) return 'A senha deve conter apenas letras e números.'
     if (!/[a-zA-Z]/.test(pass)) return 'A senha deve conter pelo menos uma letra.'
     if (!/[0-9]/.test(pass)) return 'A senha deve conter pelo menos um número.'
     if (pass === 'Estoquecena123') return 'A nova senha não pode ser igual à senha padrão.'
@@ -74,7 +75,7 @@ export default function ForceChangePassword() {
                 <Input
                   id="password"
                   type="password"
-                  placeholder="Mínimo de 6 caracteres (letras e números)"
+                  placeholder="Apenas letras e números (Mín. 6)"
                   className="pl-9"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}

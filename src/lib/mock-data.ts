@@ -47,7 +47,6 @@ export type User = {
   password?: string
   role: Role
   assignedAreaIds: string[]
-  avatarUrl: string
 }
 
 export const MOCK_UNITS: Unit[] = [
@@ -64,7 +63,6 @@ export const MOCK_USERS: User[] = [
     password: 'Estoquecena123',
     role: 'gestor',
     assignedAreaIds: [],
-    avatarUrl: 'https://img.usecurling.com/ppl/thumbnail?gender=male&seed=1',
   },
   {
     id: 'usr2',
@@ -74,7 +72,6 @@ export const MOCK_USERS: User[] = [
     password: 'Estoquecena123',
     role: 'lider',
     assignedAreaIds: ['a1', 'a2', 'a3'],
-    avatarUrl: 'https://img.usecurling.com/ppl/thumbnail?gender=female&seed=2',
   },
   {
     id: 'usr3',
@@ -84,7 +81,6 @@ export const MOCK_USERS: User[] = [
     password: 'Estoquecena123',
     role: 'padrao',
     assignedAreaIds: ['a3'],
-    avatarUrl: 'https://img.usecurling.com/ppl/thumbnail?gender=male&seed=3',
   },
 ]
 
