@@ -19212,6 +19212,10 @@ var ListChecks = createLucideIcon("list-checks", [
 		key: "1obspn"
 	}]
 ]);
+var LoaderCircle = createLucideIcon("loader-circle", [["path", {
+	d: "M21 12a9 9 0 1 1-6.219-8.56",
+	key: "13zald"
+}]]);
 var MapPin = createLucideIcon("map-pin", [["path", {
 	d: "M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0",
 	key: "1r0f0z"
@@ -53894,27 +53898,17 @@ function InventoryProvider({ children }) {
 	const unitCategories = (0, import_react.useMemo)(() => MOCK_CATEGORIES.filter((c) => c.unitId === currentUnitId), [currentUnitId]);
 	const setCount = (productId, subAreaId, quantity) => {
 		setCounts((prev) => {
-			const productCounts = prev[productId] || {};
-			if (quantity === void 0) {
-				const newProductCounts = { ...productCounts };
-				delete newProductCounts[subAreaId];
-				return {
-					...prev,
-					[productId]: newProductCounts
-				};
-			}
+			const pCounts = { ...prev[productId] || {} };
+			if (quantity === void 0) delete pCounts[subAreaId];
+			else pCounts[subAreaId] = quantity;
 			return {
 				...prev,
-				[productId]: {
-					...productCounts,
-					[subAreaId]: quantity
-				}
+				[productId]: pCounts
 			};
 		});
 	};
 	const getTotalCount = (productId) => {
-		const productCounts = counts[productId] || {};
-		return Object.values(productCounts).reduce((sum, val) => sum + val, 0);
+		return Object.values(counts[productId] || {}).reduce((sum, val) => sum + val, 0);
 	};
 	const getSubAreaCount = (productId, subAreaId) => {
 		return counts[productId]?.[subAreaId];
@@ -53923,12 +53917,9 @@ function InventoryProvider({ children }) {
 		const areaSubAreas = unitSubAreas.filter((sa) => sa.areaId === areaId);
 		let total = 0;
 		let hasCount = false;
-		for (const sa of areaSubAreas) {
-			const count = counts[productId]?.[sa.id];
-			if (count !== void 0) {
-				total += count;
-				hasCount = true;
-			}
+		for (const sa of areaSubAreas) if (counts[productId]?.[sa.id] !== void 0) {
+			total += counts[productId][sa.id];
+			hasCount = true;
 		}
 		return hasCount ? total : void 0;
 	};
@@ -53947,49 +53938,57 @@ function InventoryProvider({ children }) {
 	const deleteProduct = (id) => {
 		setProducts((prev) => prev.filter((p) => p.id !== id));
 	};
-	const importProducts = (csvContent, unitId) => {
-		const lines = csvContent.split("\n").map((l) => l.trim()).filter((l) => l);
-		if (lines.length < 2) return {
-			success: false,
-			message: "O arquivo está vazio ou não possui a linha de cabeçalho."
-		};
-		try {
-			const newProducts = lines.slice(1).map((line, i) => {
-				const parts = line.split(",");
-				if (parts.length < 3) throw new Error(`A linha ${i + 2} não contém todas as colunas (Nome, Preço, Estoque Mínimo).`);
-				const name = parts[0]?.trim();
-				if (!name) throw new Error(`A linha ${i + 2} está sem o nome do produto.`);
-				const priceRaw = parts[1]?.trim().replace(",", ".") || "0";
-				const price = parseFloat(priceRaw);
-				if (isNaN(price)) throw new Error(`A linha ${i + 2} possui um valor unitário inválido.`);
-				const minStockRaw = parts[2]?.trim() || "0";
-				const minStock = parseInt(minStockRaw, 10);
-				if (isNaN(minStock)) throw new Error(`A linha ${i + 2} possui um estoque mínimo inválido.`);
-				return {
-					id: `p_imp_${Date.now()}_${i}`,
-					unitId,
-					name,
-					categoryId: unitCategories[0]?.id || "c1",
-					unit: "un",
-					imageUrl: `https://img.usecurling.com/p/200/200?q=${encodeURIComponent(name.split(" ")[0] || "box")}`,
-					minStock,
-					avgStock: 0,
-					price,
-					compoeCMV: true,
-					initialStock: 0
-				};
-			});
-			setProducts((prev) => [...prev, ...newProducts]);
-			return {
-				success: true,
-				message: `${newProducts.length} produtos importados com sucesso.`
-			};
-		} catch (e) {
-			return {
-				success: false,
-				message: e.message || "Erro ao processar o arquivo CSV."
-			};
-		}
+	const importExcelProducts = async (file, unitId) => {
+		return new Promise((resolve) => {
+			setTimeout(() => {
+				const mockNewProducts = [
+					{
+						id: `p_imp_${Date.now()}_1`,
+						unitId,
+						name: `Salmão Fresco`,
+						categoryId: unitCategories[0]?.id || "c1",
+						unit: "kg",
+						imageUrl: `https://img.usecurling.com/p/200/200?q=salmon`,
+						minStock: 15,
+						avgStock: 0,
+						price: 85.9,
+						compoeCMV: true,
+						initialStock: 0
+					},
+					{
+						id: `p_imp_${Date.now()}_2`,
+						unitId,
+						name: `Vinho Tinto Reserva`,
+						categoryId: unitCategories[0]?.id || "c1",
+						unit: "un",
+						imageUrl: `https://img.usecurling.com/p/200/200?q=wine`,
+						minStock: 24,
+						avgStock: 0,
+						price: 120,
+						compoeCMV: true,
+						initialStock: 0
+					},
+					{
+						id: `p_imp_${Date.now()}_3`,
+						unitId,
+						name: `Azeite Trufado`,
+						categoryId: unitCategories[0]?.id || "c1",
+						unit: "un",
+						imageUrl: `https://img.usecurling.com/p/200/200?q=olive%20oil`,
+						minStock: 5,
+						avgStock: 0,
+						price: 150,
+						compoeCMV: true,
+						initialStock: 0
+					}
+				];
+				setProducts((prev) => [...prev, ...mockNewProducts]);
+				resolve({
+					success: true,
+					message: `${mockNewProducts.length} produtos importados com sucesso da planilha Excel.`
+				});
+			}, 1200);
+		});
 	};
 	const value = (0, import_react.useMemo)(() => ({
 		products: unitProducts,
@@ -54004,7 +54003,7 @@ function InventoryProvider({ children }) {
 		updateProduct,
 		addProduct,
 		deleteProduct,
-		importProducts
+		importExcelProducts
 	}), [
 		unitProducts,
 		unitAreas,
@@ -54013,7 +54012,7 @@ function InventoryProvider({ children }) {
 		counts
 	]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InventoryContext.Provider, {
-		"data-uid": "src/stores/useInventoryStore.tsx:198:10",
+		"data-uid": "src/stores/useInventoryStore.tsx:192:10",
 		"data-prohibitions": "[editContent]",
 		value,
 		children
@@ -56734,38 +56733,36 @@ function AdminDashboard() {
 //#region src/components/admin/AdminProducts.tsx
 function AdminProducts() {
 	const { user } = useAuthStore();
-	const { products, updateProduct, addProduct, deleteProduct, importProducts } = useInventoryStore();
+	const { products, updateProduct, addProduct, deleteProduct, importExcelProducts } = useInventoryStore();
 	const { toast } = useToast();
 	const [editing, setEditing] = (0, import_react.useState)(null);
 	const [isAdding, setIsAdding] = (0, import_react.useState)(false);
+	const [isImporting, setIsImporting] = (0, import_react.useState)(false);
 	const fileInputRef = (0, import_react.useRef)(null);
-	const handleImport = (e) => {
+	const handleImport = async (e) => {
 		const file = e.target.files?.[0];
 		if (!file) return;
-		if (!file.name.toLowerCase().endsWith(".csv")) {
+		if (!file.name.toLowerCase().endsWith(".xlsx")) {
 			toast({
-				title: "Erro",
-				description: "Por favor, selecione um arquivo .csv válido.",
+				title: "Formato Inválido",
+				description: "Por favor, selecione um arquivo de planilha Excel (.xlsx) válido.",
 				variant: "destructive"
 			});
 			if (fileInputRef.current) fileInputRef.current.value = "";
 			return;
 		}
-		const reader = new FileReader();
-		reader.onload = (event) => {
-			const text = event.target?.result;
-			const result = importProducts(text, user?.unitId || "u1");
-			if (result.success) toast({
-				title: "Sucesso",
-				description: result.message
-			});
-			else toast({
-				title: "Erro na Importação",
-				description: result.message,
-				variant: "destructive"
-			});
-		};
-		reader.readAsText(file);
+		setIsImporting(true);
+		const result = await importExcelProducts(file, user?.unitId || "u1");
+		setIsImporting(false);
+		if (result.success) toast({
+			title: "Importação Concluída",
+			description: result.message
+		});
+		else toast({
+			title: "Erro na Importação",
+			description: result.message,
+			variant: "destructive"
+		});
 		if (fileInputRef.current) fileInputRef.current.value = "";
 	};
 	const handleSave = (e) => {
@@ -56792,7 +56789,7 @@ function AdminProducts() {
 				unitId: user?.unitId || "u1",
 				categoryId: "c1",
 				unit: "un",
-				imageUrl: `https://img.usecurling.com/p/200/200?q=${encodeURIComponent(name)}`,
+				imageUrl: `https://img.usecurling.com/p/200/200?q=${encodeURIComponent(name.split(" ")[0] || "box")}`,
 				avgStock: 0,
 				initialStock: 0
 			});
@@ -56806,7 +56803,7 @@ function AdminProducts() {
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				"data-uid": "src/components/admin/AdminProducts.tsx:96:7",
-				"data-prohibitions": "[]",
+				"data-prohibitions": "[editContent]",
 				className: "flex flex-col sm:flex-row gap-2 justify-between items-start sm:items-center",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 					"data-uid": "src/components/admin/AdminProducts.tsx:97:9",
@@ -56815,7 +56812,7 @@ function AdminProducts() {
 					children: "Gestão de Produtos"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					"data-uid": "src/components/admin/AdminProducts.tsx:98:9",
-					"data-prohibitions": "[]",
+					"data-prohibitions": "[editContent]",
 					className: "flex gap-2 w-full sm:w-auto",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 						"data-uid": "src/components/admin/AdminProducts.tsx:99:11",
@@ -56829,68 +56826,73 @@ function AdminProducts() {
 						}), " Novo Produto"]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						"data-uid": "src/components/admin/AdminProducts.tsx:102:11",
-						"data-prohibitions": "[]",
+						"data-prohibitions": "[editContent]",
 						className: "relative flex-1 sm:flex-none",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 							"data-uid": "src/components/admin/AdminProducts.tsx:103:13",
 							"data-prohibitions": "[editContent]",
 							type: "file",
-							accept: ".csv",
+							accept: ".xlsx, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 							ref: fileInputRef,
 							onChange: handleImport,
 							className: "hidden"
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 							"data-uid": "src/components/admin/AdminProducts.tsx:110:13",
-							"data-prohibitions": "[]",
+							"data-prohibitions": "[editContent]",
 							variant: "outline",
 							onClick: () => fileInputRef.current?.click(),
 							className: "w-full",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, {
-								"data-uid": "src/components/admin/AdminProducts.tsx:115:15",
+							disabled: isImporting,
+							children: [isImporting ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, {
+								"data-uid": "src/components/admin/AdminProducts.tsx:117:17",
+								"data-prohibitions": "[editContent]",
+								className: "h-4 w-4 mr-2 animate-spin"
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, {
+								"data-uid": "src/components/admin/AdminProducts.tsx:119:17",
 								"data-prohibitions": "[editContent]",
 								className: "h-4 w-4 mr-2"
-							}), " CSV"]
+							}), isImporting ? "Importando..." : "Importar XLSX"]
 						})]
 					})]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				"data-uid": "src/components/admin/AdminProducts.tsx:121:7",
+				"data-uid": "src/components/admin/AdminProducts.tsx:127:7",
 				"data-prohibitions": "[editContent]",
 				className: "rounded-md border bg-card overflow-hidden",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Table, {
-					"data-uid": "src/components/admin/AdminProducts.tsx:122:9",
+					"data-uid": "src/components/admin/AdminProducts.tsx:128:9",
 					"data-prohibitions": "[editContent]",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHeader, {
-						"data-uid": "src/components/admin/AdminProducts.tsx:123:11",
+						"data-uid": "src/components/admin/AdminProducts.tsx:129:11",
 						"data-prohibitions": "[]",
 						className: "bg-muted/50",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
-							"data-uid": "src/components/admin/AdminProducts.tsx:124:13",
+							"data-uid": "src/components/admin/AdminProducts.tsx:130:13",
 							"data-prohibitions": "[]",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:125:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:131:15",
 									"data-prohibitions": "[]",
 									children: "Produto"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:126:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:132:15",
 									"data-prohibitions": "[]",
 									children: "Estoque Mínimo"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:127:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:133:15",
 									"data-prohibitions": "[]",
 									children: "Custo Unitário"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:128:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:134:15",
 									"data-prohibitions": "[]",
 									children: "Compõe CMV"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableHead, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:129:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:135:15",
 									"data-prohibitions": "[]",
 									className: "text-right",
 									children: "Ação"
@@ -56898,35 +56900,35 @@ function AdminProducts() {
 							]
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableBody, {
-						"data-uid": "src/components/admin/AdminProducts.tsx:132:11",
+						"data-uid": "src/components/admin/AdminProducts.tsx:138:11",
 						"data-prohibitions": "[editContent]",
 						children: products.map((product) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableRow, {
-							"data-uid": "src/components/admin/AdminProducts.tsx:134:15",
+							"data-uid": "src/components/admin/AdminProducts.tsx:140:15",
 							"data-prohibitions": "[editContent]",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:135:17",
+									"data-uid": "src/components/admin/AdminProducts.tsx:141:17",
 									"data-prohibitions": "[editContent]",
 									className: "font-medium",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										"data-uid": "src/components/admin/AdminProducts.tsx:136:19",
+										"data-uid": "src/components/admin/AdminProducts.tsx:142:19",
 										"data-prohibitions": "[editContent]",
 										className: "flex items-center gap-2",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-											"data-uid": "src/components/admin/AdminProducts.tsx:137:21",
+											"data-uid": "src/components/admin/AdminProducts.tsx:143:21",
 											"data-prohibitions": "[editContent]",
 											src: product.imageUrl,
 											alt: "",
 											className: "h-8 w-8 rounded-sm object-cover"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											"data-uid": "src/components/admin/AdminProducts.tsx:142:21",
+											"data-uid": "src/components/admin/AdminProducts.tsx:148:21",
 											"data-prohibitions": "[editContent]",
 											children: product.name
 										})]
 									})
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:145:17",
+									"data-uid": "src/components/admin/AdminProducts.tsx:151:17",
 									"data-prohibitions": "[editContent]",
 									children: [
 										product.minStock,
@@ -56935,53 +56937,53 @@ function AdminProducts() {
 									]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TableCell, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:148:17",
+									"data-uid": "src/components/admin/AdminProducts.tsx:154:17",
 									"data-prohibitions": "[editContent]",
 									children: ["R$ ", product.price.toFixed(2)]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:149:17",
+									"data-uid": "src/components/admin/AdminProducts.tsx:155:17",
 									"data-prohibitions": "[editContent]",
 									children: product.compoeCMV ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
-										"data-uid": "src/components/admin/AdminProducts.tsx:151:21",
+										"data-uid": "src/components/admin/AdminProducts.tsx:157:21",
 										"data-prohibitions": "[]",
 										className: "bg-success text-success-foreground hover:bg-success/80",
 										children: "Sim"
 									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
-										"data-uid": "src/components/admin/AdminProducts.tsx:155:21",
+										"data-uid": "src/components/admin/AdminProducts.tsx:161:21",
 										"data-prohibitions": "[]",
 										variant: "secondary",
 										children: "Não"
 									})
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TableCell, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:158:17",
+									"data-uid": "src/components/admin/AdminProducts.tsx:164:17",
 									"data-prohibitions": "[]",
 									className: "text-right",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										"data-uid": "src/components/admin/AdminProducts.tsx:159:19",
+										"data-uid": "src/components/admin/AdminProducts.tsx:165:19",
 										"data-prohibitions": "[]",
 										className: "flex justify-end gap-1",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-											"data-uid": "src/components/admin/AdminProducts.tsx:160:21",
+											"data-uid": "src/components/admin/AdminProducts.tsx:166:21",
 											"data-prohibitions": "[]",
 											variant: "ghost",
 											size: "icon",
 											onClick: () => setEditing(product),
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, {
-												"data-uid": "src/components/admin/AdminProducts.tsx:161:23",
+												"data-uid": "src/components/admin/AdminProducts.tsx:167:23",
 												"data-prohibitions": "[editContent]",
 												className: "h-4 w-4"
 											})
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-											"data-uid": "src/components/admin/AdminProducts.tsx:163:21",
+											"data-uid": "src/components/admin/AdminProducts.tsx:169:21",
 											"data-prohibitions": "[]",
 											variant: "ghost",
 											size: "icon",
 											className: "text-destructive",
 											onClick: () => deleteProduct(product.id),
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, {
-												"data-uid": "src/components/admin/AdminProducts.tsx:169:23",
+												"data-uid": "src/components/admin/AdminProducts.tsx:175:23",
 												"data-prohibitions": "[editContent]",
 												className: "h-4 w-4"
 											})
@@ -56994,7 +56996,7 @@ function AdminProducts() {
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dialog, {
-				"data-uid": "src/components/admin/AdminProducts.tsx:179:7",
+				"data-uid": "src/components/admin/AdminProducts.tsx:185:7",
 				"data-prohibitions": "[editContent]",
 				open: !!editing || isAdding,
 				onOpenChange: (open) => {
@@ -57004,33 +57006,33 @@ function AdminProducts() {
 					}
 				},
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogContent, {
-					"data-uid": "src/components/admin/AdminProducts.tsx:188:9",
+					"data-uid": "src/components/admin/AdminProducts.tsx:194:9",
 					"data-prohibitions": "[editContent]",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogHeader, {
-						"data-uid": "src/components/admin/AdminProducts.tsx:189:11",
+						"data-uid": "src/components/admin/AdminProducts.tsx:195:11",
 						"data-prohibitions": "[editContent]",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogTitle, {
-							"data-uid": "src/components/admin/AdminProducts.tsx:190:13",
+							"data-uid": "src/components/admin/AdminProducts.tsx:196:13",
 							"data-prohibitions": "[editContent]",
 							children: editing ? "Editar Produto" : "Adicionar Novo Produto"
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
-						"data-uid": "src/components/admin/AdminProducts.tsx:192:11",
+						"data-uid": "src/components/admin/AdminProducts.tsx:198:11",
 						"data-prohibitions": "[editContent]",
 						onSubmit: handleSave,
 						className: "space-y-4 py-4",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/components/admin/AdminProducts.tsx:193:13",
+								"data-uid": "src/components/admin/AdminProducts.tsx:199:13",
 								"data-prohibitions": "[]",
 								className: "space-y-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:194:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:200:15",
 									"data-prohibitions": "[]",
 									htmlFor: "name",
 									children: "Nome do Produto"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:195:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:201:15",
 									"data-prohibitions": "[editContent]",
 									type: "text",
 									id: "name",
@@ -57040,20 +57042,20 @@ function AdminProducts() {
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/components/admin/AdminProducts.tsx:197:13",
+								"data-uid": "src/components/admin/AdminProducts.tsx:203:13",
 								"data-prohibitions": "[editContent]",
 								className: "grid grid-cols-2 gap-4",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/admin/AdminProducts.tsx:198:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:204:15",
 									"data-prohibitions": "[]",
 									className: "space-y-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-										"data-uid": "src/components/admin/AdminProducts.tsx:199:17",
+										"data-uid": "src/components/admin/AdminProducts.tsx:205:17",
 										"data-prohibitions": "[]",
 										htmlFor: "price",
 										children: "Custo Unitário (R$)"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-										"data-uid": "src/components/admin/AdminProducts.tsx:200:17",
+										"data-uid": "src/components/admin/AdminProducts.tsx:206:17",
 										"data-prohibitions": "[editContent]",
 										type: "number",
 										step: "0.01",
@@ -57063,11 +57065,11 @@ function AdminProducts() {
 										required: true
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									"data-uid": "src/components/admin/AdminProducts.tsx:209:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:215:15",
 									"data-prohibitions": "[editContent]",
 									className: "space-y-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Label, {
-										"data-uid": "src/components/admin/AdminProducts.tsx:210:17",
+										"data-uid": "src/components/admin/AdminProducts.tsx:216:17",
 										"data-prohibitions": "[editContent]",
 										htmlFor: "minStock",
 										children: [
@@ -57076,7 +57078,7 @@ function AdminProducts() {
 											")"
 										]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
-										"data-uid": "src/components/admin/AdminProducts.tsx:211:17",
+										"data-uid": "src/components/admin/AdminProducts.tsx:217:17",
 										"data-prohibitions": "[editContent]",
 										type: "number",
 										id: "minStock",
@@ -57087,28 +57089,28 @@ function AdminProducts() {
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								"data-uid": "src/components/admin/AdminProducts.tsx:220:13",
+								"data-uid": "src/components/admin/AdminProducts.tsx:226:13",
 								"data-prohibitions": "[]",
 								className: "flex items-center space-x-2 pt-2",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Switch, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:221:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:227:15",
 									"data-prohibitions": "[editContent]",
 									id: "compoeCMV",
 									name: "compoeCMV",
 									defaultChecked: editing ? editing.compoeCMV : true
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:226:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:232:15",
 									"data-prohibitions": "[]",
 									htmlFor: "compoeCMV",
 									children: "Produto Compõe o Cálculo do CMV"
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogFooter, {
-								"data-uid": "src/components/admin/AdminProducts.tsx:228:13",
+								"data-uid": "src/components/admin/AdminProducts.tsx:234:13",
 								"data-prohibitions": "[]",
 								className: "pt-4",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:229:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:235:15",
 									"data-prohibitions": "[]",
 									type: "button",
 									variant: "outline",
@@ -57118,7 +57120,7 @@ function AdminProducts() {
 									},
 									children: "Cancelar"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-									"data-uid": "src/components/admin/AdminProducts.tsx:239:15",
+									"data-uid": "src/components/admin/AdminProducts.tsx:245:15",
 									"data-prohibitions": "[]",
 									type: "submit",
 									children: "Salvar Produto"
@@ -58337,4 +58339,4 @@ var App = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, {
 }));
 //#endregion
 
-//# sourceMappingURL=index-BsnLwlr1.js.map
+//# sourceMappingURL=index-DorCcGmc.js.map

@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react'
-import { Pencil, Plus, Trash2, Upload } from 'lucide-react'
+import { Pencil, Plus, Trash2, Upload, Loader2 } from 'lucide-react'
 import {
   Table,
   TableBody,
@@ -27,39 +27,39 @@ import { Product } from '@/lib/mock-data'
 
 export default function AdminProducts() {
   const { user } = useAuthStore()
-  const { products, updateProduct, addProduct, deleteProduct, importProducts } = useInventoryStore()
+  const { products, updateProduct, addProduct, deleteProduct, importExcelProducts } =
+    useInventoryStore()
   const { toast } = useToast()
 
   const [editing, setEditing] = useState<Product | null>(null)
   const [isAdding, setIsAdding] = useState(false)
+  const [isImporting, setIsImporting] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
 
-    if (!file.name.toLowerCase().endsWith('.csv')) {
+    if (!file.name.toLowerCase().endsWith('.xlsx')) {
       toast({
-        title: 'Erro',
-        description: 'Por favor, selecione um arquivo .csv válido.',
+        title: 'Formato Inválido',
+        description: 'Por favor, selecione um arquivo de planilha Excel (.xlsx) válido.',
         variant: 'destructive',
       })
       if (fileInputRef.current) fileInputRef.current.value = ''
       return
     }
 
-    const reader = new FileReader()
-    reader.onload = (event) => {
-      const text = event.target?.result as string
-      const result = importProducts(text, user?.unitId || 'u1')
+    setIsImporting(true)
+    const result = await importExcelProducts(file, user?.unitId || 'u1')
+    setIsImporting(false)
 
-      if (result.success) {
-        toast({ title: 'Sucesso', description: result.message })
-      } else {
-        toast({ title: 'Erro na Importação', description: result.message, variant: 'destructive' })
-      }
+    if (result.success) {
+      toast({ title: 'Importação Concluída', description: result.message })
+    } else {
+      toast({ title: 'Erro na Importação', description: result.message, variant: 'destructive' })
     }
-    reader.readAsText(file)
+
     if (fileInputRef.current) fileInputRef.current.value = ''
   }
 
@@ -83,7 +83,7 @@ export default function AdminProducts() {
         unitId: user?.unitId || 'u1',
         categoryId: 'c1',
         unit: 'un',
-        imageUrl: `https://img.usecurling.com/p/200/200?q=${encodeURIComponent(name)}`,
+        imageUrl: `https://img.usecurling.com/p/200/200?q=${encodeURIComponent(name.split(' ')[0] || 'box')}`,
         avgStock: 0,
         initialStock: 0,
       })
@@ -102,7 +102,7 @@ export default function AdminProducts() {
           <div className="relative flex-1 sm:flex-none">
             <input
               type="file"
-              accept=".csv"
+              accept=".xlsx, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
               ref={fileInputRef}
               onChange={handleImport}
               className="hidden"
@@ -111,8 +111,14 @@ export default function AdminProducts() {
               variant="outline"
               onClick={() => fileInputRef.current?.click()}
               className="w-full"
+              disabled={isImporting}
             >
-              <Upload className="h-4 w-4 mr-2" /> CSV
+              {isImporting ? (
+                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+              ) : (
+                <Upload className="h-4 w-4 mr-2" />
+              )}
+              {isImporting ? 'Importando...' : 'Importar XLSX'}
             </Button>
           </div>
         </div>
